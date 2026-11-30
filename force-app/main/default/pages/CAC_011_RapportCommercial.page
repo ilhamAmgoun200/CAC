@@ -1,0 +1,543 @@
+<apex:page docType="html-5.0" showheader="true" lightningStylesheets="false" standardStylesheets="false" sidebar="false" controller="CAC_017_RapportCommercial" action="{!getSubordinates}">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap-theme.min.css" />
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+    <link href="https://cdn.datatables.net/1.10.6/css/jquery.dataTables.css" rel="stylesheet" type="text/css"></link> 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <script src="//cdn.datatables.net/1.10.6/js/jquery.dataTables.min.js"></script>
+    <link href="//datatables.net/download/build/nightly/jquery.dataTables.css" rel="stylesheet" type="text/css" />   
+    <script src="http://code.jquery.com/jquery-1.9.1.min.js"></script>
+    <script src="//datatables.net/download/build/nightly/jquery.dataTables.js"></script>
+    
+    <style>
+        body{
+            margin-left: 10px; margin-right: 5px;  
+            margin-top: 0.2vw;
+        }
+        .visualizeAs{
+            width: 97.5vw;
+            background-color: #42403f;
+            color: white;
+            padding: 3px;
+        }
+        .visualizeAsPicklist{
+            background: transparent;
+        }
+        .container{
+            background-color: #fbfaff; 
+            width: 90vw;
+            padding-bottom: 9px;
+            margin-left: 0px;
+        }
+        hr{
+            margin-top: 3px;  
+            margin-bottom: 4px;
+            font-weight: 2vw;
+        }
+        h5{
+            font-weight: bold;
+            color: #525252;
+        }
+        #filters label{
+            font-size: 6px !important; font-size: 0.9vw !important; 
+            font-variant: normal; font-weight: normal; font-style: normal;
+            letter-spacing: 1px; word-spacing: 0.5px; text-decoration: none;
+            height: 17px; 
+            margin-top: 0.3vw !important;
+            color: #010005 !important;         
+        }
+        body button{
+            padding: 0.5vw 0.5vw 0.5vw 0.5vw !important;
+            border: none !important;
+            border-bottom-color: none !important;
+            border-radius : 0.3vw !important;
+            vertical-align: middle !important;
+            width: 20vw;
+            margin-left:0px !important;
+            margin-bottom: 0.2vw !important; 
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;   
+        }
+        button:hover {
+            overflow: visible !important;
+        }    
+        .exportAll{
+            background: #3b9eba !important;
+            color:white !important;
+            border-radius: 0px !important;
+         }
+        .exportFilter{
+            background: #dceff4 !important;
+            color: #276a7c !important;
+            border-radius: 0px !important;
+        }
+        .exportSelected{
+            background: #7fbfd2 !important;
+            color: white !important;
+            border-radius: 0px !important;
+        }
+        .exportSelected:hover {
+            color:black !important;
+        }
+        .three-buttons-div{
+            margin-left: 10%;
+        }
+        .input-recherche{
+            background: white !important; border:solid 1px #276a7c !important; 
+            color:#276a7c !important;
+            font-size: 0.9vw !important;
+        }
+        .btnGroup{
+            display: flex;    
+            margin-top: -6.5px !important;
+        }
+        totals{
+            style: margin-left: 10px;
+            margin-top: 7px; margin-botttom:7px;
+        }
+    
+        #rapTable{
+            width: 100%px; 
+            margin-left:5px;
+            border-collapse: collapse;
+            width: 100%;
+            border-top: 1px solid #dddddd;
+        } 
+        
+        #rapTable input.custom-control-input{
+            width: 18px;  height: 18px;  
+        }
+        #rapTable th:nth-child(20) {
+            min-width : 200px;
+        }
+        #rapTable th:nth-child(17) {
+            min-width : 200px;
+        } 
+        #rapTable th:first-child {
+            min-width : 10px;
+        } 
+        #rapTable th:nth-child(2) {
+            min-width : 50px;
+        }  
+        #rapTable th{
+            max-width: 200px;
+            min-width: 100px;
+            text-transform: uppercase;
+            white-space: normal;
+            word-wrap: break-word;
+            max-width: 1px;
+            font-size: 12px;
+        } 
+
+        #loader{
+                width: 100000px;
+                height:100000px;
+                position: absolute;
+                left: 0px;
+                top: 0px;
+                background-color: rgba(209, 209, 209, 0.44);
+                z-index: 10;
+        }
+        div.dataTables_wrapper div.dataTables_processing{
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            margin-left: 0px;
+            margin-top: -19999px;
+            text-align: center;        
+        }
+        #loader :parent{
+            width: 100000px;
+                height:100000px;
+                position: absolute;
+                left: 0px;
+                top: 0px;
+                background-color: black;
+                transform: translate(-100%, -100%);
+        }
+        #processingText{
+            position: absolute;
+            left: 50vw;
+            top: 20vw;      
+            z-index:20
+        }
+
+
+    </style>
+    <body>
+        <div class="visualizeAs">
+            <center>
+
+                    {!$Label.RC_Visualiser_en_tant_que}
+                    <select id="filterCommercial" class="visualizeAsPicklist" onchange="handleChangeCommercial()">
+                        <apex:repeat value="{!subordinatesOptions}" var="option">
+                                <option value="{!option.value}" selected = "true">{!option.label}</option>
+                        </apex:repeat>
+                    </select>
+            </center>
+        </div>
+        <br/>
+        <div id="filters" class="container-fluid">
+            <div class="container">
+                <div class="col-xs-4 col-sm-9">
+                    <div class="row">
+                        <label><h5>Recherche</h5></label>
+                            <hr class="my-2" />
+                        <div class="col-xs-4 col-sm-3">
+                            <label> Nom: </label>
+                            <input type="text" class="form-control input-sm" id="filterNom" />
+                        </div>
+                        <div class="col-xs-4 col-sm-3">
+                                <label>Modèle: </label>
+                            <input type="text" class="form-control input-sm" id="filterModel" />
+                        </div>
+                        <div class="col-xs-4 col-sm-3">
+                                <label>Date de création: </label>
+                            <input type="date" class="form-control input-sm" id="filterCreatDate" />
+                        </div>
+                        <div class="col-xs-4 col-sm-3">
+                            <label>Date dernière d'interaction: </label>
+                            <input type="date" class="form-control input-sm" id="filterLastInter" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-3 col-sm-3">
+                            <label> Date de recherche: </label>
+                            <select class="form-control" required="true" id="filterSelected" onChange="showRequiredAstriterisk()">
+                                <option value="not set" disabled="true" selected="true"></option>
+                                <option value="Date de la dernière interaction">Date de la dernière interaction</option>
+                                <option value="Date du 1er contact">Date du 1er contact</option>
+                                <option value="Date prochaine tâche">Date prochaine tâche</option>                        
+                                </select>
+                        </div>
+                        <div class="col-xs-3 col-sm-3">
+                            <label> De: </label> 
+                            <span id="requiredAst1" style="color:white;">  *</span>
+                            <input type="date" class="form-control" required="true" id="startDate" disabled="true" />
+                        </div>
+                        <div class="col-xs-3 col-sm-3">
+                            <div> 
+                                <label>À: </label>
+                                <span id="requiredAst2" style="color:white;"> *</span>
+                            </div>
+                            <input type="date" class="form-control" required="true" id="endDate" disabled="true" />
+                        </div>
+                        <div class="col-xs-3 col-sm-3">
+                            <div> 
+                                <label> </label>
+                            </div>
+                            <div class="btnGroup">
+                                <input type="button" class="form-control input-recherche" onclick="customsearchFunction()" value="Rechercher"> </input>
+                                 <input type="button" class="form-control input-recherche" style="margin-left: 3px;" onclick="reinit()" value="Réinitialiser"> </input>
+                            </div>
+                        </div>
+                    </div> 
+
+                </div>
+                <div class="col-xs-4 col-sm-3">               
+                    <label><h5>Export </h5></label>
+                    <hr class="my-2" />
+                    <div class="row">
+                        <div class="three-buttons-div" >
+                            <button class="btn exportAll"  onclick="exportAll()">{!$Label.RC_ExportAll}</button>
+                            <button class="btn exportFilter" disabled="true" onclick="exportResults()" id="exportResultsButton">{!$Label.RC_ExportFilter}</button>
+                            <button class="btn exportSelected" onclick="exportSelected()" disabled="true" id="exportSelectedButton">{!$Label.RC_ExportSelected}</button>
+                        </div>
+                    </div>
+                </div>
+                <br/>
+            </div>
+        </div>
+        <br/>                    
+        <span class="badge badge-pill badge-primary totals" id="totalRecords"></span> &nbsp; 
+        <span class="badge badge-pill badge-primary totals" id="totalFiltred"></span>
+        <br/>  
+        <br/>     
+       <table cellspacing="0" class="display" id="rapTable">
+            <thead>
+              <tr>
+                  <th> </th>
+                  <th>{!$Label.RC_Sex}</th>
+                  <th>{!$Label.RC_Nom_complet}</th>
+                  <th>{!$Label.RC_Date_du_1er_contact}</th>
+                  <th>{!$Label.RC_Date_du_derniere_interaction}</th>
+                  <th>{!$Label.RC_Statut_du_derniere_interaction_du_CC}</th>
+                  <th>{!$Label.RC_Piste_Date}</th>
+                  <th>{!$Label.RC_Type_du_prochaine_tache}</th>
+                  <th>{!$Label.RC_Type_client}</th>
+                  <th>{!$Label.RC_Fonction}</th>
+                  <th>{!$Label.RC_Ville_de_facturation}</th>
+                  <th>{!$Label.RC_Nbr_de_chassis_livres}</th>
+                  <th>{!$Label.RC_total_chassis_livre}</th>
+                  <th>{!$Label.RC_Essai}</th>
+                  <th>{!$Label.RC_Modele_d_achat_futur}</th>
+                  <th>{!$Label.RC_Source_contact}</th>
+                  <th>{!$Label.RC_Commentaire}</th>
+                  <th>{!$Label.RC_Email}</th>
+                  <th>{!$Label.RC_Telephone}</th>
+                  <th>{!$Label.RC_Adresse}</th>
+              </tr>
+          </thead>
+       </table>   
+       <input type="hidden" id="customsearch" value="0" /> 
+           <input type="hidden" id="filterNomH"  />
+           <input type="hidden" id="filterCommercialH"  />
+               <input type="hidden" id="filterModelH"/>
+                   <input type="hidden" id="filterCreateDateH" />
+                       <input type="hidden" id="filterLastInterDateH" />
+                           <input type="hidden" id="selectedValueH" />
+                               <input type="hidden" id="fromDateH"  />
+                                   <input type="hidden" id="toDateH" />
+   </body>
+
+   <script>
+    var selectedIds = [];
+    
+    $(document).ready(function() {
+            $('#customsearch').val("0");
+            $.fn.dataTableExt.sErrMode = 'console';   
+            $('#rapTable').dataTable( {
+                "processing": true,
+                "serverSide": true,
+                "searching": false, 
+                "ordering": true,
+                "cache": false,
+                "order": [[ 3, "desc" ]],
+                "language": {
+                    "processing" : "<div id='loader'> <div id='processingText'>Processing...</div></div>"    
+                },
+                "ajax" : {
+                    "url" : "/apex/CAC_013_RapportCommercial_Helper?setRedirect=false",
+                    "type": "POST",
+                    "dataSrc": function ( json ) {
+                        var objectId ;
+                                json.data.forEach(element => {
+                                    //check if selected
+                                   objectId = element.objAccount.objectId;
+                                    if(getStatus(objectId)) element.objAccount.checkbox = '<form><input type="checkbox" id="'+ objectId +'" value="'+ objectId +'" onClick="selectRow(this);" class="custom-control-input" checked=true> </form>';  
+                                } );
+                          //set totalrecord and filtred record sapns value and visibilty
+                          var totalRecords = json.recordsTotal; var totalFiltred = json.recordsFiltered;
+                          if(totalRecords!=totalFiltred) {document.getElementById('totalFiltred').textContent = 'Filtred records: '+totalFiltred; document.getElementById('totalFiltred').style.visibility = "visible";}
+                          else {document.getElementById('totalFiltred').style.visibility = "hidden"; }          
+                          document.getElementById('totalRecords').textContent = 'Total records: '+totalRecords;
+                                    //populate filter inputs with actual filter values
+                          $('#filterCommercialH').val($('#filterCommercial').val());
+                          updateFilterInputs();          
+                          return json.data;
+                          },
+                    "data" : function ( d ) { 
+                                d.filterNom = $('#filterNomH').val();
+                                d.filterCommercial = $('#filterCommercialH').val();
+                                d.filterModel = $('#filterModelH').val();
+                                d.filterCreatDate = $('#filterCreateDateH').val();
+                                d.filterLastInter = $('#filterLastInterDateH').val();
+                                d.filterSelected = $('#selectedValueH').val();
+                                d.startDate = $('#fromDateH').val();
+                                d.endDate = $('#toDateH').val();
+                                d.customsearch = $('#customsearch').val();
+                             }
+                },
+                "columns": [
+                    { "data": "objAccount.checkbox" ,"orderable": false },
+                    { "data": "objAccount.sexSS" , "orderable": false },
+                    { "data": "objAccount.nameUrl" , "orderSequence": [ "desc", "asc" ]},
+                    { "data": "objAccount.firstInteractionSS" , "orderSequence": [ "desc", "asc" ]},
+                    { "data": "objAccount.lastInteractionFullValue" , "orderSequence": [ "desc", "asc"]},
+                    { "data": "objAccount.statusLastInterSS"  , "orderable": false},
+                    { "data": "objAccount.nextTaskDateSS" , "orderable": false},
+                    { "data": "objAccount.nextTaskStatusSS" , "orderable": false},
+                    { "data": "objAccount.typeClientSS" , "orderable": false},
+                    { "data": "objAccount.fonctionSS" , "orderable": false },
+                    { "data": "objAccount.billingCitySS" , "orderable": false },
+                    { "data": "objAccount.totalChassisSS" , "orderable": false },
+                    { "data": "objAccount.totalChassReserveSS" , "orderable": false },
+                    { "data": "objAccount.essaiSS" , "orderable": false },
+                    { "data": "objAccount.futurModelSS" , "orderable": false},
+                    { "data": "objAccount.sourceSS" , "orderable": false},
+                    { "data": "objAccount.commentSS" , "orderable": false },
+                    { "data": "objAccount.emailSS" , "orderable": false},                    
+                    { "data": "objAccount.phone" , "orderable": false },
+                    { "data": "objAccount.adressSS" , "orderable": false}
+                ],
+                "columnDefs": [
+                    { "width": "50%" , "targets": 0 },
+                    {"className": "dt-center", "targets": "_all"}
+                ]
+            }); 
+    });  
+                    
+    function search(){
+        selectedIds = []; 
+        document.getElementById('exportSelectedButton').disabled = true;
+        $('#rapTable').DataTable().ajax.reload();
+        //to disable or enable exportResultsButton
+        verifyFilterApplied();
+    }
+    
+    function customsearchFunction(){
+       //Verify if valid entries 
+       //if filter selected is set startdate and enddate must be also set 
+       //start date ust be before end date
+        var validEntries = true;
+        if($('#filterSelected').val() != 'not set' && $('#filterSelected').val() != null){
+            if($('#startDate').val() != '' && $('#endDate').val() != ''){
+                if( $('#startDate').val() < $('#endDate').val()){
+                    $('#customsearch').val("1");
+                }else{
+                      validEntries = false; 
+                      alert('{!$Label.RC_ValidDatesError}'); return;}                             
+            }else{
+                      validEntries = false;
+                      alert('{!$Label.RC_SelectDatesError}'); return;}      
+        }
+        if(validEntries){
+            //valid entries + at least one filter is applied -> search
+            if(
+                   ($('#customsearch').val() == "1" )|| 
+                   ($('#filterNom').val() != '' && $('#filterNom').val() != '') || 
+                   ($('#filterModel').val() != '' && $('#filterModel').val() != '') || 
+                   ($('#filterCreatDate').val() != '' && $('#filterCreatDate').val() != '') || 
+                   ($('#filterLastInter').val() != '' && $('#filterLastInter').val() != '') 
+            ){
+                var filter = $('#filterNom').val();
+                $('#filterNomH').val(filter);
+                var filter = $('#filterCommercial').val();
+                $('#filterCommercialH').val(filter);
+                filter = $('#filterModel').val();
+                $('#filterModelH').val(filter);
+                filter = $('#filterCreatDate').val();
+                $('#filterCreateDateH').val(filter);
+                filter = $('#filterLastInter').val();
+                $('#filterLastInterDateH').val(filter);
+                filter = $('#filterSelected').val();
+                $('#selectedValueH').val(filter);
+                filter = $('#startDate').val();
+                $('#fromDateH').val(filter);
+                filter = $('#endDate').val();
+                $('#toDateH').val(filter);
+                search();
+            }
+            else{alert('{!$Label.RC_SelectFilterError}');}
+        }
+    }
+
+    //set filter values to '' and redraw datatabe
+    function reinit(){
+        $('#customsearch').val("0");
+            $('#filterNomH').val(''); $('#filterModelH').val('');
+            $('#filterCreateDateH').val(''); $('#filterLastInterDateH').val('');
+            $('#selectedValueH').val(''); $('#fromDateH').val('');
+            $('#toDateH').val(''); 
+            $('#endDate').prop( "disabled", true );
+            $('#startDate').prop( "disabled", true );
+            $('#requiredAst1').css("color", "white");
+            $('#requiredAst2').css("color", "white");
+            updateFilterInputs();
+        search();
+    }
+    
+    //update filter input with hidden input values
+    function updateFilterInputs(){
+            $('#filterNom').val($('#filterNomH').val()); $('#filterModel').val($('#filterModelH').val()); $('#filterCommercial').val($('#filterCommercialH').val());
+            $('#filterCreatDate').val($('#filterCreateDateH').val()); $('#filterLastInter').val($('#filterLastInterDateH').val());
+            $('#filterSelected').val($('#selectedValueH').val()); $('#startDate').val($('#fromDateH').val());
+            $('#endDate').val($('#toDateH').val()); 
+    }
+    
+    
+    function exportAll(){
+        var url = "/apex/CAC_012_Download_Excel?isExportAll=1&isExportAll=1&isExportSelected=0&customsearch=0";
+        url+= "&filterCommercial"+"="+$('#filterCommercialH').val();    
+        window.open(url);
+    }
+
+    function exportResults(){
+        var url = "/apex/CAC_012_Download_Excel?isExportAll=0&isExportSelected=0";
+        //consutuct url string with params and values
+        var params = ['filterNom','filterCommercial','filterModel','filterCreatDate','filterLastInter','filterSelected','startDate','endDate','customsearch'];
+        var vals = [$('#filterNomH').val(),$('#filterCommercialH').val(),$('#filterModelH').val(),$('#filterCreateDateH').val(),$('#filterLastInterDateH').val(),$('#selectedValueH').val(),$('#fromDateH').val(),$('#toDateH').val(),$('#customsearch').val()];
+        var temp;
+        for(var i in params){
+            if(vals[i] != '' && vals[i] != null)
+            url+= "&"+params[i]+"="+vals[i];    
+        }
+        window.open(url); 
+    } 
+
+    function verifyFilterApplied(){
+        if(isAnyFilterApplied()){  $('#exportResultsButton').prop( "disabled", false ); }
+        else $('#exportResultsButton').prop( "disabled", true );
+    }
+    
+    function isAnyFilterApplied(){
+       if(
+                   ($('#customsearch').val() == "1" )|| 
+                   ($('#filterNom').val() != '' && $('#filterNom').val() != '') || 
+                   ($('#filterModel').val() != '' && $('#filterModel').val() != '') || 
+                   ($('#filterCreatDate').val() != '' && $('#filterCreatDate').val() != '') || 
+                   ($('#filterLastInter').val() != '' && $('#filterLastInter').val() != '') 
+            ){ return true; }
+        else { return false;  }  
+    }
+    
+    function selectRow(checkbox){
+        if(checkbox.checked){
+            selectedIds.push(checkbox.value);
+            
+        }
+        else{
+            selectedIds = selectedIds.filter(e => e !== checkbox.value);
+        }
+        
+        if(selectedIds.length == 0 ) document.getElementById('exportSelectedButton').disabled = true;
+        else document.getElementById('exportSelectedButton').disabled = false;
+    }
+    
+    function getStatus(checkboxId){
+        if(selectedIds.length > 0){
+            return (selectedIds.includes(checkboxId));
+        }
+        else return false;   
+    }
+    
+    function exportSelected(){
+        var selctedIdsString = selectedIds.join(',');
+        //deselect checked rows
+        for(var i in selectedIds){
+            if(document.getElementById(selectedIds[i])!=null){
+                document.getElementById(selectedIds[i]).checked = false; 
+            }
+        }
+        selectedIds = [];
+        document.getElementById('exportSelectedButton').disabled = true;
+        //open export page with ids comma separeted string in param
+        var url = "/apex/CAC_012_Download_Excel?isExportAll=0&isExportSelected=1&customsearch=0&selectedIds="+selctedIdsString;
+        window.open(url);
+    }
+    function showRequiredAstriterisk(){
+        $('#requiredAst1').css("color", "red");
+        $('#requiredAst2').css("color", "red");
+        $('#endDate').prop( "disabled", false );
+        $('#startDate').prop( "disabled", false );
+    }
+
+    function handleChangeCommercial(){
+            $('#customsearch').val("0");
+            $('#filterNomH').val(''); $('#filterModelH').val('');
+            $('#filterCreateDateH').val(''); $('#filterLastInterDateH').val('');
+            $('#selectedValueH').val(''); $('#fromDateH').val('');
+            $('#toDateH').val(''); 
+            $('#endDate').prop( "disabled", true );
+            $('#startDate').prop( "disabled", true );
+            $('#requiredAst1').css("color", "white");
+            $('#requiredAst2').css("color", "white");
+  
+            var filter = $('#filterCommercial').val();
+            $('#filterCommercialH').val(filter);
+            updateFilterInputs();
+        search();
+    }
+    </script>
+</apex:page>

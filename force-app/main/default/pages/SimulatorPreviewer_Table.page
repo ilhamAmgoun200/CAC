@@ -1,0 +1,356 @@
+<apex:page renderAs="pdf"
+    showHeader="false"
+    sidebar="false"
+    applyHtmlTag="false"
+    applyBodyTag="false"
+    controller="SimulatorPreviewer_Table_Controller">
+
+<html>
+<head>
+    <style type="text/css">
+        @page {
+    size: A4 landscape;
+    margin: 10mm 5mm 12mm 5mm;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1d2f45;
+}
+
+body {
+    background: #f3f3f3;
+}
+
+/* Main wrapper */
+.page {
+    position: relative;
+    width: auto;
+    min-height: auto;
+    background: #f3f3f3;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+}
+        
+  .top-logo img{
+     width: 150px;
+   }
+
+/* Optional page title */
+.title {
+    margin: 0 0 8mm 0;
+    text-align: center;
+    font-size: 16pt;
+    font-weight: bold;
+    color: #1a3d63;
+    letter-spacing: 0.3px;
+}
+
+/* Top right decorative shape */
+.top-right-shape {
+    position: fixed;
+    top: 6mm;
+    right: 6mm;
+    width: 18mm;
+    height: 18mm;
+    background: #2c557a;
+    border-bottom-left-radius: 18mm;
+}
+
+/* ===== TOP PRICE TABLE ===== */
+
+.top-price-table {
+    width: 92%;
+    margin: 14mm 0 6mm 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.top-price-table td {
+    vertical-align: middle;
+    border: 0;
+    margin: 0;
+}
+
+.top-price-label {
+    width: 46%;
+    background: #173f67;
+    color: #ffffff;
+    font-size: 8pt;
+    font-weight: bold;
+    text-align: left;
+    padding: 4mm 6mm;
+}
+
+.top-price-value {
+    background: #ececec;
+    color: #173f67;
+    font-size: 13pt;
+    font-weight: bold;
+    text-align: center;
+    padding: 3mm 0;
+}
+
+/* ===== MAIN TABLE ===== */
+
+.loa-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border-spacing: 0;
+}
+
+.loa-table thead {
+    display: table-header-group;
+}
+
+.loa-table tfoot {
+    display: table-footer-group;
+}
+
+.loa-table tbody {
+    page-break-inside: avoid;
+}
+
+.loa-table tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+}
+
+.loa-table th {
+    background: #173f67;
+    color: #ffffff;
+    font-size: 7.4pt;
+    font-weight: bold;
+    text-align: center;
+    padding: 3mm 1.4mm;
+    border-top: 1px solid #1f3449;
+    border-bottom: 1px solid #1f3449;
+    border-left: 0;
+    border-right: 0;
+    line-height: 1.1;
+}
+
+.loa-table td {
+    background: #efefef;
+    color: #173f67;
+    font-size: 8pt;
+    font-weight: bold;
+    text-align: center;
+    padding: 2.3mm 1.2mm;
+    border-top: 1px solid #2f2f2f;
+    border-bottom: 1px solid #2f2f2f;
+    border-left: 0;
+    border-right: 0;
+    line-height: 1.1;
+    vertical-align: middle;
+}
+
+.apport-group {
+    page-break-inside: avoid;
+}
+
+.apport-cell {
+    background: #e7e7e7;
+    color: #173f67;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0;
+}
+        
+  .apport-cell span {
+     font-size: 13pt;
+  }
+
+.hors-assurance {
+    font-style: italic;
+    font-size: 7pt;
+    display: inline;
+    padding-left: 1mm;
+}
+
+/* Equal columns with a bit more visual balance */
+.col-apport {
+    width: 20%;
+}
+
+.col-premier-loyer {
+    width: 20%;
+}
+
+.col-duree {
+    width: 20%;
+}
+
+.col-loyer {
+    width: 20%;
+}
+
+.col-assurance {
+    width: 20%;
+}
+
+/* ===== LEGAL BLOCK ===== */
+
+.legal-final {
+    width: 95mm;
+    margin: 20mm 0 0 4mm;
+    font-size: 7.2pt;
+    line-height: 1.4;
+    color: #1f1f1f;
+    page-break-inside: avoid;
+}
+
+.legal-final p {
+    margin: 0 0 1.3mm 0;
+}
+
+/* Optional shapes kept if you still use them */
+.bottom-left-shape {
+    position: fixed;
+    left: 8mm;
+    bottom: 0;
+    width: 26mm;
+    height: 16mm;
+    background: #2c557a;
+    border-top-right-radius: 26mm 16mm;
+}
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- Top left logo -->
+        <div class="top-logo">
+            <img src="{!URLFOR($Resource.CacLogoTransparent)}" alt="CAC Finances Logo" />
+        </div>
+
+        <!-- Page title -->
+        <div class="title">{!title}</div>
+
+        <!-- Top right decorative shape -->
+        <!--<div class="top-right-shape"></div>-->
+
+        <!-- Main table -->
+ 		 <table class="top-price-table">
+        <tr>
+            <td class="top-price-label">Prix du véhicule TTC</td>
+            <td class="top-price-value">
+				<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(prixVehicule*100, 100)>0 }">
+    				<apex:param value="{!prixVehicule}" />
+				</apex:outputText>
+
+				<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(prixVehicule*100, 100)=0}">
+    				<apex:param value="{!prixVehicule}" />
+				</apex:outputText>
+            </td>
+        </tr>
+    </table>
+
+    <!-- MAIN TABLE -->
+    <table class="loa-table" style="-Fs-table-paginate: paginate">
+        <colgroup>
+            <col class="col-apport" />
+            <col class="col-premier-loyer" />
+            <col class="col-duree" />
+            <col class="col-loyer" />
+            <col class="col-assurance-di" />
+            <col style="{!IF(showAssurance, '', 'display:none;')}" class="col-assurance-mensuelle" />
+        </colgroup>
+
+        <thead>
+            <tr>
+                <th>Niveaux d'Apport</th>
+                <th>Premier Loyer</th>
+                <th>Durée de Remboursement</th>
+                <th>
+                    Loyer TTC<span class="hors-assurance">(Hors Assurance)</span>
+                </th>
+                <th>Assurance DI</th>
+                <th style="{!IF(showAssurance, '', 'display:none;')}">Assurance automobile mensuelle</th>
+            </tr>
+        </thead>            
+            <apex:repeat value="{!loaTableDTO}" var="group">
+                <tbody class="apport-group">
+                    <apex:repeat value="{!group.rows}" var="row">
+        			<tr>
+            			<apex:outputPanel layout="none" rendered="{!row.showApport}">
+                			<td rowspan="{!group.rowSpan}" class="apport-cell">
+                                <span>
+                                    {!group.apport}%
+                                </span>
+                			</td>
+            			</apex:outputPanel>
+
+            			<td>
+                            <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(row.firstLoyer*100, 100)>0 }">
+    							<apex:param value="{!row.firstLoyer}" />
+							</apex:outputText>
+
+							<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(row.firstLoyer*100, 100)=0}">
+    							<apex:param value="{!row.firstLoyer}" />
+							</apex:outputText>
+                        </td>
+            			<td>{!row.durationMonths} Mois</td>
+            			<td>
+                            <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(row.loyerTTC*100, 100)>0 }">
+    							<apex:param value="{!row.loyerTTC}" />
+							</apex:outputText>
+
+							<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(row.loyerTTC*100, 100)=0}">
+    							<apex:param value="{!row.loyerTTC}" />
+							</apex:outputText>
+                        </td>
+            			<td>
+                            <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(row.assuranceDI*100, 100)>0 }">
+    							<apex:param value="{!row.assuranceDI}" />
+							</apex:outputText>
+
+							<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(row.assuranceDI*100, 100)=0}">
+    							<apex:param value="{!row.assuranceDI}" />
+							</apex:outputText>
+                        </td>
+                        <td style="{!IF(showAssurance, '', 'display:none;')}">
+                            <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(assuranceAutomobile*100, 100)>0 }">
+    							<apex:param value="{!assuranceAutomobile}" />
+			    			</apex:outputText>
+
+				            <apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(assuranceAutomobile*100, 100)=0}">
+    				            <apex:param value="{!assuranceAutomobile}" />
+				            </apex:outputText>
+                        </td>
+        			</tr>
+    			</apex:repeat>
+                </tbody>
+			</apex:repeat>            
+    </table>
+        
+
+        <!-- Legal / footer text -->
+        <div class="legal-final">
+            <p>Offre valable jusqu'au 
+               <strong>
+             <apex:outputText value="{!validityDate}" />
+                </strong>
+            </p>
+			<apex:outputText value="{!conditions}" escape="false" />
+        </div>
+
+        <!-- Bottom left decorative shape -->
+        <!--<div class="bottom-left-shape"></div>-->
+
+        <!-- Bottom center logo -->
+       <!-- <div class="bottom-brand">
+            <img src="{!logoUrl}" alt="Brand Logo" />
+        </div> -->
+
+    </div>
+</body>
+</html>
+</apex:page>

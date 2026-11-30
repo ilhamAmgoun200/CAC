@@ -1,0 +1,48 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="custom:custom63">
+
+        <div class="container">
+
+            <!-- LOADING -->
+            <template if:true={loading}>
+                <div class="loading-container">
+                    <lightning-spinner
+                        alternative-text="Chargement"
+                        size="medium">
+                    </lightning-spinner>
+
+                    <p class="loading-text">
+                        Veuillez patienter pendant le traitement...
+                    </p>
+                </div>
+            </template>
+
+            <!-- CONTENT -->
+            <template if:false={loading}>
+
+                <!-- RESULT -->
+                <template if:true={message}>
+
+                    <div class={alertClass}>
+
+                        <lightning-icon
+                            icon-name={iconName}
+                            size="small"
+                            class="status-icon">
+                        </lightning-icon>
+
+                        <div class="message">
+                            {message}
+                        </div>
+
+                    </div>
+
+
+                </template>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

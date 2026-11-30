@@ -1,0 +1,70 @@
+<apex:page controller="SimulationPdfPreviewController"
+           showHeader="false"
+           showQuickActionVfHeader="true">
+    <apex:slds />
+
+    <apex:form id="mainForm">
+
+        <apex:outputPanel id="feedbackWrapper" layout="block">
+            <apex:outputPanel rendered="{!successMessage}" layout="block">
+                <div class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_small slds-text-title_bold" role="alert">
+                    PDF créé avec succès
+                </div>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!errorMessage}" layout="block">
+                <div class="slds-notify slds-notify_alert slds-theme_error slds-m-bottom_small slds-text-title_bold" role="alert">
+                    Une erreur est survenue lors de la création du PDF
+                </div>
+            </apex:outputPanel>
+        </apex:outputPanel>
+
+        <div id="spinner" class="slds-spinner_container slds-hide">
+            <div role="status" class="slds-spinner slds-spinner_medium">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+
+            <apex:outputPanel id="buttonWrapper" layout="block">
+                <apex:outputPanel rendered="{!launchedFromRecord}" layout="block">
+                    <center class="slds-m-top_medium">
+                        <apex:commandButton action="{!savepdf}"
+                                        value="Valider la simulation"
+                                        style="width:300px;height:50px;padding:5px;font-weight:bold;font-size:16px;background:#1a2d47;"
+                                        styleClass="slds-button slds-button_brand"
+                                        rerender="feedbackWrapper,buttonWrapper"
+                                        onclick="showSpinner();"
+                                        oncomplete="handleSaveComplete('{!JSENCODE(redirectRecordUrl)}');" />
+                    </center>
+                    
+                </apex:outputPanel>
+            </apex:outputPanel>
+        <br/>
+
+        <center>
+            <apex:iframe height="900px"
+                src="{!previewUrl}" 
+            />
+        </center>
+    </apex:form>
+
+    <script>
+        function showSpinner() {
+            document.getElementById('spinner').classList.remove('slds-hide');
+        }
+
+        function hideSpinner() {
+            document.getElementById('spinner').classList.add('slds-hide');
+        }
+
+        function handleSaveComplete(redirectUrl) {
+            hideSpinner();
+
+            if (redirectUrl) {
+                window.location.assign(redirectUrl);
+            }
+        }
+    </script>
+</apex:page>

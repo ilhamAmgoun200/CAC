@@ -1,0 +1,5 @@
+<aura:event type="COMPONENT">
+    <aura:attribute name="filters" type="List"/>
+    <aura:attribute name="filterLogic" type="String"/>
+    <aura:attribute name="quickSearchKey" type="String"/>
+</aura:event>

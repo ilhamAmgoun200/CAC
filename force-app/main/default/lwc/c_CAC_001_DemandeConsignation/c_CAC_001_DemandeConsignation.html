@@ -1,0 +1,83 @@
+<template>
+    <lightning-card>
+        <div class="main-container" style="min-height: 600px;">
+            <div class="search-section">
+                <h1>Zone de Recherche</h1>
+                <div class="slds-m-around_medium filter-container">
+                    <lightning-combobox
+                        name="modeles"
+                        label="Modèles"
+                        value={filterModele}
+                        placeholder="Sélectionnez un Modèle"
+                        options={modeles}
+                        onchange={handleModeleChange}>
+                    </lightning-combobox>
+        
+                    <lightning-combobox
+                        name="produits"
+                        label="Produits"
+                        value={filterProduit}
+                        placeholder="Sélectionnez un Produit"
+                        options={produits}
+                        onchange={handleProduitChange}
+                        disabled={isProduitsDisabled}>
+                    </lightning-combobox>
+        
+                    <lightning-combobox
+                        name="couleurs"
+                        label="Couleurs extérieurs"
+                        value={filterCouleur}
+                        placeholder="Sélectionnez une Couleur extérieure"
+                        options={couleurs}
+                        disabled={isCouleursDisabled}
+                        onchange={handleCouleurChange}>
+                    </lightning-combobox>
+        
+                    <lightning-combobox
+                        name="couleursint"
+                        label="Couleurs intérieurs"
+                        value={filterCouleurInt}
+                        placeholder="Sélectionnez une Garniture"
+                        options={couleursInterieur}
+                        disabled={isCouleursInterieurDisabled}
+                        onchange={handleGarnitureChange}>
+                    </lightning-combobox>
+                    <div if:true={isLoading}>
+                        <lightning-spinner variant="base" size="medium"></lightning-spinner>
+                    </div>
+                    <div class="search-button">
+                        <lightning-button lass="search" variant="brand" label="Rechercher" onclick={handleSearch}></lightning-button>
+                    </div>
+                </div>
+            </div>
+            
+            <template if:true={stock}>
+                <lightning-card >
+                    <template if:false={isConsignationDisabled}>
+                        <div class="div-button">
+                            <lightning-button variant="brand" label="Demande de consignation" onclick={handleDemandeConsignation} ></lightning-button>
+                        </div>
+                    </template>
+                    <h1>Les Stocks disponibles</h1>
+                    <div class="tableHeight slds-scrollable_y div-table">
+                        
+                        <!-- New datatable-->
+                        <div style="max-height: 380px; width: 90%;" class="slds-border_top slds-border_left slds-border_right slds-border_buttom ">
+                            <lightning-datatable
+                                key-field="id"
+                                data={stock}
+                                columns={columns}
+                                onrowselection={getSelectedStockId}
+                                max-row-selection = 1
+                                >
+                            </lightning-datatable>
+                        </div>
+                    </div>
+                    <div  class="pagination-div">
+                        <c-pagination totalrecords={totalStocks} page-size={pageSize} onpagination={handlePagination}></c-pagination>
+                    </div>
+                </lightning-card>
+            </template>
+        </div>
+    </lightning-card>
+</template>

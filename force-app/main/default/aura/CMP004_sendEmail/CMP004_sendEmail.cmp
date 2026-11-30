@@ -1,0 +1,98 @@
+<aura:component controller="Ctrl048_sendEmail">
+    
+    
+    <!--Part 1 [for attribute declare]-->  
+    <aura:attribute name="devisId" type="string"/>
+    <aura:attribute name="isSendEmailOpen" type="boolean"/>
+    <aura:attribute name="isClient" type="boolean"/>
+    
+    
+    <aura:attribute name="contentVertionId" type="string"/>
+    
+    <aura:attribute name="to" type="string"/>
+    <aura:attribute name="copie" type="string"/>
+    <aura:attribute name="cci" type="string"/>
+    <aura:attribute name="attachedFileUrl" type="String"/>
+    <aura:attribute name="subject" type="string"/>
+    <aura:attribute name="body" type="string"/> 
+    <aura:attribute name="whoId" type="string"/> 
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <!-- -->
+                <lightning:buttonIcon iconName="utility:close"
+                                      
+                                      alternativeText="close"
+                                      variant="bare-inverse"
+                                      class="slds-modal__close"
+                                      onclick="{! c.closeModel }"/>
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate"> Envoyer un e-mail </h2>
+                
+            </header>
+            <!--###### MODAL BOX BODY Part Start###### -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                
+                <div class="slds-m-around--medium">
+                    <div class="slds-container--medium">
+                        <div class="slds-form--stacked"> 
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="CC">À</label>
+                                <div class="slds-form-element__control">
+                                    <ui:inputEmail class="slds-input" aura:id="to"  value="{!v.to}" required="true"/>
+                                </div>
+                            </div>
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="CC">Cc</label>
+                                <div class="slds-form-element__control">
+                                    <ui:inputEmail class="slds-input" aura:id="copie"  value="{!v.copie}"/>
+                                </div>
+                            </div>
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="CC">Cci</label>
+                                <div class="slds-form-element__control">
+                                    <ui:inputEmail class="slds-input" aura:id="cci"  value="{!v.cci}"/>
+                                </div>
+                            </div>
+                            <div class="slds-form-element"> 
+                                <label class="slds-form-element__label" for="CC">Pièce jointe</label>
+                                <div class="slds-form-element__control"> 
+                                    <a href='{!v.attachedFileUrl}'><lightning:icon iconName="doctype:attachment"/></a>
+                                    
+                                </div>
+                            </div> 
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="CC">Objet</label>
+                                <div class="slds-form-element__control">
+                                    <ui:inputText class="slds-input" aura:id="subject"  value="{!v.subject}" placeholder="Subject"/>
+                                </div>
+                            </div>
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="textareaSample2">Corps</label>
+                                <div class="slds-form-element__control">
+                                    <lightning:inputRichText aura:id="body" value="{!v.body}" />
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="slds-modal__footer">
+                
+                <lightning:button variant="brand" 
+                                  label="Envoyer"
+                                  title="Envoyer"
+                                  onclick="{!c.sendMail}"/> 
+            </footer>
+            
+        </div>
+    </section>
+    
+   
+    
+</aura:component>

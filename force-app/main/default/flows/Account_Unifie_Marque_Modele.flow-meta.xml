@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Remplir_Marque</name>
+        <label>Remplir Marque</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>Tech_marque_grand_compte</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.CAC_030_Marque_grand_compte__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Marque__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Marque</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Tech_Modele_Grand_Compte</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.CAC_031_Modele_grand_compte__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Modele__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Modele</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <environments>Default</environments>
+    <formulas>
+        <name>Marque</name>
+        <dataType>String</dataType>
+        <expression>IF(
+ISBLANK(TEXT({!$Record.CAC_003_Marque_d_interet__c})), 
+IF(
+    CONTAINS({!Tech_marque_grand_compte}, &quot;;&quot;),
+    LEFT({!Tech_marque_grand_compte}, FIND(&quot;;&quot;, {!Tech_marque_grand_compte}) - 1),
+    {!Tech_marque_grand_compte}
+),
+TEXT({!$Record.CAC_003_Marque_d_interet__c})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Modele</name>
+        <dataType>String</dataType>
+        <expression>IF(
+ISBLANK(TEXT({!$Record.CAC_010_Modele_d_interet__c})), 
+IF(
+    CONTAINS({!Tech_Modele_Grand_Compte}, &quot;;&quot;),
+    LEFT({!Tech_Modele_Grand_Compte}, FIND(&quot;;&quot;, {!Tech_Modele_Grand_Compte}) - 1),
+    {!Tech_Modele_Grand_Compte}
+),
+TEXT({!$Record.CAC_010_Modele_d_interet__c})
+)</expression>
+    </formulas>
+    <interviewLabel>[ Account ] Unifie Marque/Modèle {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>[ Account ] Unifie Marque/Modèle</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Remplir_Marque</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Tech_marque_grand_compte</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Tech_Modele_Grand_Compte</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

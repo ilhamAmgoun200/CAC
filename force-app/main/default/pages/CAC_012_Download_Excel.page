@@ -1,0 +1,31 @@
+<apex:page contentType="application/vnd.ms-excel#RapportCommercial.xls" showHeader="false" sidebar="false" standardStylesheets="false" controller="CAC_017_RapportCommercial" action="{!getDataToExport}" readOnly="true">
+    <head>
+        <meta http-equiv="Content-Type" content="text/HTML;charset=UTF-8" />
+        
+    </head>
+    
+    <apex:pageBlock >
+        <apex:pageBlockTable value="{!dataToDownload}" var="myAccount" style="border:solid 1px #8c8c8c">
+            <apex:column value="{!myAccount.objAccount.sexSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Sex}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.name}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Nom_complet}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.firstInteractionSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Date_du_1er_contact}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.lastInterDateSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Date_du_derniere_interaction}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.statusLastInterSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Statut_du_derniere_interaction_du_CC}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.nextTaskDateSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Piste_Date}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.nextTaskStatusSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Type_du_prochaine_tache}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.typeClientSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Type_client}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.fonctionSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Fonction}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.billingCitySS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Ville_de_facturation}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.totalChassisSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Nbr_de_chassis_livres}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.totalChassReserveSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_total_chassis_livre}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.essaiSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Essai}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.futurModelSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Modele_d_achat_futur}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.sourceSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Source_contact}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.commentSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Commentaire}</apex:facet> </apex:column>
+            <apex:column value="{!myAccount.objAccount.emailSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Email}</apex:facet> </apex:column>
+            <apex:column style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Telephone}</apex:facet>{!myAccount.objAccount.phoneSS}&nbsp; </apex:column>
+            <apex:column value="{!myAccount.objAccount.adressSS}" style="border:solid 1px #8c8c8c"> <apex:facet name="header">{!$Label.RC_Adresse}</apex:facet> </apex:column> 
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+    
+</apex:page>

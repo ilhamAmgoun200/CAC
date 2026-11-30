@@ -1,0 +1,60 @@
+<template>
+    <lightning-card title="Permuter entre deux clients" icon-name="standard:crypto_transaction_envelope_item">
+    <!-- First Client Search Section -->
+    <lightning-card title="Rechercher le premier client" icon-name="utility:internal_share">
+        <div class="slds-m-around_medium search-div slds-m-bottom_small">
+            <lightning-record-edit-form object-api-name="Opportunity">
+                <lightning-input-field class="input1" field-name="AccountId" onchange={handleInputChange1} > </lightning-input-field>
+                <div class="button-container">
+                    <lightning-button variant="brand"  icon-name="utility:check" label="Rechercher" class="button" onclick={handleRechercher1} icon-nam></lightning-button>
+                    <lightning-button label="Annuler" icon-name="utility:undo" class="button" onclick={handleAnnuler1}></lightning-button>
+                </div>
+            </lightning-record-edit-form>            
+        </div>
+
+        <!-- Product Table for Client 1 -->
+        <template if:true={resultatclient1}>
+            <lightning-datatable 
+                    key-field="id" 
+                    data={resultatclient1} 
+                    columns={columns} 
+                    onrowselection={handleRowSelection1}
+                    max-row-selection = 1
+            ></lightning-datatable>
+        </template>
+    </lightning-card>
+    <hr class="slds-m-top_small slds-m-bottom_small">
+
+    <!-- Second Client Search Section -->
+    <lightning-card title="Rechercher le deuxième client" icon-name="utility:internal_share">
+        <div class="slds-m-around_medium search-div">
+            <lightning-record-edit-form object-api-name="Opportunity">
+                <lightning-input-field class="input2" field-name="AccountId" onchange={handleInputChange2}> </lightning-input-field>
+                <div class="button-container">
+                    <lightning-button variant="brand"  icon-name="utility:check" class="button" label="Rechercher" onclick={handleRechercher2}></lightning-button>
+                    <lightning-button icon-name="utility:undo" class="button" label="Annuler" onclick={handleAnnuler2}></lightning-button>
+                </div>
+            </lightning-record-edit-form>            
+        </div>
+
+        <!-- Product Table for Client 2 -->
+        <template if:true={resultatclient2}>
+            <lightning-datatable 
+                key-field="id" 
+                data={resultatclient2} 
+                columns={columns} 
+                onrowselection={handleRowSelection2}
+                max-row-selection = 1
+            ></lightning-datatable>
+        </template>
+    </lightning-card>
+
+        <!-- Permuter Button -->
+    <div class="slds-align_absolute-center slds-m-top_large slds-m-top_small">
+        <lightning-button slot="actions" icon-name="utility:undeprecate" variant="brand" icon-position="right" label="Permuter" onclick={handlePermuter} class="blueBackgroundButton"></lightning-button>
+    </div>
+
+    
+    </lightning-card>
+
+</template>

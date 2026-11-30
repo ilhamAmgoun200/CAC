@@ -1,0 +1,92 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes" 
+                controller="CTL001_SearchProduct" 
+                access="global"> 
+    <!-- Attributes /-->
+    <aura:attribute name="data" type="Object"/>
+    <aura:attribute name="opp" type="Opportunity"/>
+    <aura:attribute name="localisation" type="String"/>
+    <aura:attribute name="type" type="String"/>
+    <aura:attribute name="filterLogic" type="String"/>
+    <aura:attribute name="isproduct" type="Boolean"/>
+    <aura:attribute name="isstock" type="Boolean"/>
+    <aura:attribute name="Isoffer" type="Boolean"/>
+    
+    <aura:attribute name="consultation" type="Boolean"/>
+    <aura:attribute name="isTestDrive" type="Boolean" default="false" />
+    <aura:attribute name="isstockVN" type="Boolean"/>
+    <aura:attribute name="isstockVO" type="Boolean"/>
+    <aura:attribute name="issConcession" type="Boolean"/>
+    <aura:attribute name="filterValues" type="Map" default="{}"/>
+    <aura:attribute name="searchKeyvalue" type="String" default =""/>
+    <aura:attribute name="pageSize" type="Integer" default="100"/>
+    <aura:attribute name="currentObj" type="String" default="Product2"/>
+    <aura:attribute name="columns" type="List"/>
+    <aura:attribute name="pageNumber" type="Integer" default="1"/>
+    <aura:attribute name="isLastPage" type="Boolean" default="false"/>
+    <aura:attribute name="dataSize" type="Integer" default="0"/> 
+    <aura:attribute name="selectedRowsCount" type="Integer" default="0"/>
+    <aura:attribute name="currentSelectedRows" type="List" />
+    <aura:attribute name="overallSelectedRows" type="List" />
+    <aura:attribute name="allDataSize" type="Integer" default="0"/> 
+    <aura:attribute name="spinner" type="boolean" default="FALSE"/>
+    
+    
+    <!-- Handlers /-->
+    <aura:handler name="change" value="{!v.data}" action="{!c.handleDataChange}"/>
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}"/>
+    
+    <!-- Methods /-->
+    <aura:method name="resetSelection" action="{!c.resetSelection}" access="PUBLIC"/> 
+    
+    <!-- Content /-->
+    <c:CMP001_Spinner spinner="{!v.spinner}"></c:CMP001_Spinner>
+    <div class="slds-m-around_small" >
+        <div class="slds-clearfix">
+            <div class="slds-page-header" role="banner">
+                <aura:if isTrue="{! v.dataSize > 0 }">
+                    <div class="slds-float_right">            
+                        <lightning:button label="Previous" iconName="utility:chevronleft" iconPosition="left"
+                                          onclick="{!c.handlePrev}" disabled="{! v.pageNumber == 1}"/>
+                        <lightning:button label="Next" iconName="utility:chevronright" iconPosition="right"
+                                          disabled="{! v.isLastPage}" onclick="{!c.handleNext}"/>
+                    </div>
+                </aura:if>
+                <aura:if isTrue="{!v.isstock}">
+                    <p class="slds-page-header__title">Stocks </p>
+                    
+                </aura:if>
+            </div>
+        </div>
+      
+        
+        
+            <div class="datatable-container">
+                <lightning:datatable aura:id="dataList"
+                                     columns="{!v.columns}"
+                                     maxRowSelection="{!IF(v.type=='consultation',0,1)}"
+                                     data="{!v.data}"
+                                     keyField="Id"
+                                     selectedRows="{!v.currentSelectedRows}"
+                                     onrowselection="{!c.selectedRows}"
+                                     onrowaction="{!c.handleRowAction}"
+                                     minColumnWidth="120" />
+            </div>                   
+        
+        
+        
+        <div class="slds-clearfix">
+            <div class="slds-page-header" role="banner">
+                <aura:if isTrue="{! v.dataSize > 0 }">
+                    <div class="slds-float_right">            
+                        <lightning:button label="Previous" iconName="utility:chevronleft" iconPosition="left"
+                                          onclick="{!c.handlePrev}" disabled="{! v.pageNumber == 1}"/>
+                        <lightning:button label="Next" iconName="utility:chevronright" iconPosition="right"
+                                          disabled="{! v.isLastPage}" onclick="{!c.handleNext}"/>
+                    </div>
+                    <p class="slds-page-header__title">Page {!v.pageNumber} | Affichage des enregistrements de {! ((v.pageNumber-1)*v.pageSize)+' à '+((v.pageNumber-1)*v.pageSize+v.dataSize)} / {!v.allDataSize}</p>
+                </aura:if>
+            </div>
+        </div>
+    </div>
+    <!-- End /-->
+</aura:component>

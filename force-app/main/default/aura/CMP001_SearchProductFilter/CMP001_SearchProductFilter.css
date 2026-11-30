@@ -1,0 +1,35 @@
+.THIS .filter-container{
+    max-height: 23vh !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.THIS .simple-imput{
+    width: 100% !important;
+}
+
+.THIS .slds-button-group{
+    width: 100%;
+    display: flex;
+    justify-content: end;
+}
+
+.THIS .slds-float_right,
+.THIS .slds-float--right {
+    float: none;
+}
+
+@media only screen and (max-width : 768px){
+    .THIS .slds-grid {
+    	display: block;
+	}
+    .THIS .slds-size_1-of-4,
+    .THIS .slds-size--1-of-4 {
+        width: 95%;
+        padding-bottom: 7px;
+	}
+    .THIS .slds-form-element__label {
+        display: block;
+        width: 100%;
+	}
+}

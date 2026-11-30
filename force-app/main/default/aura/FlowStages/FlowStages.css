@@ -1,0 +1,13 @@
+.THIS .slds-path__nav { margin-right: 0; }
+.THIS .slds-path__item:only-child { border-radius: 15rem; }
+.THIS .slds-tabs--path .slds-is-complete {
+    background-color: rgb(161, 29, 110) !important;
+}
+.THIS .slds-scope .slds-path__nav .slds-is-complete:before{
+    
+    background: rgb(161, 29, 110) !important;
+} 
+.THIS .slds-scope .slds-path__nav .slds-is-complete:after{
+    
+	background: rgb(161, 29, 110) !important;    
+}

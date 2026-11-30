@@ -1,0 +1,15 @@
+<apex:page standardController="CAC_020_Test_Drive__c" extensions="CAC_009_TestDriveController" showHeader="false" title="Test Drive PDF" showQuickActionVfHeader="false">
+    <apex:slds />
+    <apex:form >
+        <center>
+            <apex:commandButton action="{!savepdf}" value="Enregistrer" styleClass="slds-button slds-button_brand" />
+            <apex:commandButton action="{!Cancel}" value="Annuler" styleClass="slds-button slds-button_neutral" />
+        </center>
+        <br/>
+        <center>
+            <apex:iframe height="700px" width="700px" src="/apex/CAC_004_TestDrive?id={!testDrive.Id}#toolbar=0" />
+        </center>
+    </apex:form>
+    <br/><br/><br/>
+    <footer class="slds-modal__footer"></footer>
+</apex:page>

@@ -1,0 +1,138 @@
+<apex:page renderAs="pdf" showHeader="false" standardStylesheets="false" sidebar="false" applyHtmlTag="false" controller="CAC_008_BonSortie" >
+
+    <!-- Stylesheets --> 
+    <html>
+        <head>
+            <style>
+                @page {
+                margin-top: 1cm;
+                margin-bottom: 3.3cm;
+                margin-right: 0.8cm;
+                margin-left: 0.8cm;
+                @top-center {
+                content: element(header);
+                }
+                @bottom-center {
+                content: element(footer);
+                } 
+                }
+                .footer {
+                display: block;
+                position: running(footer);
+                }
+                .header {
+                position: running(header);
+                }
+                .pagenumber:before {
+                content: counter(page);
+                }
+                .pagecount:before {
+                content: counter(pages);
+                }
+            </style>
+        </head>
+        
+        
+        <body>
+            <!-- Doc header -->
+            <!-- Doc header -->
+            <div class="header">
+                <table style="width: 100%;">
+                    <tr>
+                        <td style="width: 40%; text-align: left;">
+                          <div>
+                            <apex:image rendered="{!NOT(ISNULL(succursale.CAC_003_Header__c))}" url="{!succursale.CAC_003_Header__c}" width="200px"  />
+                        </div>
+                            
+                        </td>
+                        <td style="width: 40%; ">
+                          
+                        </td>                        
+                        <td style="width: 40%; text-align: left;">
+                          
+                        </td>
+                    </tr>
+                </table>
+            </div>
+          <!-- Doc footer -->
+          <div class="footer" style="font-family: sans-serif;">
+              <table style="width: 100%;">
+                <tr>
+                    <td style="width: 10%;">  
+                    </td>
+                    <td style="width: 80%; ">
+                      <apex:image rendered="{!NOT(ISNULL(succursale.CAC_004_Footer__c))}" url="{!succursale.CAC_004_Footer__c}" height="100" />
+                    </td>                        
+                    <td style="width: 10%;">
+                    </td>
+                </tr>
+            </table>
+          </div>
+            <div style="font-size :100%">
+                <br/><br/><br/>
+                <center>
+                    <u><H2> BON DE SORTIE  N° {!lststock[0].Name}</H2></u>
+                </center>
+
+                    <br/>
+
+                    <table width="100%">
+                        <tr>
+                            <td width="20%">
+                                Date &nbsp;&nbsp;: 
+                            </td>
+                            <td>
+                                <apex:outputText value=" {0,date,dd'/'MM'/'yyyy}">
+                                    <apex:param value="{!dateimpression}" /> 
+                                </apex:outputText>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="20%">
+                                Heure &nbsp;&nbsp;:
+                            </td>
+                            <td>
+                                {!currentTimeValue}
+                            </td>
+                        </tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="40%">Numéro d'immatriculation&nbsp;&nbsp;: </td><td>{!lststock[0].CAC_106_Immatriculation__c}</td></tr>
+                        <tr><td width="20%">Numéro de châssis&nbsp;&nbsp;: </td><td>{!lststock[0].CAC_136_Numero_de_chassis__c}</td></tr>
+                        <tr><td width="20%">Modèle&nbsp;&nbsp;: </td><td>{!lststock[0].CAC_159_Produit__r.Name}</td></tr>
+                        <tr><td width="20%">Peinture&nbsp;&nbsp;: </td><td>{!lststock[0].CAC_190_Couleur_exterieure__r.Name}</td></tr>
+                        <tr><td width="20%">Garniture&nbsp;&nbsp;: </td><td>{!lststock[0].CAC_189_Garniture__r.Name}</td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%"> </td><td></td></tr>
+                        <tr><td width="20%">Client&nbsp;&nbsp;&nbsp;&nbsp;: </td><td>{!client}</td></tr>
+                        <tr><td width="20%">Conseiller commercial : </td><td>{!lststock[0].CAC_031_Commercial__r.Name}</td></tr>
+                        <tr><td width="20%">Conseiller service : </td><td>{!lststock[0].CAC_143_Opportunite__r.CAC_031_NomConseiller_de_servicePresente__c}</td></tr>
+                        <tr><td width="20%">Pièces manquantes : </td><td>{!lststock[0].CAC_143_Opportunite__r.Pi_ces_manquantes__c}</td></tr>
+                    </table>
+
+                    <br/> <br/> <br/>
+                    Observations: <br/>
+                    ..........................................................................................................................................................................................................
+                    <br/>
+                    .......................................................................................................................................................................................................... 
+
+                    <br/><br/><br/><br/>
+                    <center> Signature du Service Livraison   </center>                                                   
+            </div>
+        </body>
+    </html>
+</apex:page>

@@ -1,0 +1,131 @@
+<aura:component  Implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickAction,force:appHostable,forceCommunity:availableForAllPageTypes,lightning:availableForFlowScreens" access="global"
+                controller = "CTL0001_AddProduct">
+    <aura:attribute name="checked" type="Boolean" default="false"/>
+    <aura:attribute name="opp" type="Opportunity" access="global"/>
+    <aura:attribute name="prixVehiculeHT" type="Decimal"/>
+    <aura:attribute name="prixVenteHorsDP" type="Decimal"/>
+    <aura:attribute name="IsTaxeLuxe" type="Boolean" default="false" />
+    <aura:attribute name="Dp" type="Decimal" />
+    <aura:attribute name="oppLineId" type="String"/>
+    <aura:attribute name="currentObj" type="String"/>
+    <aura:attribute name="oppProduct" type="OpportunityLineItem"/>
+    <aura:attribute name='spinner' type='Boolean' default="FALSE" />
+
+   
+    
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    
+    <!--section 1 start-->  
+    <div class="slds-section  slds-is-open" aura:id="section1">
+        <!--section header-->
+        <h3 class="slds-section__title">
+            <button aria-controls="filterControl" class="slds-button slds-section__title-action">
+                <span onclick="{!c.toggleSection}" data-auraId="section1">
+                    <lightning:icon iconName="utility:switch"
+                                    size="x-small"
+                                    class="slds-section__title-action-icon slds-button__icon_left"
+                                    alternativeText="button icon" 
+                                    />
+                </span>
+                <span class="slds-truncate" title="Information Prix">Simulation de Prix</span>
+            </button>
+        </h3>
+        <!--section body-->
+        <div class="slds-section__content" id="filterControl">
+                <div style="display:flex; gap:1rem">
+                    <lightning:input style="flex:1" disabled="true" label="Nom du Produit"  type="Text" value="{!v.oppProduct.Product2.Name}"/>  	
+                </div>
+            <div style="display:flex; gap:1rem">
+                <lightning:input style="flex:1" disabled="true" label="Prix public (TTC)"  type="number" formatter="currency" value="{!v.oppProduct.Product2.CAC_026_Prix_public_TTC__c}" />
+                <lightning:input style="flex:1" disabled="true" label="Prix peinture (TTC)"  type="number" formatter="currency" value="{!v.oppProduct.CAC_042_Couleur_exterieure__r.CAC_002_Prix__c}" />
+                <lightning:input style="flex:1" disabled="true" label="Prix options (TTC)"  type="number" formatter="currency" value="{!v.oppProduct.Prix_options__c}" />
+
+            </div>
+            <div style="display:flex; gap:1rem">
+                <lightning:input style="flex:1" disabled="true" label="Prix vehicule HT"  type="number" formatter="currency" value="{!v.prixVehiculeHT}" />
+                <lightning:input style="flex:1" disabled="true" label="Frais de mise en service HT"  type="number" formatter="currency" value="{!v.oppProduct.CAC_011_Frais_de_mise_en_service_HT__c}"/>
+
+            </div>
+            <div style="display:flex; gap:1rem">
+                <lightning:input style="flex:1" disabled="true" label="Total véhicule(s) HT (Hors DP et FI)"  type="number" formatter="currency" value="{!v.prixVehiculeHT + v.oppProduct.CAC_011_Frais_de_mise_en_service_HT__c}"/>
+                <lightning:input style="flex:1" disabled="true" label="TVA/Total véhicule(s) HT"  type="number" formatter="currency" value="{!(v.prixVehiculeHT + v.oppProduct.CAC_011_Frais_de_mise_en_service_HT__c)*0.2}"/>
+            </div>  
+            <div style="display:flex; gap:1rem">
+                <lightning:input style="flex:1" disabled="true" label="Prix de véhicule(s) TTC"  type="number" formatter="currency" value="{!(v.prixVehiculeHT + v.oppProduct.CAC_011_Frais_de_mise_en_service_HT__c)*1.2}"/>
+                <lightning:input style="flex:1" disabled="true" label="Frais d'immatriculation"  type="number" formatter="currency" value="{!v.oppProduct.CAC_009_Frais_d_immatriculation__c}"/>
+
+            </div>
+            <div style="display:flex; gap:1rem">
+                <lightning:input style="flex:1" disabled="true" label="Prix public clé en main (hors DP)"  type="number" formatter="currency" value="{!v.oppProduct.CAC_022_Prix_public_cle_en_main_hors_DP__c}"/>
+                <lightning:input style="flex:1" disabled="true" label="Droit proportionnel initiale"  type="number" formatter="currency" value="{!v.Dp}"/>
+            </div>
+            <div class="slds-section  slds-is-open" aura:id="section3">
+                <!--section header-->
+                <h3 class="slds-section__title">
+                    <button aria-controls="filterControl3" class="slds-button slds-section__title-action">
+                        <span onclick="{!c.toggleSection}" data-auraId="section3">
+                            <lightning:icon iconName="utility:switch"
+                                            size="x-small"
+                                            class="slds-section__title-action-icon slds-button__icon_left"
+                                            alternativeText="button icon" 
+                                            />
+                        </span>
+                        <span class="slds-truncate" title="">Prix de vente clé en main TTC et Remise appliquée % (prix conseillé)</span>
+                    </button>
+                </h3>
+                <!--section body-->
+                <div class="slds-section__content" id="filterControl3" >
+                    
+                   
+                        <lightning:input style="padding-top: 5px;"
+                                     name="toggle"
+                                     label="Prix de vente / remise"
+                                     type="toggle"
+                                     checked="{!v.checked}"
+                                     onchange="{!c.handleToggleChanged}">
+                    </lightning:input>
+                    <div style="display:flex; gap:1rem">
+                        <lightning:input style="flex:1" disabled="{!not(v.checked)}" label="{!IF(v.oppProduct.CAC_003_Destockage__c,'Prix déstockage clé en main (hors DP)','Prix de vente clé en main (hors DP)')}"  type="number" formatter="currency" value="{!v.oppProduct.CAC_023_Prix_de_vente_cle_en_main_hor_DP__c}" onchange="{!c.onChangeUnitPrice}" required="true" step="0.01"/>
+                        <lightning:input style="flex:1" disabled="{!v.checked}" label="{!IF(v.oppProduct.CAC_003_Destockage__c,'Remise appliquée % (Prix déstockage)','Remise appliquée % (Prix de conseillé)')}"  type="number" maxlength="4" formatter="percent-fixed" value="{!v.oppProduct.CAC_063_Remise_applique_prix_conseill_HT__c}" onchange="{!c.onChangeDiscount}" required="true" step="0.01"/>
+
+                    </div>
+                    <div style="display:flex; gap:1rem">
+                        <lightning:input style="flex:1" label="Commentaire sur la remise appliquée % (prix conseillé)"  type="text" value="{!v.oppProduct.Description}"/>
+                        <lightning:input style="flex:1" disabled="true" label="Remise appliquée % (Prix de public)"  type="number" min="0" max="100" maxlength="4" formatter="percent-fixed" value="{!v.oppProduct.CAC_054_Remise_appliqu_e_prix_public_HT__c}" required="true" step="0.01"/>
+
+                    </div>
+                  <div style="display:flex; gap:1rem">
+                        <lightning:input style="flex:1" disabled="true" label="Montant de la remise (Prix de public)"  type="number"  formatter="currency" value="{!v.prixVehiculeHT * v.oppProduct.CAC_054_Remise_appliqu_e_prix_public_HT__c/100}"  step="0.01"/>
+                        <lightning:input style="flex:1" disabled="true" label="Montant de la remise (Prix conseillé)"  type="number"  formatter="currency" value="{!(v.oppProduct.CAC_023_Prix_de_vente_cle_en_main_hor_DP__c - v.oppProduct.CAC_009_Frais_d_immatriculation__c - v.oppProduct.CAC_011_Frais_de_mise_en_service_HT__c*1.2)  * v.oppProduct.CAC_063_Remise_applique_prix_conseill_HT__c/100}"  step="0.01"/>
+
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex; gap:1rem">
+                <lightning:input style="flex:1" disabled="true" label="Droit proportionnel"  type="number" formatter="currency" value="{!v.oppProduct.CAC_027_Droit_proportionnel__c}" step="0.01"/>
+                <lightning:input style="flex:1" disabled="true" label="TVA/Droits proportionnels"  type="number" formatter="currency" value="{!v.oppProduct.CAC_027_Droit_proportionnel__c*0.2}" step="0.01"/>
+
+            </div>
+            <div style="display:flex; gap:1rem">
+                <lightning:input disabled="true" style="flex:1" label="Quantité"  type="number" formatter="number" value="{!v.oppProduct.Quantity}"/>
+                <lightning:input style="flex:1" disabled="true" label="Prix de vente clé en main"  type="number" formatter="currency" value="{!(v.oppProduct.CAC_023_Prix_de_vente_cle_en_main_hor_DP__c + v.oppProduct.CAC_027_Droit_proportionnel__c*1.2)}" step="0.01"/>
+            </div>
+          
+           
+        </div>
+
+    </div>
+ 
+  
+   
+       <footer style="position: sticky; height: 45px; bottom: -16px; background: #ffffff; display: flex; justify-content: end; align-items: end; padding: 45px 11px 14px 0px;">
+        <div >
+            <button class="slds-button slds-button_neutral" onclick="{!c.closePopup}">Quitter</button>
+            <button class="slds-button slds-button_brand" onclick="{!c.save}">Enregistrer</button>
+        </div>
+    </footer>
+    <c:CMP001_Spinner spinner="{!v.spinner}"></c:CMP001_Spinner>
+
+</aura:component>

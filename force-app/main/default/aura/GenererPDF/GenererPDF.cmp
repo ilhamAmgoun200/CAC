@@ -1,0 +1,83 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" controller="Ctrl047_GenerateCustomQuote">
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/> 
+    
+    <aura:attribute name="devisfields" type="Object"/>
+    <aura:attribute name="recordError" type="String"/>
+    <aura:attribute name="isOpen" type="boolean" default="false"/>
+    <aura:attribute name="isSendEmail" type="boolean" default="false"/>   
+    <aura:attribute name="isClient" type="boolean" default="false"/> 
+    
+
+    
+    <force:recordData aura:id="recordLoader"
+                      layoutType="FULL"
+                      recordId="{!v.recordId}"
+                      targetError="{!v.recordError}"                      
+                      targetFields="{!v.devisfields}"
+                      fields="canBeGenerated__c,Tech_emailCanBeSentToExpert__c,Tech_emailCanBeSentToCustomer__c,Devis_genere__c,Dossier__r.Email_expert__c,Dossier__r.Email__c"
+                      mode="VIEW"/>
+  
+    <div class="slds-align_absolute-center">
+        <ul class="slds-button-group-row" >
+            <li class="slds-button-group-item">
+                <aura:if isTrue="{!v.devisfields.canBeGenerated__c}"> 
+                    <lightning:button aura:id="generatebutton" label="Générer devis PDF" onclick="{!c.openModel}" iconName="action:new_note" iconPosition="left" />
+                    <aura:set attribute="else">  
+                        <lightning:button variant="neutral" disabled="true"  label="Impossible de générer le devis PDF"/>
+                    </aura:set>
+                </aura:if> 
+            </li>
+            <li class="slds-button-group-item">
+                <aura:if isTrue="{!and(v.devisfields.Tech_emailCanBeSentToCustomer__c, v.devisfields.Devis_genere__c) }"> 
+                    <lightning:button aura:id="sendEmailToClient" label="Envoyer le devis au client" onclick="{!c.customerEmail}"  iconPosition="left" />
+                  
+                </aura:if> 
+            </li>
+            <li class="slds-button-group-item">
+                <aura:if isTrue="{!and(v.devisfields.Tech_emailCanBeSentToExpert__c, v.devisfields.Devis_genere__c) }"> 
+                    <lightning:button aura:id="sendEmailToExpert" label="Envoyer le devis à l'expert" onclick="{!c.expertEmail}" iconPosition="left" />
+                   
+                </aura:if> 
+            </li>
+        </ul>
+    </div>
+    
+    
+    <!--Modals-->
+    <aura:if isTrue="{!v.isOpen}">
+        <section id="modalpdf" role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- ###### MODAL BOX HEADER Start ######-->
+                <header class="slds-modal__header">
+                    <lightning:buttonIcon iconName="utility:close"
+                                          onclick="{! c.closeModel }"
+                                          alternativeText="close"
+                                          variant="bare-inverse"
+                                          class="slds-modal__close"/>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate"> Devis Sinistre PDF </h2>
+                </header>
+                <!--###### MODAL BOX BODY Part Start###### -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    
+                    <iframe src="{!'https://cac-2--dms.sandbox.lightning.force.com/apex/VF047_GenerateCustomQuote?Id=' + v.recordId }" width="100%" height="500px;" frameBorder="0"/>
+                    
+                </div>
+                
+                <footer class="slds-modal__footer">
+                    
+                    <lightning:button variant="brand" 
+                                      label="Enregistrer PDF"
+                                      title="Save as file"
+                                      onclick="{!c.savePDF}"/> 
+                </footer>
+            </div>
+        </section>
+    </aura:if>
+    <aura:if isTrue="{!v.isSendEmail}">
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <c:CMP004_sendEmail devisId='{!v.recordId}' contentVertionId='0683E000000gVjaQAE' isSendEmailOpen='{!v.isSendEmail}' isClient='{!v.isClient}'/>
+        </section>
+    </aura:if> 
+    
+</aura:component>

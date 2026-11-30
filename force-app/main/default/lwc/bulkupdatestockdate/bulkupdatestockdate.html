@@ -1,0 +1,61 @@
+<template>
+    <lightning-card title="Mise à jour en masse - Date d'enregistrement Incadea" icon-name="standard:file">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+
+            <p class="slds-m-bottom_small slds-text-body_small">
+                Le fichier Excel doit contenir deux colonnes : <b>Stock Id</b> (Id Salesforce 18 caractères)
+                et <b>Date</b> (date d'enregistrement Incadea).
+            </p>
+
+            <div class="slds-form-element slds-m-bottom_medium">
+                <lightning-input
+                    type="file"
+                    label="Fichier Excel (.xlsx)"
+                    accept=".xlsx"
+                    onchange={handleFileChange}
+                ></lightning-input>
+            </div>
+
+            <template if:true={fileName}>
+                <p class="slds-m-bottom_small">
+                    Fichier sélectionné : <b>{fileName}</b> — {recordCount} ligne(s) détectée(s)
+                </p>
+            </template>
+
+            <template if:true={hasPreview}>
+                <div class="slds-m-bottom_medium" style="height: 300px;">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={previewRows}
+                        columns={previewColumns}
+                        hide-checkbox-column
+                    ></lightning-datatable>
+                </div>
+
+                <lightning-button
+                    variant="brand"
+                    label="Lancer la mise à jour"
+                    onclick={handleUpdate}
+                    disabled={isLoading}
+                ></lightning-button>
+            </template>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Traitement en cours" size="small"></lightning-spinner>
+            </template>
+
+            <template if:true={showResults}>
+                <h3 class="slds-text-heading_small slds-m-top_medium slds-m-bottom_small">Résultats</h3>
+                <div style="height: 300px;">
+                    <lightning-datatable
+                        key-field="recordId"
+                        data={resultRows}
+                        columns={resultColumns}
+                        hide-checkbox-column
+                    ></lightning-datatable>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

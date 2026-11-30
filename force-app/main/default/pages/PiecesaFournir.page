@@ -1,0 +1,193 @@
+<apex:page renderAs="pdf"
+            showHeader="false"
+           sidebar="false"
+           standardStylesheets="false"
+           applyBodyTag="false"
+           applyHtmlTag="false">
+    <html>
+    <head>
+    <style type="text/css">
+        .pieces-page {
+            background: #efefef;
+            border-top: 4px solid #2f4d73;
+            padding: 8px 28px 18px 28px;
+            color: #344f73;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .pieces-page .doc-section {
+            margin-bottom: 10px;
+        }
+
+        .pieces-page .last-section {
+            margin-bottom: 0;
+        }
+
+        .pieces-page h2,
+        .pieces-page h3 {
+            margin: 0 0 4px 0;
+            color: #344f73;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .pieces-page .page-title {
+            margin: 0 0 10px 0;
+            color: #344f73;
+            font-weight: 700;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .pieces-page .sub-block {
+            margin-bottom: 2px;
+        }
+
+        .pieces-page .intro-text {
+            margin: 0 0 6px 0;
+            color: #344f73;
+            font-weight: 500;
+        }
+
+        .pieces-page .doc-list,
+        .pieces-page .relation-list {
+            margin: 0;
+            padding-left: 38px;
+            list-style-type: disc;
+        }
+
+        .pieces-page .doc-list li,
+        .pieces-page .relation-list li {
+            margin: 2px 0;
+            padding-left: 8px;
+            font-weight: 500;
+        }
+
+        .pieces-page .relation-row {
+            margin-top: 2px;
+            border-collapse: collapse;
+        }
+
+        .pieces-page .relation-row td {
+            vertical-align: top;
+        }
+
+        .pieces-page .relation-title {
+            width: 240px;
+            color: #344f73;
+            font-weight: 500;
+            padding-top: 2px;
+            padding-right: 32px;
+        }
+
+        .pieces-page .relation-list {
+            padding-left: 24px;
+            margin: 0;
+        }
+    </style>
+    </head>
+    <body>
+
+    <div class="pieces-page">
+    <h1 class="page-title">Pièces à Fournir</h1>
+    <div class="doc-section">
+        <h2>Pièces communes :</h2>
+        <ul class="doc-list">
+            <li>Copie CIN.</li>
+            <li>Justificatif d’adresse (moins de 3 mois).</li>
+            <li>Trois derniers relevés bancaires.</li>
+            <li>Spécimen de chèque ou le Relevé d’Identité Bancaire.</li>
+        </ul>
+    </div>
+
+    <div class="doc-section">
+        <h2>Joignez également :</h2>
+
+        <div class="sub-block">
+            <h3>Si vous êtes Fonctionnaire :</h3>
+            <ul class="doc-list">
+                <li>Etat d’engagement ou attestation de salaire.</li>
+            </ul>
+        </div>
+
+        <div class="sub-block">
+            <h3>Si vous êtes Retraité :</h3>
+            <ul class="doc-list">
+                <li>Attestation de pension.</li>
+            </ul>
+        </div>
+
+        <div class="sub-block">
+            <h3>Si vous êtes Salarié :</h3>
+            <ul class="doc-list">
+                <li>Deux derniers bulletins de paie.</li>
+                <li>Attestation de travail.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="doc-section">
+        <h2>Pour les Sociétés :</h2>
+        <ul class="doc-list">
+            <li>Copie du registre de commerce (Modèle J).</li>
+            <li>Copie des statuts.</li>
+            <li>Spécimen de chèque société.</li>
+        </ul>
+    </div>
+
+    <div class="doc-section">
+        <div class="sub-block">
+            <h3>Si vous exercez une Profession libérale :</h3>
+            <ul class="doc-list">
+                <li>Copie de la carte professionnelle ou Registre de Commerce (modèle J).</li>
+            </ul>
+        </div>
+
+        <div class="sub-block">
+            <h3>Si vous êtes Commerçant :</h3>
+            <ul class="doc-list">
+                <li>Copie du registre de commerce (Modèle J).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="doc-section">
+        <h2>Pour les Loueurs :</h2>
+        <ul class="doc-list">
+            <li>Copie du Registre de commerce (modèle J)</li>
+            <li>Copie des statuts.</li>
+            <li>Copie de la décision définitive.</li>
+            <li>Etat de Parc Automobile.</li>
+            <li>Copie des cartes grises du Parc Automobile.</li>
+        </ul>
+
+        <table class="relation-row" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+                <td class="relation-title">Si nouvelle relation</td>
+                <td>
+                    <ul class="relation-list">
+                        <li>attestation de blocage</li>
+                        <li>Plan du local délivré par la commune</li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="doc-section last-section">
+        <h2>Si vous êtes Ancien client :</h2>
+        <p class="intro-text">
+            Aucun changement, seul les anciens clients loueurs qui nécessitent uniquement les pièces suivantes :
+        </p>
+        <ul class="doc-list">
+            <li>Copie CIN du gérant.</li>
+            <li>Trois derniers relevés bancaires.</li>
+            <li>Mise à jour état de Parc Automobile.</li>
+        </ul>
+    </div>
+</div>
+    </body>
+    </html>
+</apex:page>

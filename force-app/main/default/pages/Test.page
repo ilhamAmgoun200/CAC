@@ -1,0 +1,7 @@
+<apex:page controller="ReportDownloadVFController"
+           contentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+           showHeader="false" sidebar="false">
+    <apex:outputPanel layout="none">
+        {!fileBody}
+    </apex:outputPanel>
+</apex:page>

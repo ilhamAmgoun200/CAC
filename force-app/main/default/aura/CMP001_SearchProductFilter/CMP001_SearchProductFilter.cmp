@@ -1,0 +1,62 @@
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:lightningQuickAction,lightning:isUrlAddressable,force:appHostable" access="global"
+                controller="CTL001_SearchProductFilterController">
+    <!-- Attributes -->
+    <aura:attribute name="selectedObj" type="String"/>
+    <aura:attribute name="isproduct" type="Boolean"/>
+    <aura:attribute name="isstock" type="Boolean"/>
+    <aura:attribute name="opp" type="Opportunity"/>
+    <aura:attribute name="isTestDrive" type="Boolean" default="false" />
+    <aura:attribute name="isstockVN" type="Boolean"/>
+    <aura:attribute name="isstockVO" type="Boolean"/>
+    <aura:attribute name="filters" type="List" default="[]"/>
+    <aura:attribute name="fields" type="List"/>
+    <aura:attribute name="fieldsMap" type="Map"/>
+    <aura:attribute name="operators" type="List"/>
+    <aura:attribute name="selectedField" type="String"/>
+    <aura:attribute name="ProductSearchKeyvalue" type="String"/>
+    <aura:attribute name="selectedValue" type="String"/>
+    <aura:attribute name="selectedOperator" type="String"/>
+    <aura:attribute name="filterLogic" type="String"/>
+    <aura:attribute name="isCustomLogic" type="Boolean" default="false"/>
+    <aura:attribute name="spinner" type="Boolean" default="false"/>
+    <aura:attribute name="currentField" type="Map" default="{'fieldtype':'STRING'}"/>
+    <!-- /Attributes -->
+    
+    <!-- EVENT HANDLER -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:registerEvent name="ApplyFilterSearchEvt" type="c:ApplyFilterSearchEvt"/>
+    <!-- /EVENT HANDLER -->
+    
+    <!-- CONTENT -->
+    <br/>
+    <div class="slds-border_bottom slds-border_left slds-border_right slds-border_top">
+        <c:CMP001_Spinner spinner="{!v.spinner}"></c:CMP001_Spinner>
+        <div style="padding: 2% 2% 3% 2%;">
+            <div>
+                <div>
+                   
+
+                    <aura:if isTrue="{!v.isstock}">
+                        <div class="slds-truncate " title="SubField2-1">
+                            <p class="slds-form-element__legend slds-form-element__label">Rechercher un Stock</p>
+                        </div>
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_4-of-4">
+                                <div class="simple-imput">
+                                    <lightning:input label="Recherchez un stock avec Marque, Modèle , Finition, État véhicule,Statut de véhicule ,prix ..." name="input1"  Naria-placeholder="" disabled="false" value="{!v.ProductSearchKeyvalue}"/>
+                                </div>
+                            </div>
+                        </div>
+                    </aura:if>
+                                       
+                  
+                </div>
+            </div>
+            <br/><br/>
+            <div class="slds-button-group slds-float_right" role="group">
+                <button class="slds-button slds-button_brand" onclick="{!c.search}">Rechercher</button>
+            </div>
+        </div>
+    </div>
+    <!-- /CONTENT -->
+</aura:component>

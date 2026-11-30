@@ -1,0 +1,266 @@
+<template>
+    <lightning-card >
+        <div class="main-container" style="min-height: 600px;">
+            <h1>Zone de Recherche</h1>
+            <div class="slds-m-around_medium filter-container">
+                <lightning-combobox
+                    name="modeles"
+                    label="Modèles"
+                    value={filterModele}
+                    placeholder="Sélectionnez un Modèle"
+                    options={modeles}
+                    onchange={handleModeleChange}>
+                </lightning-combobox>
+    
+                <lightning-combobox
+                    name="produits"
+                    label="Produits"
+                    value={filterProduit}
+                    placeholder="Sélectionnez un Produit"
+                    options={produits}
+                    onchange={handleProduitChange}
+                    disabled={isProduitsDisabled}>
+                </lightning-combobox>
+    
+                <lightning-combobox
+                    name="couleurs"
+                    label="Couleurs extérieures"
+                    value={filterCouleur}
+                    placeholder="Sélectionnez une Couleur extérieure"
+                    options={couleurs}
+                    disabled={isCouleursDisabled}
+                    onchange={handleCouleurChange}>
+                </lightning-combobox>
+    
+                <lightning-combobox
+                    name="couleursint"
+                    label="Couleurs intérieures"
+                    value={filterCouleurInt}
+                    placeholder="Sélectionnez une Couleur Intérieure"
+                    options={couleursInterieur}
+                    disabled={isCouleursInterieurDisabled}
+                    onchange={handleGarnitureChange}>
+                </lightning-combobox>
+                <div if:true={isLoading}>
+                    <lightning-spinner variant="base" size="medium"></lightning-spinner>
+                </div>
+                <div class="search-button">
+                    <lightning-button class="search" variant="brand" label="Rechercher" onclick={handleSearch}></lightning-button>
+                </div>
+            </div>
+    
+            <template if:true={searchResults}>
+                <lightning-card >
+                    <template if:true={normalView}>
+                        <div class="div-button">
+                            <div >
+                                <template if:true={showprixconcessionnaire}>
+                                    <div style="width: 40%; display:flex; margin-left: 42px;">
+                                    <p>Prix concessionnaire : {prixconcessionnaire}</p>
+                                </div>
+                                </template>
+                                <lightning-button variant="brand" label="Commande Réseau" onclick={handledemandefacturationWithoutRegle} ></lightning-button>
+                            </div>
+                        </div>
+                    </template>
+                    <h1>Les Stocks disponibles</h1>
+                    <div class="tableHeight slds-scrollable_y div-table">
+                         <!-- New datatable-->
+                         <div style="max-height: 380px; width: 90%;" class="slds-border_top slds-border_left slds-border_right slds-border_buttom ">
+                            <lightning-datatable
+                                    key-field="Id"
+                                    data={stock}
+                                    columns={columns}
+                                    onrowselection={getSelectedStockId}
+                                    max-row-selection = 1
+                                    >
+                            </lightning-datatable>
+                        </div>
+                    </div>
+                    <div  class="pagination-div">
+                        <c-pagination totalrecords={totalStocks} page-size={pageSize} onpagination={handlePagination}></c-pagination>
+                    </div>
+                    <!-- Modal/Popup Box LWC starts here -->
+                    <template if:true={isModalOpen}>
+                        <section role="dialog"
+                                tabindex="-1"
+                                class="slds-modal slds-fade-in-open">
+
+                            <div class="slds-modal__container custom-modal">
+
+                                <!-- HEADER -->
+                                <header class="slds-modal__header slds-theme_shade">
+
+                                    <button class="slds-button slds-button_icon slds-modal__close"
+                                            title="Fermer"
+                                            onclick={closeModal}>
+                                        <lightning-icon icon-name="utility:close"
+                                                        size="small"
+                                                        alternative-text="fermer">
+                                        </lightning-icon>
+                                    </button>
+
+                                    <div class="slds-grid slds-align_absolute-center slds-gutters_small">
+                                        <h2 class="slds-text-heading_medium">
+                                            Commande Réseau
+                                        </h2>
+                                    </div>
+
+                                </header>
+
+                                <!-- BODY -->
+                                <div class="slds-modal__content slds-p-around_medium">
+
+                                    <template if:true={showprixconcessionnaire}>
+                                        <div class="price-box">
+                                            Prix concessionnaire : <strong>{prixconcessionnaire}</strong>
+                                        </div>
+                                    </template>
+
+                                    <div class="slds-grid slds-wrap slds-gutters">
+
+                                        <!-- Type facturation -->
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-combobox 
+                                                class="full-width"
+                                                label="Type de facturation"
+                                                value={typeFacturation}
+                                                required
+                                                options={typeFacturationOptions}
+                                                disabled={isTypeFacturationDisabled}
+                                                onchange={handleTypeFacturationChange}
+                                                data-id="typeFacturation">
+                                            </lightning-combobox>
+                                        </div>
+
+                                        <!-- Mode paiement -->
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-combobox 
+                                                class="full-width"
+                                                required
+                                                label="Mode de paiement"
+                                                value={modePaiement}
+                                                options={modePaiementOptions}
+                                                onchange={handleModePaiementChange}
+                                                disabled={isModePaiementDisabled}
+                                                data-id="modePaiement">
+                                            </lightning-combobox>
+                                        </div>
+
+                                        <!-- Nombre chèques -->
+                                        <template if:true={showNombreCheques}>
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <lightning-combobox 
+                                                    class="full-width"
+                                                    required
+                                                    label="Nombre de chèques"
+                                                    value={nombreCheques}
+                                                    options={nombreChequesOptions}
+                                                    onchange={handleNbrChequesChange}
+                                                    data-id="nbrCheque">
+                                                </lightning-combobox>
+                                            </div>
+                                        </template>
+
+                                        <!-- Montant total -->
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-input
+                                                class="full-width"
+                                                required
+                                                label="Montant total"
+                                                value={montantFinalFormatted}
+                                                disabled
+                                                data-id="montantTotal">
+                                            </lightning-input>
+                                        </div>
+
+                                        <!-- Chèque 1 -->
+                                        <template if:true={showCheque1}>
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <lightning-input
+                                                    class="full-width"
+                                                    required
+                                                    label="N° 1er chèque"
+                                                    data-id="cheque1">
+                                                </lightning-input>
+                                            </div>
+
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <lightning-input
+                                                    class="full-width"
+                                                    required
+                                                    label="Montant 1er chèque (TTC)"
+                                                    value={montantCheque1Display}
+                                                    onchange={handleMontant1}
+                                                    data-id="montantCheque1"
+                                                    disabled>
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+
+                                        <!-- Chèque 2 -->
+                                        <template if:true={showCheque2}>
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <lightning-input
+                                                    class="full-width"
+                                                    required
+                                                    label="N° 2ème chèque"
+                                                    data-id="cheque2">
+                                                </lightning-input>
+                                            </div>
+
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <lightning-input
+                                                    label="Montant 2ème chèque (TTC)"
+                                                    value={montantCheque2Display}
+                                                    onchange={handleMontant2}
+                                                    data-id="montantCheque2"
+                                                    disabled>
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+
+                                    </div>
+
+                                    <!-- Comptant -->
+                                    <template if:true={showComptantCheckbox}>
+                                        <div class="slds-m-top_medium">
+                                            <lightning-input type="checkbox"
+                                                            label="Comptant"
+                                                            onchange={handleComptantChange}
+                                                            data-id="comptant">
+                                            </lightning-input>
+                                        </div>
+                                    </template>
+
+                                </div>
+
+                                <!-- FOOTER -->
+                                <footer class="slds-modal__footer">
+
+                                    <lightning-button
+                                        label="Annuler"
+                                        variant="neutral"
+                                        onclick={closeModal}>
+                                    </lightning-button>
+
+                                    <lightning-button
+                                        class="slds-m-left_small"
+                                        label="Commande Réseau"
+                                        variant="brand"
+                                        onclick={handledemandefacturation}>
+                                    </lightning-button>
+
+                                </footer>
+
+                            </div>
+                        </section>
+
+                        <div class="slds-backdrop slds-backdrop_open"></div>
+                    </template>
+                </lightning-card>
+            </template>
+        </div>
+        
+    </lightning-card>
+</template>

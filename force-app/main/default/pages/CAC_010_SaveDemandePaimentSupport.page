@@ -1,0 +1,5 @@
+<apex:page standardController="CAC_015_Demande_de_paiement_de_support__c" extensions="CAC_016_DocumentApprobationPaiement" action="{!CheckValidity}">
+
+<apex:pageMessages id="showmsg"></apex:pageMessages>
+
+</apex:page>

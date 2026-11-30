@@ -1,0 +1,703 @@
+<template>
+    <!-- ========== Main page ========== -->
+
+    <div class="page">
+
+    
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo-left">
+                <img src={cacLogo} alt="CAC Finances" />
+            </div>
+            <h1 class="title">{displayedTitle}</h1>
+            <div if:true={showHeaderActions} class="header-actions">
+                <button class="navigation-btns" onclick={handleRetourButton}>RETOUR</button>
+                <button if:true={showExportButton} class="navigation-btns" onclick={openPreviewMode} disabled={exportInProgress}>{exportActionLabel}</button>
+            </div>
+        </header>
+
+        <template if:true={showSpinner}>
+            <lightning-spinner variant="brand" size="large" alternative-text="Loading"></lightning-spinner>
+        </template>
+        <template if:true={showSimulatorSelection}>
+            <section class={simulatorSelectionClass} aria-label="Choix du simulateur de crédit">
+                <div class="simulator-selection-fields">
+                    <div class="simulator-selection-field simulator-selection-brand">
+                        <div class="simulator-selection-label" aria-hidden="true">
+                            <span class="simulator-selection-step">1</span>
+                            <span>Marque</span>
+                        </div>
+                        <lightning-combobox class="simulator-selection-input"
+                            label="Marque" variant="label-hidden" value={selectedBrand}
+                            options={brandOptions} placeholder="Sélectionnez une marque"
+                            onchange={handleBrandChange} disabled={showSpinner}>
+                        </lightning-combobox>
+                    </div>
+                    <div if:true={showSimulatorPicker} class="simulator-selection-field simulator-selection-simulator">
+                        <div class="simulator-selection-label" aria-hidden="true">
+                            <span class="simulator-selection-step">2</span>
+                            <span>Simulateur</span>
+                        </div>
+                        <lightning-combobox class="simulator-selection-input"
+                            label="Simulateur" variant="label-hidden" value={selectedSimulatorId}
+                            options={simulatorOptions} placeholder="Sélectionnez un simulateur"
+                            onchange={handleSimulatorChange} disabled={simulatorSelectionDisabled}>
+                        </lightning-combobox>
+                    </div>
+                </div>
+                <template if:true={standaloneMessage}>
+                    <p class="simulator-selection-message" role="status">{standaloneMessage}</p>
+                </template>
+            </section>
+        </template>
+        <template if:true={showHomeOffers}>
+            <main class="main">
+            <div class="menu-boxes">
+                <template for:each={offers} for:item="row" for:index="i">
+                    <template if:false={row.sousOffresEmpty}>
+                        <button key={row.offre.Id}
+                                class="menu-item"
+                                style={row.offre.backgroundColor}
+                                data-index={i}
+                                onclick={openOffer}>
+                            {row.offre.Name}
+                        </button>
+                    </template>
+
+                    <template if:true={row.sousOffresEmpty}>
+                        <div key={row.offre.Id}
+                            class="menu-item grey opacity"
+                            data-index={i}>
+                            {row.offre.Name}
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </main>
+        </template>
+
+        <template if:true={showSubOffersSection}>
+        <div class="page">
+
+            <div class="grid">
+
+                <template for:each={subOffers} for:item="subOffer" for:index="index">
+                    <template if:true={subOffer.isOnlyOneDisplayMode}>
+                        <button key={subOffer.Id} class="box" style={subOffer.backgroundColor} onclick={openSubOffer} data-mode={subOffer.typeCredit} data-index={index}>{subOffer.Name}</button>
+                    </template>
+                    <template if:false={subOffer.isOnlyOneDisplayMode}>
+                        <div key={subOffer.Id} class="row-group">
+                            <div class="left-box">
+                             <div class="box" style={subOffer.backgroundColor}>{subOffer.Name}</div>
+                            </div>
+        
+                            <div class="right-boxes">
+                                <template for:each={subOffer.displayModes} for:item="mode">
+                                    <button key={mode} class="mini grey" onclick={openSubOffer} data-index={index} data-mode={mode}>{mode}</button>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+            </div>        
+        </div>
+        </template>
+        <template if:true={showPiecesaFournir}>
+                <div class="flex-center">
+                    <iframe  onload={toggleSpinner} src="/apex/PiecesaFournir" width="70%" height="700px"></iframe>
+                </div>
+        </template>
+       <div class="page">
+
+        <!-- <template if:true={showPackSection}>
+            <div class="content-container">
+                <div style="width: 50%;">
+                        <div style="margin-bottom: 5px;">
+                            <lightning-combobox
+                                    class="picklistStyle packsPicklist"
+                                    name="packs"
+                                    value={pack}
+                                    placeholder="Choix du pack"
+                                    options={packs}
+                                    onchange={handlePicklistPack}>
+                                </lightning-combobox>
+                        </div>
+                        <div style="margin-bottom:5px;">
+                            <lightning-record-picker
+                                required="true"
+                                class="productRecordPicker"
+                                label="Produit"
+                                value={selectedProductId}
+                                placeholder="Choix du produit"
+                                object-api-name="Product2"
+                                variant="label-hidden"
+                                matching-info={matchingInfo}
+                                display-info={displayInfo}
+                                onchange={handleProductSelection}
+                                ></lightning-record-picker>
+                        </div>
+                        <div class="row" style="margin-bottom:5px;">
+                         <div class="cell-right productMotorInfo" style="border-inline: 1px solid;">
+                             {usage}
+                         </div>
+                         <div class="cell-right productMotorInfo" style="border-right: 1px solid;">
+                             {motorisation}
+                         </div>
+                         <div class="cell-right productMotorInfo">
+                             {puissanceFiscale}
+                         </div>
+                     </div>
+                        <div class="row">
+                         <div class="cell-left">CRM</div>
+                         <div class="cell-right">
+                             <lightning-input class="currencyInputStyle" type="number" data-fieldname="crm" value={crm} onblur={setCRMField}></lightning-input>
+                         </div>
+                     </div>
+                </div>
+            </div>
+        </template> -->
+            <template if:true={showAssuranceModelPicker}>
+                <section class={assuranceModelPickerClass} aria-label="Modèle pour l’assurance automobile">
+                    <lightning-combobox label="Modèle du véhicule pour l’assurance"
+                        value={modele} options={assuranceModeleOptions}
+                        placeholder="Sélectionnez un modèle"
+                        onchange={handleAssuranceModeleChange} disabled={exportInProgress}>
+                    </lightning-combobox>
+                </section>
+            </template>
+            <!-- ========== ÉCRAN 1 Credit Classique unitaire ========== -->
+            <template if:true={isStandardUnitView}>
+            <!-- TABLE -->
+             <div class="content-container">
+                 <div class="vac-table">
+     
+                     <div class="row">
+                         <div class="cell-left">Prix du véhicule TTC</div>
+                         <div class={prixVehiculeCellClass}>
+                             <input class="input-full" type="number" aria-label="Prix du véhicule TTC" disabled={selectedSubOffer.prixVehiculeDisabled} data-fieldname="prixVehicule" value={prixVehicule} onblur={setChangedValues}/>
+                         </div>
+                     </div>
+     
+                     <div class="row">
+                         <div class="cell-left">Apport client</div>
+                         <div class="cell-right editable-cell">
+                             <input class="input-full" type="number" aria-label="Apport client" data-fieldname="apportClient" value={apportClient} onblur={setChangedValues}/>
+                         </div>
+                     </div>
+     
+                     <div class="row">
+                         <div class="cell-left">Durée de remboursement</div>
+                         <div class={dureeCellClass}>
+                             <input if:false={isDureeOutOfRange} type="number" class="input-full"
+                                 value={duree}
+                                 disabled={selectedSubOffer.dureeDisabled}
+                                 data-fieldname="duree"
+                                 maxlength="3"
+                                 onblur={setChangedValues}
+                                 min={selectedSubOffer.minDuree}
+                                 max={selectedSubOffer.maxDuree}
+                                 />
+                                 <input if:true={isDureeOutOfRange} type="text" class="input-full"
+                                 value={durationAlertMessage} onfocus={clearDurationAlert}
+                                 readonly/>
+                         </div>
+                     </div>
+     
+                     <div class="row">
+                         <div class="cell-left">Montant du crédit</div>
+                         <div class="cell-right">
+                                 <lightning-formatted-number class="formatted-num" value={montantCredit} maximum-fraction-digits="2"></lightning-formatted-number>
+                         </div>
+                     </div>
+     
+                     <div class="row">
+                         <div class="cell-left">Frais de dossier</div>
+                         <div class="cell-right">
+                              <lightning-input if:false={fraisDossierGratuit} class="currencyInputStyle" type="number" readonly value={selectedSubOffer.fraisDossierTTC} ></lightning-input>
+                             <input if:true={fraisDossierGratuit} type="text" class="input-full"
+                                 value="Gratuit"
+                                 data-fieldname="duree"
+                                 disabled=true/>
+                         </div>
+                     
+                     </div>
+     
+                     <div class="row">
+                         <div class="cell-left mensualiteTTC">Mensualité TTC &nbsp;<span class="small">hors assurance DI</span></div>
+                         <div class="cell-right">
+                            <lightning-formatted-number class="formatted-num" value={mensualite} maximum-fraction-digits="2"></lightning-formatted-number>
+                         </div>
+                     </div>
+                     
+                     <template if:true={showAssurance}>
+                         <div class="row" style="margin-top: 30px;">
+                             <div class="cell-left zero-padding editable-cell"> 
+                                <select class="editable-select assurance-pack-select" aria-label="Pack d'assurance" name="packs" value={pack} onchange={handlePicklistPack}>
+                                    <template for:each={packOptions} for:item="option">
+                                        <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                    </template>
+                                </select>
+                                </div>
+                             <div class="cell-right">
+                                <lightning-formatted-number class="formatted-num" value={assuranceAutomobile} maximum-fraction-digits="2"></lightning-formatted-number>
+                             </div>
+                         </div>
+                     </template>
+
+                 </div>
+             </div>
+             <!-- BOUTON SIMULATION -->
+            <!-- <div class="simulate-container">
+                <button class="simulate-btn" onclick={simulateCreditClassique}>SIMULATION</button>
+            </div> -->
+
+            </template>
+            <!-- ========== ÉCRAN 2 : Credit LOA Table ========== -->
+            <template if:true={isModeTable}>
+        <!-- TABLEAU -->
+        <div>
+
+            <!-- LIGNE PRIX -->
+            <div class="table-mode-input-section">
+                <div class="table-cell-label">Prix du véhicule TTC</div>
+                <div class="table-cell-value editable-cell">
+                     <input class="input-full" type="number" aria-label="Prix du véhicule TTC" data-fieldname="prixVehicule" value={prixVehicule} onblur={setChangedValues}/>
+                </div>
+            </div>
+
+<table class="loa-table">
+    <thead>
+        <tr>
+            <th>Niveaux d'Apport</th>
+            <th>Premier Loyer</th>
+            <th>Durée de Remboursement</th>
+            <th>
+                Loyer TTC
+                <i>(Hors Assurance)</i>
+            </th>
+            <th>Assurance DI</th>
+            <template if:true={showAssurance}>
+                <th>
+                        <select class="editable-select assurance-pack-select" aria-label="Pack d'assurance" name="packs" value={pack} onchange={handlePicklistPack}>
+                            <template for:each={packOptions} for:item="option">
+                                <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                            </template>
+                        </select>
+                </th>        
+            </template>
+        </tr>
+    </thead>
+    <tbody>
+        <template for:each={loaGrouped} for:item="group">
+            <template for:each={group.rows} for:item="row">
+                <tr class="tr-data" key={row.id}>
+                    <template lwc:if={row.showApport}>
+                        <td rowspan={group.rowSpan} class="apport-cell">
+                            {group.apport}%
+                        </td>
+                    </template>
+
+                    <td>
+                        <lightning-formatted-number
+                            value={row.firstLoyer}
+                            maximum-fraction-digits="2">
+                        </lightning-formatted-number>
+                    </td>
+
+                    <td>{row.durationMonths} Mois</td>
+
+                    <td>
+                        <lightning-formatted-number
+                            value={row.loyerTTC}
+                            maximum-fraction-digits="2">
+                        </lightning-formatted-number>
+                    </td>
+
+                    <td>{row.assuranceDI}</td>
+                    <template if:true={showAssurance}>
+                        <td>
+                            <lightning-formatted-number class="formatted-num" value={assuranceAutomobile} maximum-fraction-digits="2"></lightning-formatted-number>
+                        </td>
+                     </template>
+                </tr>
+            </template>
+        </template>
+    </tbody>
+</table>
+
+            </div>
+
+            </template>
+            <!-- ========== ÉCRAN 3 : LOA DG Unitaire ========== -->
+            <template if:true={isloaDGunitaire}>
+            <div class="content-container">
+                <div class="vac-table">
+    
+                    <!-- LIGNE 1 (EDITABLE) -->
+                    <div class="row">
+                        <div class="cell-left">Prix du véhicule TTC</div>
+                        <div class={prixVehiculeCellClass}>
+                            <input class="input-full" type="number" aria-label="Prix du véhicule TTC" disabled={selectedSubOffer.prixVehiculeDisabled} data-fieldname="prixVehicule" value={prixVehicule} onblur={setChangedValues}/>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="cell-left">Apport client</div>
+                        <div class="cell-right editable-cell">
+                            <select class="editable-select" aria-label="Apport client" name="apportClient" value={apportClientPercent} onchange={handlePicklistApportClient}>
+                                <option value="">Sélectionnez un niveau d'apport</option>
+                                <template for:each={apportOptions} for:item="option">
+                                    <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                </template>
+                            </select>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="cell-left">Montant d'apport</div>
+                        <div class="cell-right">
+                                <lightning-formatted-number class="formatted-num" value={apportClient} maximum-fraction-digits="2"></lightning-formatted-number>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="cell-left">Durée de remboursement</div>
+                        <div class={dureeCellClass}>
+                            <select class="editable-select" aria-label="Durée de remboursement" name="duree" value={duree} disabled={selectedSubOffer.dureeDisabled} onchange={handlePicklistDuree}>
+                                <option value="">Sélectionnez une durée</option>
+                                <template for:each={dureeOptions} for:item="option">
+                                    <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                </template>
+                            </select>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="cell-left mensualiteTTC">Loyer TTC &nbsp;<small><i>(Hors Assurance)</i></small></div>
+                        <div class="cell-right">
+                                <lightning-formatted-number class="formatted-num" value={loyerTTC} maximum-fraction-digits="2"></lightning-formatted-number>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="cell-left">Frais de dossier</div>
+                        <div class="cell-right">
+                             <lightning-input if:false={fraisDossierGratuit} class="currencyInputStyle" type="number" readonly value={fraisDossier} ></lightning-input>
+                            <input if:true={fraisDossierGratuit} type="text" class="input-full"
+                                value="Gratuit"
+                                data-fieldname="duree"
+                                disabled=true/>
+                        </div>
+                    
+                    </div>
+                    <template if:true={showAssurance}>
+                        <div class="row" style="margin-top: 30px;">
+                             <div class="cell-left zero-padding editable-cell"> 
+                                <select class="editable-select assurance-pack-select" aria-label="Pack d'assurance" name="packs" value={pack} onchange={handlePicklistPack}>
+                                    <template for:each={packOptions} for:item="option">
+                                        <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                    </template>
+                                </select>
+                                </div>
+                             <div class="cell-right">
+                                <lightning-formatted-number class="formatted-num" value={assuranceAutomobile} maximum-fraction-digits="2"></lightning-formatted-number>
+                             </div>
+                         </div>
+                     </template>
+                </div>
+            </div>
+            <!-- TABLE -->
+             <!-- BOUTON SIMULATION -->
+            <!-- <div class="simulate-container">
+                <button class="simulate-btn" onclick={simulateLoadDG}>SIMULATION</button>
+            </div> -->
+            </template>
+            <template if:true={isGratuit}>
+            <div class="content-container">
+                <div class="vac-table">
+    
+                    <!-- LIGNE 1 (EDITABLE) -->
+                    <div class="row">
+                        <div class="cell-left">Modèle</div>
+                        <div class="cell-right">
+                           <input type="text" class="input-full"
+                                 value={selectedSubOffer.modele}
+                                 disabled=true/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="cell-left">Version</div>
+                        <div class="cell-right editable-cell">
+                            <select class="editable-select" aria-label="Version" name="versions" value={version} onchange={handlePicklistVersions}>
+                                <option value="">Sélectionnez une version</option>
+                                <template for:each={versionOptions} for:item="option">
+                                    <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                </template>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="cell-left">Prix du véhicule TTC</div>
+                        <div class="cell-right">
+                            <lightning-formatted-number class="formatted-num" value={prixVehicule} maximum-fraction-digits="2"></lightning-formatted-number>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="cell-left">Niveau d'apport</div>
+                        <div class="cell-right editable-cell">
+                            <select class="editable-select" aria-label="Niveau d'apport" name="apportClient" value={apportClientPercent} onchange={handlePicklistApportClient}>
+                                <option value="">Sélectionnez un niveau d'apport</option>
+                                <template for:each={apportOptions} for:item="option">
+                                    <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                </template>
+                            </select>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="cell-left">Montant d'apport</div>
+                        <div class="cell-right">
+                                <lightning-formatted-number class="formatted-num" value={apportClient} maximum-fraction-digits="2"></lightning-formatted-number>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="cell-left">Durée de remboursement</div>
+                        <div class={dureeCellClass}>
+                            <select class="editable-select" aria-label="Durée de remboursement" name="duree" value={duree} disabled={selectedSubOffer.dureeDisabled} onchange={handlePicklistDuree}>
+                                <option value="">Sélectionnez une durée</option>
+                                <template for:each={dureeOptions} for:item="option">
+                                    <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                </template>
+                            </select>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="cell-left mensualiteTTC">Loyer TTC &nbsp;<small><i>(Hors Assurance DI)</i></small></div>
+                        <div class="cell-right">
+                                <lightning-formatted-number class="formatted-num" value={loyerTTC} maximum-fraction-digits="2"></lightning-formatted-number>
+                        </div>
+                    </div>
+                    <template if:true={showAssurance}>
+                        <div class="row" style="margin-top: 30px;">
+                             <div class="cell-left zero-padding editable-cell"> 
+                                <select class="editable-select assurance-pack-select" aria-label="Pack d'assurance" name="packs" value={pack} onchange={handlePicklistPack}>
+                                    <template for:each={packOptions} for:item="option">
+                                        <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                    </template>
+                                </select>
+                                </div>
+                             <div class="cell-right">
+                                <lightning-formatted-number class="formatted-num" value={assuranceAutomobile} maximum-fraction-digits="2"></lightning-formatted-number>
+                             </div>
+                         </div>
+                     </template>
+                </div>
+
+            </div>
+            <div style="margin-top: 2rem;">
+               * y compris frais de dossiers d'un montant de : <strong>
+                   <lightning-formatted-number class="formatted-num" value={fraisDossier} maximum-fraction-digits="2"></lightning-formatted-number>
+               </strong> <br/>
+           </div>
+
+            </template>
+            <!-- ========== ÉCRAN 4 : LOA VR Unitaire ========== -->
+            <template if:true={isloaVRUnitaire}>
+            <div class="content-container">
+                <div class="vac-table">
+    
+                    <div class="row">
+                        <div class="cell-left">Prix du véhicule TTC</div>
+                        <div class={prixVehiculeCellClass}>
+                            <input class="input-full" type="number" aria-label="Prix du véhicule TTC" disabled={selectedSubOffer.prixVehiculeDisabled} data-fieldname="prixVehicule" value={prixVehicule} onblur={setChangedValues}/>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="cell-left">Apport client Global TTC</div>
+                        <div class={apportCellClass}>
+                            <input if:false={isApportOutOfRange} class="input-full" type="number" aria-label="Apport client Global TTC" data-fieldname="apportClient" value={apportClient} onblur={setChangedValues}/>
+                            <input if:true={isApportOutOfRange} type="text" class="input-full"
+                                value={apportAlertMessage} onfocus={clearApportAlert}
+                                readonly/>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="cell-left">Durée de remboursement</div>
+                        <div class={dureeCellClass}>
+                            <input if:false={isDureeOutOfRange} type="number" class="input-full"
+                                value={duree}
+                                disabled={selectedSubOffer.dureeDisabled}
+                                data-fieldname="duree"
+                                maxlength="3"
+                                onblur={setChangedValues}
+                                min={selectedSubOffer.minDuree}
+                                max={selectedSubOffer.maxDuree}
+                                />
+                                <input if:true={isDureeOutOfRange} type="text" class="input-full"
+                                value={durationAlertMessage} onfocus={clearDurationAlert}
+                                readonly/>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                         <div class="cell-left mensualiteTTC">Loyer TTC &nbsp;<span class="small">hors assurance DI</span></div>
+                        <div class="cell-right">
+                            <lightning-formatted-number class="formatted-num" value={loyerTTC} maximum-fraction-digits="2"></lightning-formatted-number>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="cell-left">Frais de dossier</div>
+                        <div class="cell-right">
+                             <lightning-input if:false={fraisDossierGratuit} class="currencyInputStyle" type="number" readonly value={fraisDossier} ></lightning-input>
+                            <input if:true={fraisDossierGratuit} type="text" class="input-full"
+                                value="Gratuit"
+                                disabled=true/>
+                        </div>
+                    
+                    </div>
+    
+                    <div class="row">
+                        <div class="cell-left">Premier loyer</div>
+                        <div class="cell-right">
+                            <lightning-formatted-number class="formatted-num" value={premierLoyer} maximum-fraction-digits="2"></lightning-formatted-number>
+                        </div>
+                    </div>
+                    <template if:true={showAssurance}>
+                        <div class="row" style="margin-top: 30px;">
+                             <div class="cell-left zero-padding editable-cell"> 
+                                <select class="editable-select assurance-pack-select" aria-label="Pack d'assurance" name="packs" value={pack} onchange={handlePicklistPack}>
+                                    <template for:each={packOptions} for:item="option">
+                                        <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                    </template>
+                                </select>
+                                </div>
+                             <div class="cell-right">
+                                <lightning-formatted-number class="formatted-num" value={assuranceAutomobile} maximum-fraction-digits="2"></lightning-formatted-number>
+                             </div>
+                         </div>
+                     </template>
+                </div>
+            </div>
+            <!-- TABLE -->
+             <!-- BOUTON SIMULATION -->
+            <!-- <div class="simulate-container">
+                <button class="simulate-btn" onclick={simulateCreditClassique}>SIMULATION</button>
+            </div> -->
+            </template>
+
+            <template if:true={is2Paliers}>
+                <div class="flex-center" style="margin-top: 2rem;">
+                    <table class="finance-table">
+                        <colgroup>
+                            <col style="width:29%">
+                            <col style="width:13.5%">
+                            <col style="width:20%">
+                            <col style="width:21.5%">
+                            <col style="width:16%">
+                        </colgroup>
+    
+                        <tr>
+                            <td class="empty-cell"></td>
+                            <td class="label-cell top-label">Durée</td>
+                            <td class={dureeFinanceCellClass}>
+                                <select class="editable-select" aria-label="Durée" name="duration" value={duree} disabled={selectedSubOffer.dureeDisabled} onchange={handlePicklistDuree}>
+                                    <template for:each={dureeOptions} for:item="option">
+                                        <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                    </template>
+                                </select>
+                            </td>
+                            <td class="label-cell top-label">Apport %</td>
+                            <td class="value-cell top-value editable-cell"> 
+                                <select class="editable-select" aria-label="Apport %" name="apportClient" value={apportClientPercent} onchange={handlePicklistApportClient}>
+                                    <template for:each={apportOptions} for:item="option">
+                                        <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                    </template>
+                                </select>
+                        </td>
+                        </tr>
+    
+                        <tr>
+                            <td colspan="3" class="label-cell full-label">Prix TTC à saisir:</td>
+                            <td colspan="2" class={prixVehiculeFinanceCellClass}>
+                                 <input class="input-full" type="number" aria-label="Prix TTC à saisir" disabled={selectedSubOffer.prixVehiculeDisabled} data-fieldname="prixVehicule" value={prixVehicule} onblur={setChangedValues}/>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td class="label-cell header-cell">Apport Client</td>
+                            <td colspan="2" class="label-cell header-cell">Mensualité</td>
+                            <td class="label-cell header-cell">Assurance Vie</td>
+                        </tr>
+    
+                        <tr>
+                            <td class="value-cell data-cell">
+                                <lightning-formatted-number class="formatted-num" value={apportClient} maximum-fraction-digits="2"></lightning-formatted-number>
+                            </td>
+                            <td colspan="2" class="value-cell data-cell">
+                                <lightning-formatted-number class="formatted-num" value={mensualite} maximum-fraction-digits="2"></lightning-formatted-number>
+                            </td>
+                            <td class="value-cell data-cell">
+                                <lightning-formatted-number class="formatted-num" value={assuranceDI} maximum-fraction-digits="2"></lightning-formatted-number>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td class="empty-cell"></td>
+                            <td class="label-cell bottom-label">Frais dossiers</td>
+                            <td class="value-cell bottom-value">
+                                <lightning-input if:false={fraisDossierGratuit} class="currencyInputStyle" type="number" readonly value={fraisDossier} ></lightning-input>
+                            <input if:true={fraisDossierGratuit} type="text" class="input-full"
+                                value="Gratuit"
+                                disabled=true/>
+                            </td>
+                            <td class="label-cell bottom-label">Valeur résiduelle</td>
+                            <td class="value-cell bottom-value"><lightning-formatted-number class="formatted-num" value={valeurResiduelle} maximum-fraction-digits="2"></lightning-formatted-number></td>
+                        </tr>
+                    </table>
+                </div>
+            </template>
+
+            <template if:true={showPdfPreview}>
+                <div class="flex-center">
+                    <iframe  onload={toggleSpinner} src={pdfPreviewUrl} width="90%" height="900px"></iframe>
+                </div>
+            </template>
+            
+        </div>
+
+            <!-- FOOTER TEXT -->
+            <!-- **************** FOOTER ********************* -->
+             <div if:true={showSimulatorContent} class="footer-row">
+                <template if:true={showConditions}>
+                        <div class="conditions">
+                                Offre valable jusqu'au <strong>{offerValidityDate}</strong> <br/>
+                                <lightning-formatted-rich-text value={selectedSubOffer.conditions}></lightning-formatted-rich-text>
+                                <template if:true={showAssuranceDi}>
+                                    Assurance Décès-Invalidité : <strong><lightning-formatted-number value={assuranceDI} maximum-fraction-digits="2"></lightning-formatted-number></strong>
+                                </template>
+                                <template if:true={is2Paliers}>
+                                    Au cas du non paiement de la valeur résiduelle, le client bascule automatiquement vers l'option 2 sur 24 mois : 
+                                        &nbsp; <lightning-formatted-number class="formatted-num" value={mensualite2} maximum-fraction-digits="2"></lightning-formatted-number>
+                                </template>
+                        </div>
+                </template>
+                 <div class="footer-identity">
+                     <img src={decorLeft} class="footer-decor" alt="" />
+     
+                     <div class="footer-skoda">
+                         <img src={brandLogoUrl} class="brand-logo" alt="brand Logo" />
+                     </div>
+                     <a if:true={isHome} class="pieces" onclick={showPiecesAFournirPDF}>
+                         Pièces à Fournir
+                     </a>
+             </div>
+             </div>
+
+    </div>
+    
+</template>

@@ -1,0 +1,112 @@
+.THIS .attach-to-bottom{
+    position: absolute;
+    bottom: 40px;
+    right: 0;
+    width: 100%;
+    z-index: 100;
+}
+.THIS .section-warning{
+    width: 60%;
+    margin: 0 auto;
+    text-align: center;
+}
+.THIS .section-warning .error{
+    font-size: 13px;
+    padding: 5px 10px;
+}
+.THIS .input-readonly{
+	border-bottom: 1px solid #d5d5d5 !important;
+}
+.THIS .input-color{
+    margin-top: 6px;
+    border-radius: 3px;
+}
+.THIS .input-color label{
+    width: 100%;
+    background: white !important;
+    padding-bottom: 2px;
+}
+.THIS .section-simulation{
+	padding-top: 4px;
+    display: flex;
+    justify-content: space-between;
+}
+.THIS .section-left{
+    width: 19%
+}
+.THIS .section-middle{
+    width: 39%
+}
+.THIS .section-right{
+    width: 39%
+}
+.THIS .simulation-chart-scatter {
+	margin-top: 10px;    
+}
+.THIS .slds-section__title-action {
+    font-size: 13px !important;
+}
+
+.THIS .section-simulation-tables{
+	margin-top: 15px;
+}
+
+.THIS .table_stat td, .THIS .table_stat th {
+    border: 1px solid #b2b2b2;
+    border-collapse: collapse;
+    padding: 4px 8px;
+    width: 25%
+}
+
+.THIS .p-family-toggle{
+	padding: 15px 15px 0;
+}
+
+.THIS .slds-checkbox_toggle .slds-form-element__label{
+    padding-right: 15px;
+}
+
+.THIS .slds-checkbox_off,
+.THIS .slds-checkbox_on{
+    display: none !important;
+}
+
+.THIS .slds-has-error .slds-form-element__help {
+    display: none;
+}
+.THIS .slds-has-error .slds-input {
+    border-color: rgb(229 228 227);
+	box-shadow: inset 0 0 rgb(229 228 227);
+}
+
+@media only screen and (max-width : 768px){
+    .THIS .section-simulation{
+    	display: block;
+	}
+    .THIS .section-left,
+    .THIS .section-middle,
+    .THIS .section-right{
+    	width: 100%;
+	}
+    .THIS .section-warning {
+    	width: 100%;
+	}
+    .THIS .slds-modal__footer .slds-button+.slds-button {
+    	margin: 0 0 10px !important;
+	}
+    .THIS .slds-button{
+        width: 100%;
+        margin: 0 0 10px !important;
+    }
+    .THIS .table_stat {
+        display: block;
+        width: 100%;
+        overflow-x: scroll;
+	}
+    .THIS .section-simulation-tables {
+    	margin-bottom: 200px;
+	}
+    .THIS .attach-to-bottom{
+    	bottom: 0;
+    }
+}

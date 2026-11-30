@@ -1,0 +1,47 @@
+<apex:page standardController="Quote" extensions="CAC_012_SavePDF" showHeader="false" showQuickActionVfHeader="false">
+    <apex:slds />
+    <apex:form id="mainForm">
+        <!-- Spinner HTML -->
+        <div id="spinner" class="slds-spinner_container slds-hide">
+            <div role="status" class="slds-spinner slds-spinner_medium">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+        
+        <center>
+            <apex:commandButton action="{!savepdf}" 
+                value="Enregistrer" 
+                styleClass="slds-button slds-button_brand" 
+                onclick="showSpinner();" 
+                oncomplete="hideSpinner();" 
+            />
+            <apex:commandButton action="{!Cancel}" 
+                value="Annuler" 
+                styleClass="slds-button slds-button_neutral" 
+                onclick="showSpinner();" 
+                oncomplete="hideSpinner();"
+            />
+        </center>
+        <br/>
+        <center>
+            <apex:iframe rendered="{!oneproforma}" height="800px" width="800px" src="/apex/CAC_001_Proforma?id={!devis.Id}#toolbar=0" />
+            <apex:iframe rendered="{!multiproforma}" height="800px" width="800px" src="/apex/CAC_014_ProformaFlotte?id={!devis.Id}#toolbar=0" />
+            <apex:iframe rendered="{!bonDeCommande}" height="800px" width="800px" src="/apex/CAC_002_BonDeCommande?id={!devis.Id}#toolbar=0" />
+        </center>
+    </apex:form>
+    <br/><br/><br/>
+    <footer class="slds-modal__footer"></footer>
+    
+    <!-- JavaScript to show/hide spinner -->
+    <script>
+        function showSpinner() {
+            document.getElementById('spinner').classList.remove('slds-hide');
+        }
+
+        function hideSpinner() {
+            document.getElementById('spinner').classList.add('slds-hide');
+        }
+    </script>
+</apex:page>

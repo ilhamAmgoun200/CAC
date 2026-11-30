@@ -1,0 +1,325 @@
+<apex:page standardcontroller="CAC_020_Test_Drive__c" extensions="CAC_009_TestDriveController" standardStylesheets="false" renderAs="PDF"  >
+<html>
+    <head>
+        <apex:stylesheet value="{!URLFOR($Resource.testdrive, 'css/normalize.css')}" />
+        <apex:stylesheet value="{!URLFOR($Resource.testdrive, 'css/main.css')}" />
+ 
+        
+    </head>
+    <body style="font-family:Calibri; font-size :80%; color:#0f2e5c">
+    <div class="container">
+    <apex:pageMessages />
+    <!-- First Page Header -->
+         <header>
+            <div><img width="60" height="60" src="{!logo.CAC_003_Header__c}"/></div>
+            <H2 > <span style="background-color:white; font-weight: bold ;padding-top:10px; padding-bottom:10px; padding-right: 110px; padding-left: 10px; color:#0f2e5c; width:200; height:25">Un test drive suffit ! </span></H2><br/>
+        </header>
+        <section>
+            <p class="right">
+                <span>
+                    <label style="font-family:Calibri; font-size :80%; color:#0f2e5c">DATE: 
+                    <apex:outputText value=" {0, date, dd/MM/yyyy}">
+                        <apex:param value="{!CAC_020_Test_Drive__c.CreatedDate}"/>
+                    </apex:outputText>
+                    </label>
+                </span>
+            </p>
+            <p style="font-family:Calibri; font-size :80%; color:#0f2e5c">
+                <label>Numéro du Test Drive : &nbsp;<apex:outputField value=" {!CAC_020_Test_Drive__c.Name}"/></label>
+            </p>
+            <p style="font-family:Calibri; font-size :80%; color:#0f2e5c">
+                <label>NOM DU CONSEILLER COMMERCIAL : &nbsp;<apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_012_Opportunite__r.Owner.Name}"/></label>
+            </p>
+            <div class="para_half" style="font-family:Calibri; font-size :80%; color:#0f2e5c">
+            <p><label>CLIENT :&nbsp;<apex:outputField value="{!CAC_020_Test_Drive__c.CAC_004_Client__r.Salutation}"/>&nbsp;<apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_004_Client__r.Name}"/></label></p>
+            <p>
+                    <span>
+                    <span class="{! IF(CAC_020_Test_Drive__c.CAC_015_Rendez_vous__c == 'Avec rendez-vous', 'checked', '')}"></span>
+                    <label>Avec Rendez-Vous</label>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <span class="{! IF(CAC_020_Test_Drive__c.CAC_015_Rendez_vous__c == 'Sans rendez-vous', 'checked', '')}"></span>
+                    <label>Sans RDV</label>
+                    </span>
+            </p>
+            </div>
+            <p>
+                <label style="font-family:Calibri; color:#0f2e5c">SOCIETE :&nbsp;<apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_012_Opportunite__r.Owner.CAC_001_Societe__c}" /></label>
+            </p>
+            <div class="para_half1">
+            <p><label>NOM :&nbsp;<apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_004_Client__r.lastName}"/></label></p>
+            <p>  <label>PRENOM:&nbsp;<apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_004_Client__r.firstName}"/></label></p>
+            </div>
+            <p>
+                <label>PROFESSION :&nbsp;<apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_004_Client__r.PersonTitle}"/></label>
+            </p>
+            <div class="para_half2">
+                <p>
+                    <label>ADRESSE E-MAIL :&nbsp;<apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_004_Client__r.PersonEmail}"/></label>
+                </p>
+                <p>
+                    <span>
+                        <label>FIXE ou GSM: &nbsp;</label>
+                        <apex:outputField rendered="{! IF(CAC_020_Test_Drive__c.CAC_004_Client__r.PersonMobilePhone <> '', true, false)}" value=" {!CAC_020_Test_Drive__c.CAC_004_Client__r.PersonMobilePhone}"/>
+                        <apex:outputField rendered="{! IF(CAC_020_Test_Drive__c.CAC_004_Client__r.PersonMobilePhone == '', true, false)}" value=" {!CAC_020_Test_Drive__c.CAC_004_Client__r.Phone}"/>
+                    </span>
+                </p>
+            </div>
+            <H2 > <span style="background-color:#0f2e5c ;padding-top:10px; padding-bottom:10px; padding-right: 110px; padding-left: 10px; color:white; width:450; height:25">TRAJET DU VEHICULE ESSAYE</span></H2><br/>
+            <div class="para_half1">
+            <p><label>MODELE : &nbsp;</label> <apex:outputField value="{!CAC_020_Test_Drive__c.CAC_013_Produit__r.CAC_019_Modele__c}"/></p>
+            <p><label>MOTEUR : &nbsp;</label> <apex:outputField value="{!CAC_020_Test_Drive__c.CAC_013_Produit__r.CAC_020_Motorisation__c}"/></p>
+            <p><label>BOITE : &nbsp;</label> <apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_013_Produit__r.CAC_003_Boite_de_vitesse__c}"/></p>
+            </div>
+            <p>
+                <label>FINITION: &nbsp;</label> <apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_013_Produit__r.CAC_017_Finition__c}"/>
+            </p>
+            <div class="para_half1">
+            <p><label>KMS DEPART : &nbsp;</label> <apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_008_KMS_DEPART__c}"/></p>
+            <p><label>KMS RETOUR : &nbsp;</label> <apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_009_KMS_Retour__c}"/></p>
+            </div>
+            <div class="para_half1">
+            <p><label>HEURE DEPART : &nbsp;</label> <apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_006_Heure_depart__c}"/></p>
+            <p><label>HEURE RETOUR : &nbsp;</label> <apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_007_Heure_Retour__c}"/></p>
+            </div>
+            <p>
+                <label>ACCORD: &nbsp;<small> <apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_012_Opportunite__r.Owner.Manager.Name}"/> </small> </label>
+            </p>
+            <div class="para_half1 para_half3">
+            <p><label>NB : &nbsp;<small>Document remis au départ de l'essai</small></label></p>
+            <p><span></span><label>TRAJET N°1</label></p>
+            <p><span></span><label>TRAJET N°2</label></p>
+            </div>
+            <div class="para_half2 para_half4">
+                <p>
+                 <label>PJ : COPIE CIN</label>
+                 <span></span>
+                </p>
+                <p>
+                    <label>COPIE PERMIS CONDUIRE (
+                    <strong>IMPERATIF</strong>
+                    )</label>
+                </p>
+            </div>
+            <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+            <div class="part_design">
+<H4 > <span style="background-color:#0f2e5c ;padding-top:10px; padding-bottom:10px; padding-right: 110px; padding-left: 10px; color:white; width:450; height:25">ETAT DU VEHICULE (CONTROLE VISUEL DU CONSEILLER COMMERCIAL )</span></H4><br/>
+                <img src="{!URLFOR($Resource.testdrive, 'img/audi_design.png')}"/>
+            </div>
+            <p>
+                <h2>Remarques:</h2>
+            </p>
+            <p>
+                <h2>Signature du Conseiller Commercial : (<small>IMPERATIF</small>)</h2>
+            </p>
+        </section>
+        <!--<div style="page-break-after:always;">-->
+        <br/><br/><br/><br/><br/>
+         <header>
+            <h1>APPRECIATIONS CLIENT</h1>
+        </header>
+        <section>
+            <p><label><apex:outputField value="{!CAC_020_Test_Drive__c.CAC_004_Client__r.Salutation}"/></label></p>
+            <p>
+                Vous venez de procéder à l'essai d'un véhicule de la Marque  &nbsp;<apex:outputField value="{!CAC_020_Test_Drive__c.CAC_004_Client__r.CAC_003_Marque_d_interet__c}"/>. Votre avis est primordial et nous serions intéressés de connaitre vos appréciations. Merci de remettre ce formulaire à votre conseiller commercial aprés essai
+            </p>
+            <p><label>Société:&nbsp;<apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_012_Opportunite__r.Owner.CAC_001_Societe__c}" /></label></p>
+             <div class="para_half1">
+            <p><label>NOM:&nbsp;<apex:outputField value="{!CAC_020_Test_Drive__c.CAC_004_Client__r.LastName}"/></label></p>
+            <p>  <label>PRENOM:&nbsp;<apex:outputField value="{!CAC_020_Test_Drive__c.CAC_004_Client__r.FirstName}"/></label></p>
+            </div>
+            <p><label>Véhicule essayé:</label></p>
+            <div class="para_half1">
+            <p><label>MODELE :&nbsp;</label><apex:outputField value="{!CAC_020_Test_Drive__c.CAC_013_Produit__r.CAC_019_Modele__c}"/></p>
+            <p><label>MOTEUR :&nbsp;</label><apex:outputField value="{!CAC_020_Test_Drive__c.CAC_013_Produit__r.CAC_020_Motorisation__c}"/></p>
+            <p><label>BOITE :&nbsp;</label><apex:outputField value="{!CAC_020_Test_Drive__c.CAC_013_Produit__r.CAC_003_Boite_de_vitesse__c}"/></p>
+            </div>
+             <p>
+                <label>FINITION :&nbsp;</label>
+                <apex:outputField value=" {!CAC_020_Test_Drive__c.CAC_013_Produit__r.CAC_017_Finition__c}"/>
+            </p>
+            <div class="part_design part_design2">
+                <h2>Appréciation véhicule</h2>
+            </div>
+            <table>
+                <tr>
+                    <td></td>
+                    <td><label>Extrémement satisfait</label></td>
+                    <td><label>Très Satisfait</label></td>
+                    <td><label>Satisfait</label></td>
+                    <td><label>pas très Satisfait</label></td>
+                    <td><label>pas du tout Satisfait</label></td>
+                </tr>
+                <tr>
+                    <td class="first-td"><label>Design extérieur</label></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="first-td"><label>Aspect Intérieur</label></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="first-td"><label>Qualité finition</label></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="first-td"><label>Soupless moteur</label></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="first-td"><label>Boite de vitesse</label></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="first-td"><label>Freinage</label></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="first-td"><label>Réactivité</label></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="first-td"><label>Suspension</label></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="first-td"><label>Direction</label></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="first-td"><label>Insonorisation</label></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="first-td"><label>Equipemnets</label></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </table>
+            <br/>
+            <p>
+                <h2 class="h2_symb">Commentaires:</h2>
+                <br/><br/><br/><br/><br/><br/>
+            </p>
+            <div class="para_half1 para_half3">
+            <p><span class="{! IF(CAC_020_Test_Drive__c.CAC_014_Projet_d_achat__c == 'Immédiat', 'checked', '')}"></span><label>Projet achat / IMMEDIAT</label></p>
+            <p><span class="{! IF(CAC_020_Test_Drive__c.CAC_014_Projet_d_achat__c == 'Plus de 3 mois', 'checked', '')}"></span><label>MOINS d'1 MOIS</label></p>
+            <p><span class="{! IF(CAC_020_Test_Drive__c.CAC_014_Projet_d_achat__c == 'Moins d\'un mois', 'checked', '')}"></span><label>+ 3 MOIS</label></p>
+            </div>
+
+        </section>
+        <section>
+            <br/><br/>
+            <div class="last_part">
+            <div class="part_3">
+              <h2>Décharge : Test Drive</h2>
+            </div>
+            <p>
+                <label>Je sousigné :&nbsp;<apex:outputField value="{!CAC_020_Test_Drive__c.CAC_004_Client__r.Salutation}"/></label>
+            </p>
+            <p>
+                <label>Nom:&nbsp;
+                    <apex:outputField value="{!CAC_020_Test_Drive__c.CAC_004_Client__r.LastName}"/>
+                </label>
+                </p>
+            <p>
+                <label>Prénom:&nbsp;
+                    <apex:outputField value="{!CAC_020_Test_Drive__c.CAC_004_Client__r.FirstName}"/>
+                </label>
+            </p>
+             <p>
+                <label>CIN:&nbsp;
+                    <apex:outputField value="{!CAC_020_Test_Drive__c.CAC_003_CIN__c}"/>
+                </label>
+            </p>
+            <p>
+                <label>Titulaire du permis de conduire N°:&nbsp;
+                    <apex:outputField value="{!CAC_020_Test_Drive__c.CAC_010_N_de_Permis__c}"/>
+                </label>
+            </p>
+            <p>
+                
+            </p>
+            <p><label>Désigné comme le bénéficiaire</label></p>
+            <p>M'engage par la présente à tester le véhicule qui me sera confié par la société Centrale automobile Chérifienne -CAC- dans le strict respect des règles de bonne conduite dicté par le code de la route et à prendre à ma charge toute contravention ou degat qui pourrait survenir lors de ce test drive si ma responsabilité est engagée.<br/>La CAC ou son représentant se réserve le droit d'interrompre le test drive en cas de non-respect du code de la route ou en cas de comportement mettant en danger le véhicule et ses occupants ou les autres usagers de la route.  </p>
+            </div>
+        </section>
+        <section>
+        <div style="float:right; margin: 0 0 0 0">
+        <label>Date du Test Drive :&nbsp;
+                    <apex:outputText value=" {0, date, dd/MM/yyyy}">
+                        <apex:param value="{!NOW()}"/>
+                    </apex:outputText>
+                </label>
+        <p>Signature Client:</p>
+        </div> 
+        </section>
+    </div>
+
+<!--  Partie de bon de sortie -->
+
+    <br/><br/><br/><br/><br/><br/>
+    <br/><br/><br/><br/><br/><br/>
+    <br/><br/><br/><br/><br/><br/><br/><br/><br/>
+   <div><img src="{!logo.CAC_003_Header__c}"/></div><center><u><H2> BON DE SORTIE  N° {!CAC_020_Test_Drive__c.Name}</H2></u></center><br/>
+ 
+  Date :  <apex:outputText value=" {0,date,dd'/'MM'/'yyyy}"> <apex:param value="{!NOW()}" /></apex:outputText> <br/><br/>
+  Heure : <apex:outputText value="{0,date, hh:mm}"><apex:param value="{!NOW()}"/></apex:outputText> <br/><br/>
+  Numéro de châssis : {!CAC_020_Test_Drive__c.CAC_011_Chassis__r.CAC_136_Numero_de_chassis__c} <br/><br/>
+  Modèle : {!CAC_020_Test_Drive__c.CAC_013_Produit__r.CAC_019_Modele__c} <br/><br/>
+  Client : {!CAC_020_Test_Drive__c.CAC_004_Client__r.lastName}&nbsp;{!CAC_020_Test_Drive__c.CAC_004_Client__r.firstName} <br/><br/>
+  Commercial : {!CAC_020_Test_Drive__c.CAC_012_Opportunite__r.Owner.Name} <br/><br/>
+  Observations: <br/> <br/>  <br/><br/>
+<right>Signature du commercial : <br/></right>
+
+<!--   Fin de bon de sortie --> 
+
+
+        <script>
+        </script>
+    </body>
+</html>
+
+</apex:page>

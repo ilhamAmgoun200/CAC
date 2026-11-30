@@ -1,0 +1,116 @@
+<aura:component  implements="flexipage:availableForAllPageTypes,force:lightningQuickActionWithoutHeader,flexipage:availableForRecordHome,lightning:isUrlAddressable,force:hasRecordId,force:appHostable"      
+                controller="CTL001_SearchProduct"
+                access="global" >
+    
+    <!-- HTML CSS  -->
+    <ltng:require styles="{!$Resource.popupCSS}" />
+    <!-- /HTML CSS -->  
+    
+    <!-- EVENTS HANDLER -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler name="ApplyFilterSearchEvt" event="c:ApplyFilterSearchEvt" action="{!c.handleSearchEvent}"/>
+    <!-- /EVENTS HANDLER -->
+    
+    <!-- ATTRIBUTES -->
+    <aura:attribute name="isVisible" type="boolean" default="true"/>
+    <aura:attribute name="isfilterchanged" type="boolean" default="false"/>
+    <aura:attribute name="stockId" type="String"/>
+
+    <aura:attribute name="isVisibleOpp" type="boolean" default="false"/>
+    <aura:attribute name="isVisibleQuote" type="boolean" default="false"/>
+    <aura:attribute name="opportunityId" type="String" access="global"/>
+    <aura:attribute name="opp" type="Opportunity" access="global"/>
+
+    <aura:attribute name="searchType" type="String" access="global"/>
+    <aura:attribute name="isproduct" type="Boolean"/>
+    <aura:attribute name="isstock" type="Boolean"/>
+    <aura:attribute name="isstockVN" type="Boolean"/>
+    <aura:attribute name="isstockVO" type="Boolean"/>
+    <aura:attribute name="Isoffer" type="Boolean" default="false" />
+        <aura:attribute name="IsTaxeLuxe" type="Boolean" default="false" />
+
+
+    <aura:attribute name="quoteId" type="String" access="global"/>
+    <aura:attribute name="productId" type="String" access="global"/>
+    <aura:attribute name="productName" type="String" access="global"/>
+
+    <aura:attribute name="data" type="Object"/>
+    <aura:attribute name="dataNotAvailbale" type="Object"/>
+    <aura:attribute name="localisation" type="String"/>
+    
+    <aura:attribute name="filterValues" type="Map" default="{}"/>
+    <aura:attribute name="filterLogic" type="String"/>
+    <aura:attribute name="searchKeyvalue" type="String" default =""/>
+    <aura:attribute name="pageSize" type="Integer" default="100"/>
+    <aura:attribute name="pageNumber" type="Integer" default="1"/>
+    <aura:attribute name="allDataSize" type="Integer" default="0"/> 
+    <aura:attribute name="requestFields" type="List" />
+    <aura:attribute name="currentObj" type="String" />
+    <aura:attribute name="filterObj" type="String" />
+    <aura:attribute name='spinner' type='Boolean' default="FALSE" />
+    <aura:attribute name="selectedRows" type="List" />
+    <aura:attribute name="objectApiName" type="String" />
+    <!-- /ATTRIBUTES -->
+    
+    <!-- CONTENT -->
+    <aura:if isTrue="{!v.isVisible}">
+        <div class="main-container" style="background-color: white;">
+            <aura:if isTrue="{!v.isfilterchanged}">
+
+            <div class="slds-col">
+                <c:CMP001_SearchProductFilter selectedObj="{!v.filterObj}"
+                                              isstock="{!v.isstock}"
+                                              opp="{!v.opp}"   />
+            
+            </div>
+            <div class="slds-col">
+                <c:CMP001_FilteredProductResults currentObj="{!v.currentObj}" 
+                                                 pageSize="{!v.pageSize}" 
+                                                 isstock="{!v.isstock}"
+                                                 localisation="{!v.localisation}"   
+                                                 isstockVN="{!v.isstockVN}"
+                                                 filterValues="{!v.filterValues}" 
+                                                 filterLogic="{!v.filterLogic}" 
+                                                 searchKeyvalue="{!v.searchKeyvalue}"
+                                                 data="{!v.data}"
+                                                 pageNumber="{!v.pageNumber}"
+                                                 allDataSize="{!v.allDataSize}"
+                                                 overallSelectedRows="{!v.selectedRows}"
+                                                 aura:id="filterResult"
+                                                 issConcession = "true"
+                                                 opp="{!v.opp}"
+                                                 type="addProduct"
+                                                 >
+                </c:CMP001_FilteredProductResults>
+            </div>
+           
+        </aura:if>
+        <c:CMP001_Spinner spinner="{!v.spinner}"></c:CMP001_Spinner>
+       
+      
+            <footer>
+                <div class="modal-footer slds-modal__footer attach-to-bottom">
+                    <button class="slds-button slds-button_neutral" onclick="{!c.closePopup}">Quitter</button>
+                    <button class="slds-button slds-button_brand" onclick="{!c.next}">Simulation</button>
+                </div>
+            </footer>
+
+
+           
+        </div>          
+    </aura:if>
+  <aura:if isTrue="{!v.isVisibleOpp}">
+        <c:CMP001_AddProduct currentObj="{!v.currentObj}" 
+                             stockId="{!v.stockId}"  
+                             oppId="{!v.opportunityId}" 
+                             opp="{!v.opp}"
+                             productId="{!v.productId}" 
+                             productName="{!v.productName}"
+                             isproduct="{!v.isproduct}"
+                             isstock="{!v.isstock}"
+                             isstockVN="{!v.isstockVN}"
+                             IsTaxeLuxe = "{!v.IsTaxeLuxe}"
+                             />
+    </aura:if>
+    <!-- /CONTENT -->
+</aura:component>

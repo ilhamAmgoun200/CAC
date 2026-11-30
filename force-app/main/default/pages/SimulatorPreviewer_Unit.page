@@ -1,0 +1,740 @@
+<apex:page renderAs="pdf"
+    showHeader="false"
+    sidebar="false"
+    applyHtmlTag="false"
+    applyBodyTag="false"
+    controller="SimulatorPreviewer_Unit_Controller">
+
+<html>
+<head>
+    <style type="text/css">
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #1d2f45;
+        }
+
+        body {
+            background: #f3f3f3;
+        }
+
+        .page {
+            background: #f3f3f3;
+            width: auto;
+            min-height: auto;
+            overflow: visible;
+        }
+
+        .top-logo {
+            width: 30mm;
+            margin: 6mm 0 0 6mm;
+        }
+
+        .top-logo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 0;
+        }
+
+        .title {
+            margin: 4mm 0 18mm 0;
+            text-align: center;
+            font-size: 16pt;
+            font-weight: bold;
+            color: #1a3d63;
+            letter-spacing: 0.3px;
+        }
+
+        .top-right-shape {
+            margin: 6mm 6mm 0 auto;
+            width: 18mm;
+            height: 18mm;
+            background: #2c557a;
+            border-bottom-left-radius: 18mm;
+        }
+
+        .offer-table {
+            width: 145mm;
+            border-collapse: collapse;
+            table-layout: fixed;
+            margin: 0 auto;
+        }
+
+        .offer-table td {
+            border: 1px solid #3b5973;
+            padding: 10px 14px;
+            font-size: 9.8pt;
+            vertical-align: middle;
+        }
+
+        .label-cell {
+            width: 50%;
+            background: #1a3d63;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .value-cell {
+            width: 50%;
+            background: #eeeeee;
+            color: #1c2f46;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .cell-small {
+            font-size: 8pt;
+            font-weight: normal;
+            margin-left: 1mm;
+        }
+
+        .legal , .fraisDossierGratuitLabel {
+            width: 105mm;
+            margin: 10mm 0 0 8mm;
+            font-size: 8pt;
+            line-height: 1.45;
+            color: #1f1f1f;
+        }
+        
+        .fraisDossierGratuitLabel {
+            margin-top: 40px;
+            font-size: 10pt;
+        }
+
+        .legal p {
+            margin: 0 0 1mm 0;
+        }
+
+        .bottom-left-shape img{
+            width: 40mm;
+            height: 20mm;
+            margin: 12mm 0 0 8mm;
+        }
+
+        .brand-logo {
+            margin-top: 10mm;
+            text-align: center;
+            line-height: 0;
+        }
+        .brand-logo img{
+            display: inline-block;
+            width: 20mm;
+            height: auto;
+            border: 0;
+            vertical-align: top;
+        }
+
+        .return-box {
+            width: 30mm;
+            height: 13mm;
+            line-height: 13mm;
+            margin: 10mm 14mm 0 auto;
+            background: #214b77;
+            color: #ffffff;
+            text-align: center;
+            font-size: 9pt;
+            font-weight: bold;
+            border-radius: 1.5mm;
+        }
+        
+.finance-table {
+    width: 80%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0 auto;
+}
+
+.finance-table td {
+    border: 2px solid #1d1d1d;
+    text-align: center;
+    vertical-align: middle;
+    padding: 12px 10px;
+    font-weight: 700;
+    color: #5f666d;
+}
+
+/* scoped correctly */
+.finance-table .label-cell {
+    background-color: #35577d;
+    color: #ffffff !important;
+}
+
+.finance-table .value-cell,
+.finance-table .empty-cell,
+.finance-table .empty-big-cell {
+    background-color: #eeeeeeee;
+}
+
+.finance-table .empty-cell {
+    border-color: transparent;
+    background: transparent;
+}
+
+.finance-table .top-label,
+.finance-table .top-value {
+    font-size: 12px;
+    line-height: 1.1;
+    padding-block: 8px;
+}
+
+.finance-table .full-label,
+.finance-table .full-value {
+    font-size: 12px;
+    line-height: 1.1;
+    padding-block: 5px;
+}
+
+.finance-table .header-cell {
+    font-size: 12px;
+    line-height: 1.1;
+    padding-block: 5px;
+}
+
+.finance-table .data-cell {
+    font-size: 14px;
+    line-height: 1.1;
+    padding-block: 13px;
+}
+
+.finance-table .bottom-label,
+.finance-table .bottom-value {
+    font-size: 12px;
+    line-height: 1.1;
+}
+
+.finance-table .top-value ,
+.finance-table .full-value ,
+.finance-table .bottom-value {
+    font-size: 14px;
+} 
+
+.finance-table .fraisDossierLabel {
+    font-size: 12px;
+}
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- Top left logo -->
+        <div class="top-logo">
+            <img src="{!URLFOR($Resource.CacLogoTransparent)}" alt="CAC Finances Logo" />
+        </div>
+
+        <!-- Page title -->
+        <div class="title">{!title}</div>
+
+        <!-- Top right decorative shape -->
+        <!--<div class="top-right-shape"></div>-->
+
+        <!-- Main table -->
+        <apex:outputPanel rendered="{!screenType = 'unitStandard'}">
+    		<table class="offer-table">
+            <tr>
+                <td class="label-cell">Prix du véhicule TTC</td>
+                <td class="value-cell">
+                    <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(prixVehicule*100, 100)>0 }">
+    					<apex:param value="{!prixVehicule}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(prixVehicule*100, 100)=0}">
+    					<apex:param value="{!prixVehicule}" />
+					</apex:outputText>
+                	
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Apport client</td>
+                <td class="value-cell">
+                    <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(apportClient*100, 100)>0 }">
+    					<apex:param value="{!apportClient}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(apportClient*100, 100)=0}">
+    					<apex:param value="{!apportClient}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Durée de remboursement</td>
+                <td class="value-cell">{!duree} mois</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Montant du crédit</td>
+                <td class="value-cell">
+                    <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(montantCredit*100, 100)>0 }">
+    					<apex:param value="{!montantCredit}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(montantCredit*100, 100)=0}">
+    					<apex:param value="{!montantCredit}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Frais de dossier</td>
+                <td class="value-cell">
+                	<apex:outputPanel rendered="{!isFraisDossierGratuit = true}">
+    					Gratuit
+					</apex:outputPanel>
+                    <apex:outputPanel rendered="{!isFraisDossierGratuit = false}">
+                        
+    				<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(fraisDossier*100, 100)>0 }">
+    					<apex:param value="{!fraisDossier}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(fraisDossier*100, 100)=0}">
+    					<apex:param value="{!fraisDossier}" />
+					</apex:outputText>
+                        
+					</apex:outputPanel>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">
+                    Mensualité TTC<span class="cell-small">hors assurance</span>
+                </td>
+                <td class="value-cell">
+                    <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(mensualite*100, 100)>0 }">
+    					<apex:param value="{!mensualite}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(mensualite*100, 100)=0}">
+    					<apex:param value="{!mensualite}" />
+					</apex:outputText>
+
+                </td>
+            </tr>
+                <tr style="{!IF(showAssurance, '', 'display:none;')}">
+                    <td class="label-cell">
+                        Assurance automobile mensuelle
+                    </td>
+                    <td class="value-cell">
+                        <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(assuranceAutomobile*100, 100)>0 }">
+                            <apex:param value="{!assuranceAutomobile}" />
+                        </apex:outputText>
+    
+                        <apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(assuranceAutomobile*100, 100)=0}">
+                            <apex:param value="{!assuranceAutomobile}" />
+                        </apex:outputText>
+    
+                    </td>
+                </tr>
+    					 
+        </table>
+		</apex:outputPanel> 
+        <apex:outputPanel rendered="{!screenType = 'loaVR'}">
+    		<table class="offer-table">
+            <tr>
+                <td class="label-cell">Prix du véhicule TTC</td>
+                <td class="value-cell">
+                	<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(prixVehicule*100, 100)>0 }">
+    					<apex:param value="{!prixVehicule}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(prixVehicule*100, 100)=0}">
+    					<apex:param value="{!prixVehicule}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Apport client global</td>
+                <td class="value-cell">
+                	<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(apportClient*100, 100)>0 }">
+    					<apex:param value="{!apportClient}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(apportClient*100, 100)=0}">
+    					<apex:param value="{!apportClient}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Durée de remboursement</td>
+                <td class="value-cell">{!duree} mois</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Loyer TTC <span class="cell-small">(Hors Assurance)</span></td>
+                <td class="value-cell">
+                    <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(loyerTTC*100, 100)>0 }">
+    					<apex:param value="{!loyerTTC}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(loyerTTC*100, 100)=0}">
+    					<apex:param value="{!loyerTTC}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Frais de dossier</td>
+                <td class="value-cell">
+                	<apex:outputPanel rendered="{!isFraisDossierGratuit = true}">
+    					Gratuit
+					</apex:outputPanel>
+                    <apex:outputPanel rendered="{!isFraisDossierGratuit = false}">
+    					<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(fraisDossier*100, 100)>0 }">
+    					<apex:param value="{!fraisDossier}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(fraisDossier*100, 100)=0}">
+    					<apex:param value="{!fraisDossier}" />
+					</apex:outputText>
+					</apex:outputPanel>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label-cell">
+                    Premier Loyer
+                </td>
+                <td class="value-cell">
+                    <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(premierLoyer*100, 100)>0 }">
+    					<apex:param value="{!premierLoyer}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(premierLoyer*100, 100)=0}">
+    					<apex:param value="{!premierLoyer}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr style="{!IF(showAssurance, '', 'display:none;')}">
+                <td class="label-cell">
+                    Assurance automobile mensuelle
+                </td>
+                <td class="value-cell">
+                    <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(assuranceAutomobile*100, 100)>0 }">
+    					<apex:param value="{!assuranceAutomobile}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(assuranceAutomobile*100, 100)=0}">
+    					<apex:param value="{!assuranceAutomobile}" />
+					</apex:outputText>
+
+                </td>
+            </tr>
+        </table>
+		</apex:outputPanel>
+        <apex:outputPanel rendered="{!screenType = 'loaDGunitaire'}">
+    		<table class="offer-table">
+            <tr>
+                <td class="label-cell">Prix du véhicule TTC</td>
+                <td class="value-cell">
+                	<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(prixVehicule*100, 100)>0 }">
+    					<apex:param value="{!prixVehicule}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(prixVehicule*100, 100)=0}">
+    					<apex:param value="{!prixVehicule}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Apport client</td>
+                <td class="value-cell">
+                    {!apportClientPercent} %
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Montant d'apport</td>
+                <td class="value-cell">
+                	<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(apportClient*100, 100)>0 }">
+    					<apex:param value="{!apportClient}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(apportClient*100, 100)=0}">
+    					<apex:param value="{!apportClient}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Durée de remboursement</td>
+                <td class="value-cell">{!duree} mois</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Loyer TTC <span class="cell-small">(Hors Assurance)</span></td>
+                <td class="value-cell">
+                	<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(loyerTTC*100, 100)>0 }">
+    					<apex:param value="{!loyerTTC}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(loyerTTC*100, 100)=0}">
+    					<apex:param value="{!loyerTTC}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Frais de dossier</td>
+                <td class="value-cell">
+                	<apex:outputPanel rendered="{!isFraisDossierGratuit = true}">
+    					Gratuit
+					</apex:outputPanel>
+                    <apex:outputPanel rendered="{!isFraisDossierGratuit = false}">
+    					<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(fraisDossier*100, 100)>0 }">
+    					<apex:param value="{!fraisDossier}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(fraisDossier*100, 100)=0}">
+    					<apex:param value="{!fraisDossier}" />
+					</apex:outputText>
+					</apex:outputPanel>
+                </td>
+            </tr>
+            <tr style="{!IF(showAssurance, '', 'display:none;')}">
+                <td class="label-cell">
+                    Assurance automobile mensuelle
+                </td>
+                <td class="value-cell">
+                    <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(assuranceAutomobile*100, 100)>0 }">
+    					<apex:param value="{!assuranceAutomobile}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(assuranceAutomobile*100, 100)=0}">
+    					<apex:param value="{!assuranceAutomobile}" />
+					</apex:outputText>
+
+                </td>
+            </tr>
+        </table>
+		</apex:outputPanel>
+        <apex:outputPanel rendered="{!screenType = 'Gratuit'}">
+    		<table class="offer-table">
+             <tr>
+                <td class="label-cell">Modèle</td>
+                <td class="value-cell">
+                	{!modele}
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Version</td>
+                <td class="value-cell">
+                	{!version}
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Prix du véhicule TTC</td>
+                <td class="value-cell">
+                	<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(prixVehicule*100, 100)>0 }">
+    					<apex:param value="{!prixVehicule}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(prixVehicule*100, 100)=0}">
+    					<apex:param value="{!prixVehicule}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Niveau d'apport</td>
+                <td class="value-cell">
+                    {!apportClientPercent} %
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Montant d'apport</td>
+                <td class="value-cell">
+                	<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(apportClient*100, 100)>0 }">
+    					<apex:param value="{!apportClient}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(apportClient*100, 100)=0}">
+    					<apex:param value="{!apportClient}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Durée de remboursement</td>
+                <td class="value-cell">{!duree} mois</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Loyer TTC <span class="cell-small">(Hors Assurance)</span></td>
+                <td class="value-cell">
+                	<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(loyerTTC*100, 100)>0 }">
+    					<apex:param value="{!loyerTTC}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(loyerTTC*100, 100)=0}">
+    					<apex:param value="{!loyerTTC}" />
+					</apex:outputText>
+                </td>
+            </tr>
+            <tr style="{!IF(showAssurance, '', 'display:none;')}">
+                <td class="label-cell">
+                    Assurance automobile mensuelle
+                </td>
+                <td class="value-cell">
+                    <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(assuranceAutomobile*100, 100)>0 }">
+    					<apex:param value="{!assuranceAutomobile}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(assuranceAutomobile*100, 100)=0}">
+    					<apex:param value="{!assuranceAutomobile}" />
+					</apex:outputText>
+
+                </td>
+            </tr>
+        </table>
+
+            <div class="fraisDossierGratuitLabel">
+                <p>
+                    * y compris frais de dossiers d'un montant de : 
+                    <strong>
+                         <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(fraisDossier*100, 100)>0 }">
+                             <apex:param value="{!fraisDossier}" />
+                         </apex:outputText>
+     
+                         <apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(fraisDossier*100, 100)=0}">
+                             <apex:param value="{!fraisDossier}" />
+                         </apex:outputText>
+                     </strong> 
+                </p>
+               <br/>
+           </div>
+		</apex:outputPanel>
+        
+        <apex:outputPanel rendered="{!screenType = 'deuxPaliers'}">
+        	<table class="finance-table">
+                        <colgroup>
+                            <col style="width:29%"/>
+                            <col style="width:13.5%"/>
+                            <col style="width:20%"/>
+                            <col style="width:21.5%"/>
+                            <col style="width:16%"/>
+                        </colgroup>
+    
+                        <tr>
+                            <td class="empty-cell"></td>
+                            <td class="label-cell top-label">Durée</td>
+                            <td class="value-cell top-value">
+                                {!duree}
+                            </td>
+                            <td class="label-cell top-label">Apport %</td>
+                            <td class="value-cell top-value"> 
+                                {!apportClientPercent} %
+                        </td>
+                        </tr>
+    
+                        <tr>
+                            <td colspan="3" class="label-cell full-label">Prix TTC à saisir:</td>
+                            <td colspan="2" class="value-cell full-value">
+                                <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(prixVehicule*100, 100)>0 }">
+    					<apex:param value="{!prixVehicule}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(prixVehicule*100, 100)=0}">
+    					<apex:param value="{!prixVehicule}" />
+					</apex:outputText>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td class="label-cell header-cell">Apport Client</td>
+                            <td colspan="2" class="label-cell header-cell">Mensualité</td>
+                            <td class="label-cell header-cell">Assurance Vie</td>
+                        </tr>
+    
+                        <tr>
+                            <td class="value-cell data-cell">
+                                <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(apportClient*100, 100)>0 }">
+    					<apex:param value="{!apportClient}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(apportClient*100, 100)=0}">
+    					<apex:param value="{!apportClient}" />
+					</apex:outputText>
+                            </td>
+                            <td colspan="2" class="value-cell data-cell">
+                                <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(mensualite*100, 100)>0 }">
+    					<apex:param value="{!mensualite}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(mensualite*100, 100)=0}">
+    					<apex:param value="{!mensualite}" />
+					</apex:outputText>
+                            </td>
+                            <td class="value-cell data-cell">
+                                {!assuranceDI}
+                            </td>
+
+                        </tr>
+    
+                        <tr>
+                            <td class="empty-cell"></td>
+                            <td class="label-cell bottom-label fraisDossierLabel">Frais Dossiers</td>
+                            <td class="value-cell bottom-value">
+                                <apex:outputPanel rendered="{!isFraisDossierGratuit = true}">
+    					            Gratuit
+					            </apex:outputPanel>
+                                <apex:outputPanel rendered="{!isFraisDossierGratuit = false}">
+    					            <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(fraisDossier*100, 100)>0 }">
+    					                <apex:param value="{!fraisDossier}" />
+					                </apex:outputText>
+
+					                <apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(fraisDossier*100, 100)=0}">
+    					                <apex:param value="{!fraisDossier}" />
+					                </apex:outputText>
+					            </apex:outputPanel>
+                            </td>
+                            <td class="label-cell bottom-label">Valeur résiduelle</td>
+                            <td class="value-cell bottom-value">
+                                <apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(valeurResiduelle*100, 100)>0 }">
+    					<apex:param value="{!valeurResiduelle}" />
+					</apex:outputText>
+
+					<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(valeurResiduelle*100, 100)=0}">
+    					<apex:param value="{!valeurResiduelle}" />
+					</apex:outputText>
+                            </td>
+                        </tr>
+                    </table>
+        </apex:outputPanel>
+        
+        <!-- Legal / footer text -->
+        <div class="legal">
+            <p>Offre valable jusqu'au 
+               <strong> {!validityDate} </strong>
+            </p>
+			<apex:outputText value="{!conditions}" escape="false" />
+            <apex:outputPanel rendered="{!AND(screenType != 'deuxPaliers', NOT(CONTAINS(UPPER(title), 'LOUEURS')))}">
+                <p>Assurance Décès-Invalidité : <strong>{!assuranceDI}</strong></p>
+            </apex:outputPanel>
+            <apex:outputPanel rendered="{!screenType = 'deuxPaliers'}">
+				<p>
+                    Au cas du non paiement de la valeur résiduelle, le client bascule automatiquement vers le deuxième palier :
+                    &nbsp;
+                    <strong>
+                    	<apex:outputText value="{0, number, #,##0.00 MAD}" rendered="{!MOD(mensualite2*100, 100)>0 }">
+    						<apex:param value="{!mensualite2}" />
+						</apex:outputText>
+
+						<apex:outputText value="{0, number, #,##0 MAD}" rendered="{!MOD(mensualite2*100, 100)=0}">
+    						<apex:param value="{!mensualite2}" />
+						</apex:outputText>
+                    </strong>
+                    
+                </p> 
+                                         
+			</apex:outputPanel>
+        </div>
+
+    </div>
+
+    <!-- Bottom left decorative shape -->
+    <!-- <div class="bottom-left-shape">
+        <img src="{!URLFOR($Resource.decorLeft)}" alt="Bottom left decoration" />
+    </div> -->
+
+    <!-- Bottom center logo -->
+    <div class="brand-logo">
+        <img src="{!logoUrl}" alt="brand Logo" />
+    </div>
+</body>
+</html>
+</apex:page>

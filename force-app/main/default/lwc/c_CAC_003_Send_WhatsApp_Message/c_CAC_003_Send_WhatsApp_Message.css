@@ -1,0 +1,54 @@
+/* Main container with soft shadow and rounded corners */
+.main-container {
+    padding: 20px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Message input styling */
+:host {
+    --sds-c-textarea-sizing-min-height: 200px;
+}
+
+/* Enhancing the textarea for better readability */
+lightning-textarea {
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+/* Styling for uploaded files */
+.uploaded-file {
+    padding: 8px 12px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    background: #f4f4f4;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.3s ease;
+    margin-right: 23px;
+    border: 2px solid #91ccfc;  /* Green border for uploaded files */
+}
+
+/* File icon styling */
+.file-icon {
+    margin-right: 8px;
+}
+
+/* Hover effect for file items */
+.uploaded-file:hover {
+    background: #f2f4f8;
+}
+
+/* Aligning Upload & Send buttons */
+.button-container {
+    display: flex;
+    justify-content: space-between; /* Ensures alignment */
+    align-items: end;
+    padding-top: 10px;
+}

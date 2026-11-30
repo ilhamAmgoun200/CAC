@@ -1,0 +1,82 @@
+<apex:page standardController="Quote" extensions="CAC_013_QuoteSendEmail"  lightningstylesheets="true" showHeader="false" showQuickActionVfHeader="false">
+    <style>
+        .custom-header {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 10px;
+            color: #547c95;
+            margin-bottom: 20px;
+        }
+        .custom-pageblock {
+            margin: 0 auto;
+            max-width: 800px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .custom-pageblocksection {
+            margin-bottom: 20px;
+        }
+        .custom-pageblocksection label {
+            font-weight: bold;
+        }
+        .custom-help-text {
+            font-style: italic;
+            color: #666;
+        }
+    </style>
+    <div class="custom-header">
+        Envoyer un e-mail ✉️
+    </div>
+<apex:pagemessages />
+<apex:form >
+<apex:outputPanel rendered="{!existfile==true}">
+    <apex:pageblock mode="edit" >
+        <apex:pageblocksection columns="1" title="Modifier le message">
+            <apex:pageblocksectionitem >
+                <apex:outputLabel value="Accosié à" for="crName"/>
+                <apex:inputText id="crName" value="{! devis.name}" size="70"/>
+            </apex:pageblocksectionitem>
+            <apex:pageblocksectionitem helpText="Les adresses doivent être séparé par des virgules.">
+                <apex:outputLabel value="À" for="toUsers"  />
+                <apex:inputText value="{!devis.Email}" size="70" required="true" />
+            </apex:pageblocksectionitem>
+            <apex:pageblocksectionitem helpText="Les adresses doivent être séparé par des virgules.">
+                <apex:outputLabel value="Cc" for="ccUsers"/>
+                <apex:inputText value="{!CcAddress}" size="70"/>
+            </apex:pageblocksectionitem>
+            <apex:pageblocksectionitem helpText="Les adresses doivent être séparé par des virgules.">
+                <apex:outputLabel value="Cci" for="cciUsers"/>
+                <apex:outputText value="{!utilisateur.Email}" />
+            </apex:pageblocksectionitem>
+            <apex:pageblocksectionitem helpText="Pièce jointe">
+            <apex:outputLabel value="Pièce jointe" for="piecejointe"/>
+            <apex:outputLink value="{!imageURL}" target="__blank"><apex:image url="{!$Resource.logoAttachment}" /></apex:outputLink>
+            </apex:pageblocksectionitem>
+            <apex:pageblocksectionitem >
+                <apex:outputLabel value="Objet" for="mailObject"/>
+                <apex:inputText value="{!objet}" id="mailObject" label="Objet" required="true" size="70"/>
+            </apex:pageblocksectionitem>
+            <apex:pageblocksectionitem >
+            <apex:outputLabel value="Corps" for="mailBody"/>
+            <apex:inputTextarea richText="true" value="{!corps}" id="mailBody"/>
+            </apex:pageblocksectionitem>
+    </apex:pageblocksection>
+    </apex:pageblock>
+
+</apex:outputPanel>
+  <apex:outputPanel rendered="{!existfile==false}">
+<apex:pageblock mode="edit" >
+      <apex:pageblocksection columns="1" title="">
+         Merci de générer d'abord votre proforma
+     </apex:pageblocksection>
+</apex:pageblock>
+</apex:outputPanel> 
+
+    
+    </apex:form>
+
+
+</apex:page>

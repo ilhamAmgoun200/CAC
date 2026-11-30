@@ -1,0 +1,164 @@
+<apex:page standardController="CAC_015_Demande_de_paiement_de_support__c" extensions="CAC_016_DocumentApprobationPaiement" standardStylesheets="false" renderAs="PDF"  >
+    
+    <head>
+        <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+        <style type="text/css">
+            
+            th {    
+                
+                overflow: hidden;
+                text-align: center;    
+                font-weight: bold; 
+                font-size: 11px;
+                  
+            }    
+   
+            td {    
+                overflow: hidden;
+                text-align: center;    
+                font-size: 11px;    
+                  
+            }
+            table{
+            border-collapse: collapse;
+            }
+            
+            
+            table.fixed { table-layout:fixed; }
+            
+        </style>       
+    </head>
+    
+    <body>
+
+        <apex:image url="{!$Resource.Logo_cac}" width="150" height="80px"/><br/>          
+        <p style="text-align: center;text-decoration: underline; "><span style="font-size:16pt;font-weight:800;">Demande de support pour vente de châssis - {!DemandePaiement.Name}</span>
+        </p>
+        
+        <table class="fixed" style="width:100%;border-collapse: collapse;">                  
+            
+            <tr>
+                <th style = "text-align: left;border-collapse: collapse;border: 1px solid black;width:50%;height : 34px;Background-color:#e9e9e9; border-spacing: 0; border-collapse: collapse;">&nbsp;Concessionnaire : </th>
+                <td style = "border-collapse: collapse;border: 1px solid black;height : 36px;width:50%;Background-color:#e9e9e9; border-spacing: 0; border-collapse: collapse;">&nbsp;{!DemandePaiement.CAC_004_Demande_de_support__r.CAC_003_Concession__c}</td>
+            </tr>
+            <tr >
+                <th style = "text-align: left;border-collapse: collapse;border: 1px solid black;height : 34px;width:50%;Background-color:#e9e9e9; border-spacing: 0; border-collapse: collapse;">&nbsp;Marque : </th>
+                <td style = "border: 1px;height : 36px;width:50%;border-style: double;Background-color:#e9e9e9; border-spacing: 0; border-collapse: collapse;">&nbsp;{!DemandePaiement.CAC_004_Demande_de_support__r.CAC_020_Marque__c}</td>
+            </tr>
+        </table><br/>
+        
+        <table class="fixed" style="width:100%; border-spacing: 0; border-collapse: collapse;">
+            <tr >
+                <th style = "text-align: left; border-spacing: 0; border-collapse: collapse; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;" >&nbsp;Modèle : </th>
+                <td style = "border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 36px;">&nbsp;{!DemandePaiement.CAC_008_Modele__c}</td>
+            </tr>
+            <tr >
+                <th style = "text-align: left; border-spacing: 0; border-collapse: collapse; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;" >&nbsp;Finition : </th>
+                <td style = "border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 36px;">&nbsp;{!DemandePaiement.CAC_004_Demande_de_support__r.CAC_006_Stock__r.CAC_159_Produit__r.CAC_017_Finition__c}</td>
+            </tr>
+            <tr >
+                <th style = "text-align: left;border-spacing: 0; border-collapse: collapse;border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;" >&nbsp;Nom du client : </th>
+                <td style = "border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 36px;">&nbsp;{!DemandePaiement.CAC_010_Nom_du_compte__c}</td>
+            </tr>
+            <tr>
+                <th style = "text-align: left;border-spacing: 0; border-collapse: collapse;border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">&nbsp;N° Châssis : </th>
+                <td style = "border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 36px;">&nbsp;{!DemandePaiement.CAC_012_N_de_chassis__c}</td>
+            </tr>
+            <!-- to delete -->
+            <tr>
+                <th valign="top" style = "text-align: left;border-spacing: 0; border-collapse: collapse;border-collapse: collapse;border: 1px solid black;width : 50%;height : 70px;">&nbsp;Motifs/Contexte : <br/>
+                    <span style = "font-size: 11px;color: #696969;">&nbsp;&nbsp;(NB : en cas de motif "Concurrence", merci de préciser<br/> la marque, le modèle et le prix)</span>
+                </th>
+                <td style = "border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 70px;">&nbsp;- {!DemandePaiement.CAC_004_Demande_de_support__r.CAC_016_Justif_du_support__c}<br/>&nbsp;- {!DemandePaiement.CAC_004_Demande_de_support__r.Recordtype.Name}</td>
+            </tr>
+
+            <tr>
+                <th style = "text-align: left;border-spacing: 0; border-collapse: collapse;border-collapse: collapse;border: 1px solid black;width : 50%;height : 30 and px;">&nbsp;Prix de Vente Conseillé (En MAD)  : </th>
+                <td style = "border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">&nbsp;{!DemandePaiement.CAC_016_Prix_conseiller_actuel__c}</td>
+            </tr>
+            
+            <tr>
+                <th style = "text-align: left;border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">&nbsp;Remise donnée au Client (En MAD) : </th>
+                <td style = "border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">&nbsp;{!DemandePaiement.CAC_020_Remise_prix_conseiller_en_MAD__c}</td>
+            </tr>
+            
+            <tr>
+                <th style = "text-align: left;border-spacing: 0; border-collapse: collapse;border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">&nbsp;Prix de Vente Final (En MAD) : </th>
+                <td style = "border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">&nbsp;{!DemandePaiement.CAC_004_Demande_de_support__r.CAC_006_Stock__r.CAC_143_Opportunite__r.CAC_107_prix_vente_public_cle_main__c}</td>
+            </tr>
+            
+            <tr>
+                <th style = "text-align: left;border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">&nbsp;Montant du Support (En TTC, en MAD): </th>
+                <td style = "border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">&nbsp;{!DemandePaiement.CAC_004_Demande_de_support__r.CAC_023_Montant_de_support__c}</td>
+            </tr>
+            <tr>
+                <th style="text-align: left;border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">
+                    &nbsp;Type de support :
+                </th>
+                <td style="border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">
+                    &nbsp;{!DemandePaiement.CAC_004_Demande_de_support__r.CAC_040_Type_de_support__c}
+                </td>
+            </tr>
+            
+            <tr>
+                <th style="text-align: left;border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">
+                    &nbsp;Code action :
+                </th>
+                <td style="border-collapse: collapse;border-spacing: 0; border-collapse: collapse;border: 1px solid black;width : 50%;height : 30px;">
+                    &nbsp;{!DemandePaiement.CAC_004_Demande_de_support__r.Code_action__c}
+                </td>
+            </tr>
+
+        </table>
+        <br/>
+        <!--Mise à jour TMA-->
+        <table style="font-size: 12px;">   
+            <tr>
+                <th style = "text-align: left; width: 300px;">Documents disponibles : </th>
+                <td style = "text-align: left;width: 200px;">
+                    <span style="font-family: Arial Unicode MS; font-size: 20px;">☐</span> CIN/RC
+                </td>
+                <td style = "text-align: left;width: 200px;">
+                    <span style="font-family: Arial Unicode MS; font-size: 20px;">☐</span> WW
+                </td>
+                <td style = "text-align: left;width: 350px;">
+                    <span style="font-family: Arial Unicode MS; font-size: 20px; ">☐</span> Facture
+                </td>
+            </tr>
+            <tr>
+                <th style = "text-align: left; width: 300px;">Moyen de paiement : </th>
+                <td style = "text-align: left; width: 200px;">
+                    <span style="font-family: Arial Unicode MS; font-size: 20px;">☐</span> CHQ
+                </td>
+                <td style = "text-align: left; width: 200px;">
+                    <span style="font-family: Arial Unicode MS; font-size: 20px; width: 300px;">☐</span> VIR
+                </td>
+                <td style = "text-align: left; width: 350px;">
+                    <span style="font-family: Arial Unicode MS; font-size: 20px; width: 300px;">☐</span> Organisme de Crédit/Leasing
+                </td>
+            </tr>
+        </table>
+       
+        <div style="font-size: 12px;position:relative;left:40%;" ><b><u>Les approbateurs : </u></b></div><br/>
+        
+        <div>           
+                <apex:repeat var="ap" value="{!orderApprobation}"> 
+                <td style = "border-collapse: collapse;border: 1px solid black;width:200px;height:20px;text-align: center;"><u style= "position : relative; top:10px;">{!ap}</u><br/><br/>
+                    <div style = "height:40px;border-collapse: collapse;border: 1px solid black;text-align: center;">(Validé sur système le : {!Approbations[ap]}) </div> </td>
+                </apex:repeat>
+        </div>
+        <br/>
+        <div class="footer" style="border-style: dashed;width:100%;font-size: 9px;margin-top:4px; ">         
+        
+            &nbsp;Merci de noter que la facture de support ne sera payée qu'après réception des éléments suivants (A rattacher à la facture de support) :<br/>
+            
+            &nbsp;&nbsp;* Demande de support signée par le concessionnaire, le responsable réseau CAC et le directeur de marque CAC.<br/>
+            &nbsp;&nbsp;* Copie du WW.<br/>
+            &nbsp;&nbsp;* Copie du moyen de paiement : Copie chèque ou copie avis de virement du client ou copie du bon de commande ou d’enlèvement de l’organisme.<br/>
+            &nbsp;&nbsp;* Copie de la carte d'identité nationale pour les clients personnes physiques, registre de commerce pour les clients personnes morales.<br/>
+            &nbsp;&nbsp;* Facture finale TTC remise au client.<br/>
+            &nbsp;&nbsp;* S’agissant de la justification pour un test drive, attacher une copie de la carte grise du véhicule au nom de la concession (les autres documents sont non applicables).
+        </div>
+
+    </body> 
+</apex:page>

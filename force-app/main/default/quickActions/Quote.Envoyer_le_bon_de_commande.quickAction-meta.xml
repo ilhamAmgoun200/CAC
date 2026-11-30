@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <height>705</height>
+    <label>Envoyer le bon de commande</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <page>CAC_008_DisplaySendEmailQuote</page>
+    <type>VisualforcePage</type>
+    <width>-100</width>
+</QuickAction>

@@ -1,0 +1,50 @@
+.custom-container{
+	color : black;
+}
+
+.search-div
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button
+{
+	margin-left: 10px;
+	margin-right: 10px;
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+.input1
+{
+	width: 400px;
+}
+.input2
+{
+	width: 400px;
+}
+.button-container
+{
+	display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blueBackgroundButton{
+  --sds-c-button-brand-color-background: #234567;
+  --sds-c-button-brand-color-border: #234567;
+  --sds-c-button-brand-color-background-hover: #234567;
+  --sds-c-button-brand-color-border-hover: #234567;
+}
+
+@media only screen and (max-width: 600px) {
+  .input1
+	{
+		width: auto;
+	}
+	.input2
+	{
+		width: auto;
+	}
+}

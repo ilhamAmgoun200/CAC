@@ -1,0 +1,856 @@
+:host {
+    display: block;
+    font-family: "Salesforce Sans", Arial, sans-serif;
+}
+
+/* ======================================= */
+/*          LAYOUT GLOBAL                  */
+/* ======================================= */
+.page {
+    position: relative;
+    background: #ffffff;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+/* décor coins */
+.decor-left {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 180px;
+}
+.decor-right {
+    position: absolute;
+    /* top: 0; */
+    right: 0;
+    /* width: 100px; */
+}
+
+/* ======================================= */
+/*                 HEADER                  */
+/* ======================================= */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 10px 0 30px 0;
+}
+
+.logo-left {
+    position: absolute;
+    left: 8px;
+    top: 0;
+}
+.logo-left img {
+    height: 50px;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #27445E;
+    letter-spacing: 0.6px;
+    text-align: center;
+    margin: 0;
+}
+
+.header-actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-actions .navigation-btns {
+    padding: 14px 28px;
+}
+
+/* ======================================= */
+/*       ECRAN 1 — MENU PRINCIPAL          */
+/* ======================================= */
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.menu-boxes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+}
+
+.menu-item {
+    width: 100%;
+    padding: 20px 24px;
+    border: none;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+    transition: transform .08s ease, box-shadow .08s ease;
+}
+
+.menu-item.blue { background: #2f4f6f; }
+.menu-item.grey { background: #6b7074; }
+
+/* logo skoda */
+.flex-center {
+    display: flex;
+    justify-content: center;
+}
+.brand-logo {
+    width: 100px;
+}
+
+/* footer */
+.footer-row {
+    width: 100%;
+}
+
+.footer-identity {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.footer-decor {
+    width: 160px;
+    height: auto;
+}
+
+.footer-skoda {
+    text-align: center;
+    flex-grow: 1;
+}
+
+.pieces {
+    color: #27445E;
+    text-decoration: underline;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ======================================= */
+/*           ECRAN 2 — SOCIETES            */
+/* ======================================= */
+
+/* grille 2 colonnes alignées */
+.grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    row-gap: 32px;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Grande box */
+.box {
+    width: 100%;
+    text-align: center;
+    min-height: 55px;
+    padding: 22px 26px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    border: none;
+}
+
+.box.blue { background: #2f4f6f; }
+.box.grey { background: #6b7074; }
+
+/* ======================================= */
+/*         ROW-GROUP FINAL ALIGNÉ          */
+/* ======================================= */
+.row-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+/* left box */
+.left-box {
+    flex: 2;
+    min-width: 0;
+}
+
+
+/* right mini-boxes */
+.right-boxes {
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.right-boxes .mini {
+    width: 100%;
+    padding: 14px 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 4px;
+    height: 25px;   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border: none;
+}
+
+.mini.grey { background: #6b7074; }
+.mini.blue { background: #2f4f6f; }
+
+/* bouton retour */
+.navigation-btns {
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    align-self: center;
+    background-color: #1a3d63;
+    color: white;
+    padding: 14px 45px;
+}
+
+/* ========== ÉCRAN VAC SOCIETE ========== */
+/* HEADER FIX */
+.header-vac {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-top: 20px;
+    margin-bottom: 40px; /* ⇦ Tableau bien décollé du header */
+}
+
+.content-container {
+    display: flex;
+    justify-content: center;
+}
+
+/* TABLE */
+.vac-table {
+    width: 50%;
+    margin-top: 20px;
+}
+
+.row {
+    display: flex;
+    border-bottom: 1px solid #1a2d47;
+    border-right: 1px solid #1a2d47;
+    border-top: 1px solid #1a2d47;
+    height: 40px;
+}
+
+.cell-left {
+    width: 100%;
+    background-color: white;
+    color: #1a3d63;
+    border-left: 1px solid black;
+    padding: 15px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+}
+
+.zero-padding {
+    padding: 0;
+}
+
+.mensualiteTTC {
+    background-color: #1a3d63;
+    color: white;
+}
+
+.cell-right {
+    width: 100%;
+    background-color: #eeeeee;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Champs que le commercial peut modifier dans le détail d'une sous-offre. */
+.editable-cell {
+    background-color: #d1d5db !important;
+    --slds-c-input-color-background: #d1d5db;
+    --slds-c-combobox-color-background: #d1d5db;
+}
+
+.editable-cell .input-full:not([disabled]):not([readonly]) {
+    background-color: #d1d5db;
+}
+
+.editable-select {
+    width: 100%;
+    height: 100%;
+    min-height: 40px;
+    border: 0;
+    color: #1a2d47;
+    background-color: #d1d5db;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+}
+
+.editable-select:disabled {
+    background-color: #eeeeee;
+    cursor: not-allowed;
+}
+
+/* INPUT FULL WIDTH EXACT */
+.input-full {
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    padding: 15px 20px;
+    font-size: 17px;
+    font-weight: 700;
+    border: none;
+    outline: none;
+    color: #1a2d47;
+    background-color: #eeeeee;
+}
+
+/* Mensualité "hors assurance" */
+.small {
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.footer-text {
+    margin-top: 50px;
+    font-size: small;
+    line-height: 22px;
+}
+
+.simulate-container {
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.simulate-btn {
+    background-color: #1a3d63;
+    color: white;
+    padding: 14px 60px;
+    font-size: 22px;
+    font-weight: 700;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0px 3px 8px rgba(0,0,0,0.2);
+    transition: 0.15s ease;
+}
+
+/* ========== ÉCRAN LOA SOCIETE ========== */
+/* =============================== */
+/*     HEADER LOA – STYLE CAC      */
+/* =============================== */
+/* ========== ÉCRAN LOA SOCIETE — SANS CONFLITS ========== */
+
+/* -------- HEADER -------- */
+
+/* -------- TABLEAU (NOUVELLES CLASSES) -------- */
+
+.loa-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 16px;
+    text-align: center;
+}
+
+
+
+.loa-table th,
+.loa-table td {
+    padding: 10px 12px;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.loa-table tr{
+   font-size: 10px;
+   font-weight: bold;
+   color: #12395B;
+}
+
+.loa-table .tr-data {
+    font-size: 13px;
+}
+
+.loa-table th ,
+.loa-table tr {
+    border: 1px solid #1f1f1f;
+}
+
+.loa-table thead th {
+    background: #294766;
+    color: white;
+    font-weight: 700;
+}
+
+.loa-table thead th small {
+    display: block;
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.apport-cell {
+    font-weight: 700;
+    font-size: 23px;
+    background: #f3f3f3;
+}
+
+/* Ligne LOA — pas de conflit avec .row
+.loa-row {
+    display: grid;
+    grid-template-columns: 20% 20% 20% 20% 20%;
+    border: 2px solid #12395B;
+} */
+
+/* -------- INPUT UNIQUE LOA -------- */
+
+.loa-input:focus {
+    outline: none;
+    border: 3px solid #0F2E49 !important;
+}
+
+
+/* Ligne prix TTC (40% / 60%) */
+.table-mode-input-section {
+    display: grid;
+    grid-template-columns: repeat(2, 50%);
+    border: 2px solid #12395B;
+    margin-block: 10px;
+}
+
+.table-mode-input-section .table-cell-label {
+    background: #12395B;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0px 14px;
+    display: flex;
+    align-items: center;
+}
+
+.table-cell-value {
+    background: #eeeeee;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.loa-head {
+    background: #12395B;
+    color: white;
+    padding: 15px;
+    font-weight: 700;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.loa-group-title {
+    background: #12395B;
+    color: white;
+    font-weight: 800;
+    font-size: 22px;
+    padding: 15px;
+    
+    border-bottom: 3px solid #12395B;
+    grid-column: span 5;
+}
+
+/* Cellules */
+.loa-row {
+    display: grid;
+    grid-template-columns: repeat(5 , 1fr);
+    border-bottom: 2px solid #12395B;
+    min-height: 60px;
+    padding-top:20px ;
+     padding-bottom:5px ;
+}
+
+.loa-cell {
+    background: white;
+    color: #12395B;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.loa-input {
+    width: 100%;
+    height: 100%;
+    border: 3px solid #12395B;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+}
+
+.opacity {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.conditions {
+    line-height: 1.8rem;
+    margin-left: 2rem;
+    margin-top: 2rem;
+}
+
+.currencyInputStyle {
+    --slds-c-input-shadow-focus: none;
+    --slds-g-shadow-outline-focus-1: none;
+}
+
+/* ======================================= */
+/*                 RESPONSIVE              */
+/* ======================================= */
+@media (max-width: 900px) {
+    .menu-boxes { width: 92%; }
+    .logo-left img { height: 48px; }
+    .title { font-size: 20px; }
+    .header { flex-direction: column; padding-top: 60px; gap: 16px; }
+    .header-actions { position: static; align-self: flex-end; }
+}
+
+/* ======================================= */
+/*                 Pieces à fournir         */
+/* ======================================= */
+
+.pieces-page {
+    background: #efefef;
+    border-top: 4px solid #2f4d73;
+    padding: 8px 28px 18px 28px;
+    color: #344f73;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.pieces-page .doc-section {
+    margin-bottom: 28px;
+}
+
+.pieces-page .last-section {
+    margin-bottom: 0;
+}
+
+.pieces-page h2,
+.pieces-page h3 {
+    margin: 0 0 4px 0;
+    color: #344f73;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.pieces-page .sub-block {
+    margin-bottom: 2px;
+}
+
+.pieces-page .intro-text {
+    margin: 0 0 6px 0;
+    color: #344f73;
+    font-weight: 500;
+}
+
+.pieces-page .doc-list,
+.pieces-page .relation-list {
+    margin: 0;
+    padding-left: 38px;
+    list-style-type: disc;
+}
+
+.pieces-page .doc-list li,
+.pieces-page .relation-list li {
+    margin: 2px 0;
+    padding-left: 8px;
+    font-weight: 500;
+}
+
+.pieces-page .relation-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    margin-top: 2px;
+}
+
+.pieces-page .relation-title {
+    min-width: 240px;
+    color: #344f73;
+    font-weight: 500;
+    padding-top: 2px;
+}
+
+.pieces-page .relation-list {
+    padding-left: 24px;
+    margin: 0;
+}
+
+.pieces-page ul li::marker {
+    color: #344f73;
+    font-size: 1em;
+}
+
+.finance-table {
+    width: 80%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.finance-table td {
+    border: 2px solid #1d1d1d;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 700;
+    color: #5f666d;
+}
+
+/* scoped correctly */
+.finance-table .label-cell {
+    background-color: #27445E;
+    color: #ffffff !important;
+}
+
+.finance-table .value-cell,
+.finance-table .empty-cell,
+.finance-table .empty-big-cell {
+    background-color: #eeeeeeee;
+}
+
+.finance-table .empty-cell {
+    border-color: transparent;
+    background: transparent;
+}
+
+.finance-table .top-label,
+.finance-table .top-value {
+    font-size: 15px;
+    line-height: 1.1;
+    padding-block: 5px;
+}
+
+.finance-table .full-label,
+.finance-table .full-value {
+    font-size: 15px;
+    line-height: 1.1;
+    padding-block: 5px;
+}
+
+.finance-table .header-cell {
+    font-size: 15px;
+    line-height: 1.1;
+    padding-block: 10px;
+}
+
+.finance-table .data-cell {
+    font-size: 18px;
+    line-height: 1.1;
+    padding-block: 8px;
+}
+
+.finance-table .bottom-label,
+.finance-table .bottom-value {
+    font-size: 14px;
+    line-height: 1.1;
+    height: 45px;
+}
+
+.productMotorInfo {
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #27445E;
+}
+/* Sélection progressive marque / simulateur */
+.simulator-selection {
+    width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;
+    margin: 24px auto 28px;
+    padding: 22px 24px;
+    background: #f5f8fb;
+    border: 1px solid #dce5ed;
+    border-top: 3px solid #2f4f6f;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(39, 68, 94, 0.05);
+}
+
+.simulator-selection-initial {
+    max-width: 480px;
+}
+
+.simulator-selection-fields {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.simulator-selection-field {
+    min-width: 0;
+}
+
+.simulator-selection-brand {
+    flex: 1;
+}
+
+.simulator-selection-simulator {
+    flex: 2;
+}
+
+.simulator-selection-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+    color: #27445e;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.simulator-selection-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e3ebf3;
+    color: #2f4f6f;
+    font-size: 12px;
+}
+
+.simulator-selection-input {
+    display: block;
+    --slds-c-input-color-background: #fff;
+    --slds-c-input-color-border: #b9c9d8;
+    --slds-c-input-radius-border: 6px;
+    --slds-c-input-color-border-focus: #2f4f6f;
+    --slds-c-input-shadow: 0 1px 2px rgba(39, 68, 94, 0.04);
+    --slds-c-input-shadow-focus: 0 0 0 2px rgba(47, 79, 111, 0.16);
+}
+
+.simulator-selection-message {
+    margin: 14px 0 0;
+    color: #52677a;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+    .simulator-selection {
+        padding: 18px 16px;
+        margin-top: 20px;
+    }
+
+    .simulator-selection-fields {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .simulator-selection-field {
+        width: 100%;
+        flex: auto;
+    }
+}
+/* Même largeur que le tableau de simulation. */
+.simulator-selection.assurance-model-picker {
+    width: 50%;
+    max-width: none;
+    margin: 20px auto 12px;
+}
+
+.simulator-selection.assurance-model-picker-wide {
+    width: 100%;
+}
+
+/* Garder la flèche visible et le texte à l’intérieur de la cellule. */
+.assurance-pack-select {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    appearance: none;
+    padding: 0 32px 0 12px;
+    text-align-last: center;
+    background-image: linear-gradient(45deg, transparent 50%, #27445e 50%),
+        linear-gradient(135deg, #27445e 50%, transparent 50%);
+    background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+}
+
+.assurance-pack-select:focus-visible {
+    outline: 2px solid #27445e;
+    outline-offset: -2px;
+}
+/* Aligner les colonnes du tableau et du pack indépendamment du padding. */
+.vac-table .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.vac-table .row > .cell-left,
+.vac-table .row > .cell-right {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+.vac-table .assurance-pack-select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+/* Les cellules doivent rester dans la hauteur de la ligne et ses bordures. */
+.vac-table .row {
+    grid-template-rows: minmax(0, 1fr);
+    border-top: 1px solid #1a2d47;
+    border-bottom: 1px solid #1a2d47;
+    border-right: 1px solid #1a2d47;
+}
+.vac-table .row > .cell-left,
+.vac-table .row > .cell-right {
+    min-height: 0;
+    height: 100%;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+.vac-table .input-full {
+    box-sizing: border-box;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}

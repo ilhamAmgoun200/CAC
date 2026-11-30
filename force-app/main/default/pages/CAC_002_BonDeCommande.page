@@ -1,0 +1,241 @@
+<apex:page renderAs="pdf" showHeader="false" standardStylesheets="false" sidebar="false" applyHtmlTag="false" controller="CAC_007_BonDeCommandeController" >
+    <apex:variable var="counter" value="{!0}" />
+    
+    <html>
+        <head>
+            <style>
+               @page:first {
+                margin-top: 3cm;
+                margin-bottom: 3.3cm;
+                margin-right: 0.8cm;
+                margin-left: 0.8cm;
+                @top-center {
+                content: element(header);
+                }
+                @bottom-center {
+                content: element(footer);
+                } 
+                }
+                .footer {
+                display: block;
+                position: running(footer);
+                }
+                .header {
+                position: running(header);
+                }
+                .pagenumber:before {
+                content: counter(page);
+                }
+                .pagecount:before {
+                content: counter(pages);
+                }
+            </style>
+        </head>
+        
+        
+        <body>
+          <!-- Doc header -->
+          <div class="header">
+            <table style="width: 100%;">
+                <tr>
+                    <td style="width: 40%; text-align: left;">
+                      <div>
+                        <apex:image rendered="{!NOT(ISNULL(succursale.CAC_003_Header__c))}" url="{!succursale.CAC_003_Header__c}" width="200px"  />
+                    </div>
+                        
+                    </td>
+                    <td style="width: 40%; ">
+                      
+                    </td>                        
+                    <td style="width: 40%; text-align: left;">
+                      <div >
+                        <apex:image rendered="{!AND(NOT(grandCompte), NOT(ISNULL(marque.CAC_003_Header__c)))}" url="{!marque.CAC_003_Header__c}" width="120" height="120" />
+                        <apex:image rendered="{!AND(grandCompte, devis.Opportunity.Nombre_de_marque_grand_compte__c == 1 , NOT(ISNULL(marque.CAC_003_Header__c)))}" url="{!marque.CAC_003_Header__c}" width="120" height="120" />
+                      </div>
+                    </td>
+                </tr>
+            </table>
+          </div>
+         <!-- Doc footer -->
+          <div class="footer" style="font-family: sans-serif;">
+            <table style="width: 100%;">
+              <tr>
+                  <td style="width: 10%;">  
+                  </td>
+                  <td style="width: 80%; ">
+                    <apex:image rendered="{!NOT(ISNULL(succursale.CAC_004_Footer__c))}" url="{!succursale.CAC_004_Footer__c}" height="100" />
+                  </td>                        
+                  <td style="width: 10%;">
+                  </td>
+              </tr>
+            </table>
+          </div>
+          <!-- Doc container -->
+          <div style="font-family:Calibri; font-size :80%; color:#0f2e5c">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 1cm;">
+              <tr>
+                <td style="width: 10%;"></td>
+                <td style="width: 80%; text-align: center;">
+                  <div style="background-color:#0f2e5c; padding: 10px 10px 10px 10px; display: inline-block; text-align: center; width:450; height:25">
+                    <h2 style="font-weight: bold; color:white; margin: 0 20px;">
+                      Bon de Commande N° {!devis.QuoteNumber} 
+                    </h2>
+                  </div>
+                </td>
+                <td style="width: 10%;"></td>
+              </tr>
+            </table>
+              <div class="commercial-info" style="margin-bottom: 5px">
+                <table style="width: 100%;">
+                    <tr><td style="width: 80%;"><b style="font-size:14px;">Informations conseiller commercial :</b></td>  <td style="width: 20%;">Crée le {!createDateProforma}</td></tr>
+                </table>
+                <br/>
+                <table style="width: 100%;">
+                  <tr>
+                    <td>Préparé par</td>  <td>:</td>  <td>{!utilisateur.Name}</td></tr>
+                    <tr><td>Email</td>        <td>:</td>  <td>{!utilisateur.Email}</td></tr>
+                    <tr><td>Téléphone</td>    <td>:</td>  <td>{!utilisateur.Phone}</td></tr>
+                    <tr><td>Origine</td>        <td>:</td>  <td>{!devis.Opportunity.Account.Owner.LastName}</td></tr>
+                 </table>
+              </div>
+              <div class="client-info" style="margin-bottom: 5px">
+                <b style="font-size:14px;">Informations client :</b>
+                <br/>
+                <apex:outputPanel rendered="{!grandCompte}">
+                  <table style="width: 100%;">
+                    <tr>
+                      <td width="50%">
+                        <table>
+                        <tr><td>Nom client</td>  <td>:</td>  <td>{!devis.Opportunity.Account.Name}</td></tr>
+                        <tr><td>Adresse</td>     <td>:</td>  <td>{!devis.Opportunity.Account.BillingStreet}</td></tr>
+                        <tr><td></td>            <td></td>   <td>{!devis.Opportunity.Account.BillingCity}, {!devis.Opportunity.Account.BillingPostalCode}</td></tr>
+                        <tr><td></td>            <td></td>   <td>{!devis.Opportunity.Account.BillingCountry}</td></tr>
+                        </table>
+                      </td>
+                      <td width="50%">
+                        <table>
+                        <tr><td>Nom du Contact</td>  <td>:</td>  <td>{!devis.contact.name}</td></tr>
+                        <tr><td>Email</td>           <td>:</td>  <td>{!devis.Email}</td></tr>
+                        <tr><td>Téléphone</td>       <td>:</td>  <td>{!devis.phone}</td></tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </apex:outputPanel>
+                <apex:outputPanel rendered="{!NOT(grandCompte)}">
+                  <table style="width: 100%;">
+                    <tr>
+                      <td width="50%">
+                        <table>
+                        <tr><td>Nom client</td>  <td>:</td>  <td>{!devis.contact.name}</td></tr>
+                        <tr><td>Adresse</td>     <td>:</td>  <td>{!devis.Opportunity.Account.BillingStreet}</td></tr>
+                        <tr><td></td>            <td></td>   <td>{!devis.Opportunity.Account.BillingCity}, {!devis.Opportunity.Account.BillingPostalCode}</td></tr>
+                        <tr><td></td>            <td></td>   <td>{!devis.Opportunity.Account.BillingCountry}</td></tr>
+                        </table>
+                      </td>
+                      <td width="50%">
+                        <table>
+                        <tr><td>Nom du Contact</td>  <td>:</td>  <td>{!devis.contact.name}</td></tr>
+                        <tr><td>Email</td>           <td>:</td>  <td>{!devis.Email}</td></tr>
+                        <tr><td>Téléphone</td>       <td>:</td>  <td>{!devis.phone}</td></tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </apex:outputPanel>
+                
+                  <br/>
+                  Je soussigné remets par le présent bon, à la <b>{!utilisateur.CAC_001_Societe__c},</b> commande ferme de : <br/><br/>
+              </div>
+              <div class="products-info" style="margin-bottom: 5px">
+                <apex:outputPanel >
+                    
+                  <apex:outputText >
+                      <table id="tableid2" width="100%"  border="1" cellpadding="1" cellspacing="0"  bordercolor="#E9E9E9">
+                        <tr class="headerRow"> 
+                          <td width="290px" align="center" bgcolor="#F0F0F0">Article</td>
+                          <td width="30px" align="center" bgcolor="#F0F0F0">Prix de vente CEM</td>
+                              
+                        </tr>
+                        <apex:repeat value="{!quotelineItemWrappers}" var="p">
+                            
+                          <tr style="text-align:center; ">
+                            <td style="padding-top:5px; padding-bottom:5px;"> <apex:outputtext value="{!p.designation}" /> </td>
+                            <td style="padding-top:5px; padding-bottom:5px;"> 
+                            <apex:outputtext value="{!p.prixCEM}" /> </td>
+                          </tr>
+                          <apex:variable var="counter" value="{!counter + 1}"/>
+                        </apex:repeat>
+                    
+                      </table>
+                  </apex:outputText>
+                    
+                  <br/>
+                </apex:outputPanel> 
+              </div>  
+              <div class="prix-section" style="margin-bottom: 5px">
+                <table style="width: 100%;">
+                  <tr>
+                    <td width="100%">
+                      <div STYLE="float:right;"> 
+                        <table  cellspacing="0" width="350px">
+                          <apex:outputText rendered="{!devis.Opportunity.CAC_004_Marque__c=='Skoda' || devis.Opportunity.CAC_004_Marque__c=='Seat' || devis.Opportunity.CAC_004_Marque__c=='Cupra' ||devis.Opportunity.CAC_004_Marque__c=='Volkswagen'||devis.Opportunity.CAC_004_Marque__c=='VW Utilitaires' || devis.Opportunity.CAC_004_Marque__c=='VW' }"><tr><td>Prix public HT</td><td><apex:outputText /><c:AsCurrency amount="{!(devis.CAC_009_Prix_public_cl_en_main_hors_DP__c     - devis.CAC_015_Frais_d_immatriculation__c)/1.2}" /> MAD</td></tr></apex:outputText>
+                          <apex:outputText rendered="{!devis.Opportunity.CAC_004_Marque__c=='Skoda' || devis.Opportunity.CAC_004_Marque__c=='Seat' || devis.Opportunity.CAC_004_Marque__c=='Cupra' || devis.Opportunity.CAC_004_Marque__c=='Volkswagen'||devis.Opportunity.CAC_004_Marque__c=='VW Utilitaires' || devis.Opportunity.CAC_004_Marque__c=='VW' }"><tr><td>Remise</td><td><apex:outputText value="{!devis.CAC_020_Remise_pourcentage__c}"/>%</td></tr></apex:outputText>
+                           
+                            <apex:outputText rendered="{!devis.Opportunity.CAC_004_Marque__c=='Audi' }">
+                              <tr><td>Prix public clé en main </td><td><apex:outputText />
+                                <c:AsCurrency amount="{!devis.CAC_016_Prix_de_vente_cl_en_main__c}" /> MAD</td>
+                              </tr>
+                                
+                            </apex:outputText>  
+                          <tr><td>    &nbsp;   </td></tr>
+                          <tr><td>Prix véhicule(s) HT</td><td><apex:outputText /><c:AsCurrency amount="{!devis.CAC_003_Prix_vehicule_HT__c}" /> MAD</td></tr>
+                          <tr><td>Frais de mise en service HT</td><td><apex:outputText /><c:AsCurrency amount="{!devis.CAC_004_Frais_de_mise_en_service_HT__c}" /> MAD</td></tr>
+                          <tr><td><b>Total véhicule(s) HT(Hors DP** et FI*)</b></td><td><apex:outputText /><c:AsCurrency amount="{!devis.CAC_009_Total_vehicule_s_HT_Hors_DP_FI__c}" /> MAD</td></tr>
+                          <tr><td>TVA/Total véhicule(s) HT</td><td><apex:outputText /><c:AsCurrency amount="{!devis.CAC_010_TVA_Total_vehicule_s_HT__c}" /> MAD</td></tr>
+                          <tr><td><b>Prix véhicule(s) TTC</b></td><td><apex:outputText /><c:AsCurrency amount="{!devis.CAC_011_Prix_de_vehicule_s_TTC__c}"/> MAD</td></tr>
+                          <apex:outputText rendered="{!(devis.CAC_012_Droit_proportionnel__c    >0)}" ><tr><td>Droits proportionnels</td><td><apex:outputText /><c:AsCurrency amount="{!devis.CAC_012_Droit_proportionnel__c    }"/> MAD</td></tr></apex:outputText>
+                          <apex:outputText rendered="{!(devis.Opportunity.CAC_049_TVA_sur_DP_applicable__c)}" ><tr><td>TVA/Droits proportionnels</td><td><apex:outputText /><c:AsCurrency amount="{!devis.CAC_014_TVA_Droits_proportionnels__c}"/> MAD</td></tr></apex:outputText>
+                          <tr><td>Frais d'immatriculation</td><td><apex:outputText /><c:AsCurrency amount="{!devis.CAC_015_Frais_d_immatriculation__c}"/> MAD</td></tr>
+                          <tr><td><b>Prix clé en main</b></td><td><b><apex:outputText /><c:AsCurrency amount="{!devis.CAC_016_Prix_de_vente_cl_en_main__c}"/> MAD</b></td></tr>
+                          <tr><td style="color:#6495ED"><b>DP** : Droits proportionnels</b></td></tr>
+                          <tr><td style="color:#6495ED"><b>FI*  : Frais d'immatriculation</b></td></tr>
+                        </table> 
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+
+              </div>
+              <div class="info-section" style="margin-bottom: 5px;">
+                <apex:outputText value="Date de livraison souhaitée {!devis.Opportunity.CAC_020_Date_de_livraison_souhaite__c}"  rendered="{!if(ISNULL(devis.Opportunity.CAC_020_Date_de_livraison_souhaite__c),false,true)}" />
+                 <br/>
+                <div style="position : relative; bottom : 0px;">Le seul prix valable étant celui en vigueur à la livraison, conformément aux conditions générales de vente et de garantie. <br/><br/>
+                
+                <apex:outputPanel rendered="{!AfficheAcompte}" >
+                La somme de <b>{!devis.CAC_001_Montant_acompte__c}</b>  MAD jointe à la présente commande  <b><i></i></b> constitue des arrhes à déduire au moment de la livraison. <br/>
+                </apex:outputPanel>
+                <br/>
+                Les conditions générales de vente et de garantie ci-jointes font partie intégrante du bon de commande. 
+                </div>
+                <center>
+                <br/>
+                <apex:outputText value="Fait à {!utilisateur.CAC_004_Region__c}, le {!Datebon}"  /><br/>
+                  <apex:outputText value="LU et APPROUVE"/><br/>
+                </center>
+              </div> 
+              <div style="page-break-after:always;"/>  
+                  
+                <div style="font-size:10px; color:#0f2e5c">
+                  <table width="100%" style="font-family:georgia; font-size :150%"><tr><td align="center">CONDITIONS GÉNÉRALES DE VENTE ET DE GARANTIE<br/>-------------</td></tr></table>
+                  <br/>
+                  <div style="font-size:7.7px"><apex:outputText value="{!regleGenerale.CAC_003_Template__c}" escape="false"/></div>
+                  <apex:outputPanel rendered="{!ISNULL(regleGenerale)}">
+                  <apex:outputField value="{!marque.CAC_008_Conditions_Generale_bon_commande__c}"/>
+                  </apex:outputPanel>
+                </div>  
+
+              </div>
+            </body>
+    </html>
+</apex:page>

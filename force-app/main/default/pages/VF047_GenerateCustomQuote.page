@@ -1,0 +1,363 @@
+<apex:page standardController="Devis_sinistre__c" renderAs="pdf" extensions="Ctrl047_GenerateCustomQuote"  applyBodyTag="false" docType="html-5.0"  >
+    
+    <head>
+        <style type="text/css" media="print">           
+            @page {
+            padding-top: 70px;
+            margin-bottom: 1.5cm;
+            margin-right : 2cm;
+            @top-center {
+            content: element(header); 
+            }  
+            @bottom-left {   
+            content: element(footer);    
+            }         
+            }
+            
+            div.header {  
+            position: running(header);       
+            }                
+            div.footer {       
+            display: block;             
+            position: running(footer);  
+            }            
+            .pagenumber:before {  
+            content: counter(page); 
+            }        
+            .pagecount:before {    
+            content: counter(pages);           
+            } 
+            table, td, th {
+            border: 1px solid black;
+            
+            }
+            table{
+            width : 100%;
+            border-collapse: collapse;
+            }
+            div.footer-space{ 
+            background-color: blue;
+            display:table-footer-group;
+            }
+            div.header-space{ 
+            background-color: blue;
+            display: table-header-group;
+            }
+            
+        </style>           
+    </head>  
+    
+    <div class="header">
+        
+        <div style="float:right;padding-bottom:90%;"> 
+            <p> <span style="font-weight: bold;">N° Dossier : </span><span>{!dossierSinistre.Name}</span></p>
+            <p> <span style="font-weight: bold;">N° OR : </span><span>{!dossierSinistre.N_OR__c}</span></p>
+            
+            <p> <span>Page :  </span><span class="pagenumber"/></p>
+        </div>   
+    </div>
+    
+    <div style="display: inline-block; width:48.9%;">
+        
+        <!-- ----------------------------------------ZONE A ---------------------------------------- -->
+        
+        <span style="display: inline-block;width :50%; height: 50%; text-align:center;">
+            <apex:image style="margin-right:35px;" value="{!if(Devis_sinistre__c.Owner_Societ__c== "Tizi Sarl",$Resource.Logo_Tizi,If(Devis_sinistre__c.Owner_Societ__c== "Mazagan Services et Gestion", $Resource.Logo_MSG, If(Devis_sinistre__c.Owner_Societ__c== "Prince Auto", $Resource.Logo_PAF,if(Devis_sinistre__c.Owner_Societ__c== "Société Bouderka",$Resource.Logo_BM,if(Devis_sinistre__c.Owner_Societ__c== "RA Motor Tanger",$Resource.Logo_RA_Motor,If(Devis_sinistre__c.Owner_Societ__c=="Delta Motors",$Resource.Logo_Delta_Motors,If(Devis_sinistre__c.Owner_Societ__c=="Access Auto Rabat",$Resource.Logo_Access_Auto,$Resource.Logo_cac)))))))}" width="150" height="80"/>
+        </span><br/><br/>
+        <span style="display: inline-block; width : 49%; ">
+            <span style="display: block;width : 100%;text-align:left;font-size: 15px;vertical-align: top;">
+                <span style="font-weight: bold;text-align:center !important;">
+                   {!If(Devis_sinistre__c.Owner_Societ__c== "Tizi Sarl",$Label.SAV_Nom_Tizi,If(Devis_Sinistre__c.Owner_Societ__c=="Mazagan Services et Gestion",$Label.SAV_Nom_MSG,If(Devis_Sinistre__c.Owner_Societ__c=="Société Bouderka",$Label.SAV_Nom_BM,if(Devis_Sinistre__c.Owner_Societ__c=="Prince Auto",$Label.SAV_Nom_PAF,if(Devis_Sinistre__c.Owner_Societ__c=="RA Motor Tanger",$Label.SAV_Nom_RA_Motor,If(Devis_sinistre__c.Owner_Societ__c == "Delta Motors",$Label.SAV_Nom_DM,If(Devis_sinistre__c.Owner_societ__c == "Access Auto Rabat",$Label.SAV_Nom_Access_Auto,$Label.SAV_nom)))))))}<br/>
+                </span> 
+                {!If(Devis_sinistre__c.Owner_Societ__c== "Tizi Sarl",$Label.SAV_adresse_Tizi,If(Devis_Sinistre__c.Owner_Societ__c=="Mazagan Services et Gestion",$Label.SAV_adresse_MSG,If(Devis_Sinistre__c.Owner_Societ__c=="Société Bouderka",$Label.SAV_adresse_BM,if(Devis_Sinistre__c.Owner_Societ__c=="Prince Auto",$Label.SAV_adresse_PAF,if(Devis_Sinistre__c.Owner_Societ__c=="RA Motor Tanger",$Label.SAV_adresse_RA_Motor,If(Devis_sinistre__c.Owner_Societ__c == "Delta Motors",$Label.SAV_adresse_DM,If(Devis_sinistre__c.Owner_Societ__c == "Access Auto Rabat",$Label.SAV_Adresse_Access_Auto,$Label.SAV_adresse)))))))}<br/>
+                {!If(Devis_sinistre__c.Owner_Societ__c== "Tizi Sarl",$Label.SAV_Email_Tizi,If(Devis_Sinistre__c.Owner_Societ__c=="Mazagan Services et Gestion",$Label.SAV_Email_MSG,If(Devis_Sinistre__c.Owner_Societ__c=="Société Bouderka",$Label.SAV_Email_BM,if(Devis_Sinistre__c.Owner_Societ__c=="Prince Auto",$Label.SAV_Email_PAF,if(Devis_Sinistre__c.Owner_Societ__c=="RA Motor Tanger",$Label.SAV_Tel_RA_Motor,If(Devis_sinistre__C.Owner_Societ__c == "Delta Motors",$Label.SAV_Email_DM,If(Devis_sinistre__C.Owner_Societ__c == "Access Auto Rabat",$Label.SAV_Email_Access_Auto,$Label.SAV_Tel1)))))))}<br/>
+                {!If(Devis_sinistre__c.Owner_Societ__c== "Tizi Sarl",$Label.SAV_Patente_Tizi,If(Devis_Sinistre__c.Owner_Societ__c=="Mazagan Services et Gestion",$Label.SAV_Patente_MSG,If(Devis_Sinistre__c.Owner_Societ__c=="Société Bouderka",$Label.SAV_Patente_BM,if(Devis_Sinistre__c.Owner_Societ__c=="Prince Auto",$Label.SAV_Patente_PAF,if(Devis_Sinistre__c.Owner_Societ__c=="RA Motor Tanger","Patente : ",If(Devis_sinistre__c.Owner_Societ__c == "Delta Motors",$Label.SAV_Patente_DM,If(Devis_sinistre__c.Owner_Societ__c == "Access Auto Rabat",$Label.SAV_Patente_Access,$Label.SAV_Patente)))))))}<br/>
+                {!If(Devis_sinistre__c.Owner_Societ__c== "Tizi Sarl",$Label.SAV_Tel_Tizi,If(Devis_Sinistre__c.Owner_Societ__c=="Mazagan Services et Gestion",$Label.SAV_Tel_MSG,If(Devis_Sinistre__c.Owner_Societ__c=="Société Bouderka",$Label.SAV_Tel_BM,if(Devis_Sinistre__c.Owner_Societ__c=="Prince Auto",$Label.SAV_Tel_PAF,if(Devis_Sinistre__c.Owner_Societ__c=="RA Motor Tanger","Email : ",If(Devis_sinistre__c.Owner_Societ__c == "Delta Motors",$Label.SAV_Tel_DM,If(Devis_sinistre__c.Owner_Societ__c == "Access Auto Rabat",$Label.SAV_Tel_Access_Auto,$Label.SAV_Tel2)))))))}<br/>
+                {!If(Devis_sinistre__c.Owner_Societ__c== "Tizi Sarl",$Label.SAV_Fax_Tizi,If(Devis_Sinistre__c.Owner_Societ__c=="Mazagan Services et Gestion",$Label.SAV_Fax_MSG,If(Devis_Sinistre__c.Owner_Societ__c=="Société Bouderka",$Label.SAV_Fax_BM,if(Devis_Sinistre__c.Owner_Societ__c=="Prince Auto",$Label.SAV_Fax_PAF,if(Devis_Sinistre__c.Owner_Societ__c=="RA Motor Tanger","Fax : ",If(Devis_sinistre__c.Owner_Societ__c == "Delta Motors",$Label.SAV_Fax_DM	,If(Devis_sinistre__c.Owner_Societ__c == "Access Auto Rabat",$Label.SAV_Fax_Access_Auto,"")))))))}<br/>
+            </span> 
+            
+  
+        </span>
+        <!-- ---------------------------------------- si le siège exist ---------------------------------------- -->
+        <span style="display: inline-block; width : 49%; ">
+            <span style="display: block;width : 100%;text-align:left;font-size: 15px;vertical-align: top;">
+                <span style="font-weight: bold;text-align:center !important;">
+                {!If(Devis_Sinistre__c.Owner_Societ__c=="Tizi Sarl"," ",If(Devis_Sinistre__c.Owner_Societ__c=="Mazagan Services et Gestion"," ",If(Devis_Sinistre__c.Owner_Societ__c=="Société Bouderka"," ",if(Devis_Sinistre__c.Owner_Societ__c=="Prince Auto"," ",if(Devis_Sinistre__c.Owner_Societ__c=="RA Motor Tanger",$Label.Siege_nom_RA_Motor,If(Devis_sinistre__c.Owner_Societ__c == "Delta Motors"," ",If(Devis_sinistre__c.Owner_Societ__c == "Access Auto Rabat"," ",$Label.Siege_nom)))))))}<br/>
+                </span> 
+                {!If(Devis_Sinistre__c.Owner_Societ__c=="Tizi Sarl"," ",If(Devis_Sinistre__c.Owner_Societ__c=="Mazagan Services et Gestion"," ",If(Devis_Sinistre__c.Owner_Societ__c=="Société Bouderka"," ",if(Devis_Sinistre__c.Owner_Societ__c=="Prince Auto"," ",if(Devis_Sinistre__c.Owner_Societ__c=="RA Motor Tanger",$Label.Siege_adresse_RA_Motor,If(Devis_sinistre__c.Owner_Societ__c == "Delta Motors"," ",If(Devis_sinistre__c.Owner_Societ__c == "Access Auto Rabat"," ",$Label.Siege_adresse)))))))}<br/>
+                {!If(Devis_Sinistre__c.Owner_Societ__c=="Tizi Sarl"," ",If(Devis_Sinistre__c.Owner_Societ__c=="Mazagan Services et Gestion"," ",If(Devis_Sinistre__c.Owner_Societ__c=="Société Bouderka"," ",if(Devis_Sinistre__c.Owner_Societ__c=="Prince Auto"," ",if(Devis_Sinistre__c.Owner_Societ__c=="RA Motor Tanger",$Label.Siege_Patente_RA_Motor,If(Devis_sinistre__c.Owner_Societ__c == "Delta Motors", " ",If(Devis_sinistre__c.Owner_Societ__c == "Access Auto Rabat"," ",$Label.Siege_Patente)))))))}<br/>
+                {!If(Devis_Sinistre__c.Owner_Societ__c=="Tizi Sarl"," ",If(Devis_Sinistre__c.Owner_Societ__c=="Mazagan Services et Gestion"," ",If(Devis_Sinistre__c.Owner_Societ__c=="Société Bouderka"," ",if(Devis_Sinistre__c.Owner_Societ__c=="Prince Auto"," ",if(Devis_Sinistre__c.Owner_Societ__c=="RA Motor Tanger",$Label.Siege_Tel_RA_Motor,If(Devis_sinistre__c.Owner_Societ__c == "Delta Motors"," ",If(Devis_sinistre__c.Owner_Societ__c == "Access Auto Rabat"," ",$Label.Siege_Tel)))))))}<br/>
+                {!If(Devis_Sinistre__c.Owner_Societ__c=="Tizi Sarl"," ",If(Devis_Sinistre__c.Owner_Societ__c=="Mazagan Services et Gestion"," ",If(Devis_Sinistre__c.Owner_Societ__c=="Société Bouderka"," ",if(Devis_Sinistre__c.Owner_Societ__c=="Prince Auto"," ",if(Devis_Sinistre__c.Owner_Societ__c=="RA Motor Tanger",$Label.Siege_Fax_RA_Motor,If(Devis_sinistre__c.Owner_Societ__c == "Delta Motors"," ",If(Devis_sinistre__c.Owner_Societ__c == "Access Auto Rabat"," ",$Label.Siege_Fax)))))))}<br/>
+
+            </span>
+        </span>
+        <!-- ----------------------------------------END ZONE A ---------------------------------------- -->
+        
+        <!-- ----------------------------------------ZONE D ---------------------------------------- -->
+        <div style="margin-top:20px;">
+            <table style=""> 
+                <tr>
+                    <td><p style="text-align:left;vertical-align:top; padding:0; margin:0;font-weight: bold;">
+                        <span>Marque</span>
+                        </p> 
+                        <p style="text-align:center;vertical-align:bottom; padding:0; margin:0;">
+                            <span>{!dossierSinistre.Marque__c}</span>
+                        </p>
+                    </td>
+                    <td><p style="text-align:left;vertical-align:top; padding:0; margin:0;font-weight: bold;">
+                        <span>Type</span>
+                        </p> 
+                        <p style="text-align:center;vertical-align:bottom; padding:0; margin:0;">
+                            <span>{!dossierSinistre.Modele__c}</span>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td><p style="text-align:left;vertical-align:top; padding:0; margin:0;font-weight: bold;">
+                        <span>Immatriculé</span>
+                        </p> 
+                        <p style="text-align:center;vertical-align:bottom; padding:0; margin:0;">
+                            <span>{!dossierSinistre.N_de_matricule__c}</span>
+                        </p>
+                    </td>
+                    <td><p style="text-align:left;vertical-align:top; padding:0; margin:0;font-weight: bold;">
+                        <span>Châssis</span>
+                        </p> 
+                        <p style="text-align:center;vertical-align:bottom; padding:0; margin:0;">
+                            <span>{!dossierSinistre.N_de_chassis__c}</span>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td><p style="text-align:left;vertical-align:top;padding:0; margin:0;font-weight: bold;">
+                        <span>Livré le</span>
+                        </p> 
+                        <p style="text-align:center;vertical-align:bottom; padding:0; margin:0;">
+                            <span>
+                                <apex:outputText value="{0, date, dd'/'MM'/'yy}">
+                                    <apex:param value="{!dossierSinistre.Date_de_1ere_mise_en_circulation__c}" /> 
+                                </apex:outputText></span>
+                        </p>
+                    </td>
+                    <td><p style="text-align:left;vertical-align:top; padding:0; margin:0;font-weight: bold;">
+                        <span>Km</span>
+                        </p> 
+                        <p style="text-align:center;vertical-align:bottom; padding:0; margin:0;">
+                            <span>{!dossierSinistre.KM__c}</span>
+                        </p>
+                    </td>
+                </tr>
+            </table>
+            
+        </div>
+        <!-- ----------------------------------------END ZONE D ---------------------------------------- -->
+        
+        
+    </div>
+    <div style="display: inline-block; width:49%;height: 200px;margin-top:0px; padding-top:0px">
+        <!-- ----------------------------------------ZONE B ---------------------------------------- -->
+        
+        <!-- ---------------------------------------- END ZONE B ---------------------------------------- -->
+        <!-- ----------------------------------------ZONE C ---------------------------------------- -->
+        <div style="border-collapse: collapse;border: 1px solid black; padding:2px;margin-left: 10px; width:98.5%; margin-top:10px;">
+            <p style="margin:8px;"> <span style="font-weight: bold;">Code Client : </span><span>{!dossierSinistre.Account__r.CAC_026_Code_client_Incadea__c}</span></p>
+            <p style="margin:8px;"> <span style="font-weight: bold;">Nom : </span><span>{!accountName}</span></p>
+            <p style="margin:8px;"> <span style="font-weight: bold;">Adresse :  </span><span>{!accountAdresse}</span></p>
+            
+        </div>
+        <!-- ----------------------------------------ZONE C ---------------------------------------- -->
+        <!-- ----------------------------------------ZONE E ---------------------------------------- -->
+        <div style="border-collapse: collapse;border: 1px solid black;margin-top : 10px;margin-bottom : 10px; margin-left: 10px; width:100%">
+            <p style="margin:8px;"> <span style="font-weight: bold;">Compagnie d'assurance : </span><span>{!dossierSinistre.Nom_de_la_compagnie__c}</span></p>
+            <p style="margin:8px;"> <span style="font-weight: bold;">Mode de paiement : </span><span>{!dossierSinistre.Mode_de_paiement__c}</span></p>
+            <p style="margin:8px;"> <span style="font-weight: bold;">Numéro Devis : </span><span>{!devisSinistre.name}</span></p>
+            <p style="margin:8px;"> <span>Du : </span><span><apex:outputText value="{0, date, dd'/'MM'/'yy HH:m}">
+                <apex:param value="{!devisSinistre.CreatedDate}" /> 
+                </apex:outputText></span></p><p style="margin:8px;"> <span style="font-weight: bold;">Chargé du devis : </span><span>{!dossierSinistre.owner.name}</span></p>
+            
+            
+        </div>
+        <!-- -------------------------------- display: inline-block;--------END ZONE E ---------------------------------------- -->
+    </div>
+    
+    <div class="footer" style=""> 
+        <apex:image style="margin-left:-1;padding:0;width:745px" value="{!If(Devis_sinistre__c.Owner_Societ__c== "Tizi Sarl", $Resource.devis_footer_Tizi,If(Devis_sinistre__c.Owner_Societ__c== "Mazagan Services et Gestion", $Resource.devis_footer_MSG, If(Devis_sinistre__c.Owner_Societ__c== "Prince Auto", $Resource.devis_footer_PAF,if(Devis_sinistre__c.Owner_Societ__c== "Société Bouderka",$Resource.devis_footer_BM,If(Devis_sinistre__c.Owner_Societ__c== "RA Motor Tanger", $Resource.devis_footer_RA_Motor,If(Devis_sinistre__c.Owner_Societ__c == "Delta Motors",$Resource.devis_Footer_DM,If(Devis_sinistre__c.Owner_Societ__c == "Access Auto Rabat",$Resource.devis_Footer_Access,$Resource.devis_footer)))))))}"/>
+        
+    </div> 
+    <div class="content" style="width:100%;margin-top:80px;margin-bottom:200px;" name="withHeader">         
+        
+        <div>
+            <table >
+                <tr >
+                    <th>
+                        Réference
+                    </th>
+                    <th>
+                        Désignation
+                    </th>
+                    <th>
+                        Quantité
+                    </th>
+                    <th>
+                        P.U
+                    </th>
+                    <th>
+                        Remise
+                    </th>
+                    <th>
+                        P.U. NET
+                    </th>
+                    <th>
+                        Total H.T
+                    </th>
+                </tr>
+                
+                
+                <apex:repeat value="{!elParType}" var="wr_listElement"> 
+                    <apex:repeat value="{!elParType[wr_listElement].liste_ED}" var="ld">
+                        <tr>
+                            <td>
+                                {!ld.Reference__c}
+                            </td>
+                            <td>
+                                {!ld.Designation__c}
+                            </td>
+                            <td>
+                                {!ld.Quantite__c}
+                            </td>
+                            <td>
+                                {!ld.Prix__c}
+                            </td>
+                            <td>
+                                {!ld.Remise_PR_MO__c}
+                            </td>
+                            <td>
+                                {!ld.Prix_net__c}
+                            </td>
+                            <td>
+                                {!ld.Prix_total_HT__c}
+                            </td>
+                        </tr>
+                    </apex:repeat>
+                    <tr style="background-color: #E0E0E0;">
+                        <td> 
+                        </td>
+                        <td style="font-weight: bold;">
+                            Total {!elParType[wr_listElement].type_ED} H.T.                        
+                        </td>
+                        <td>
+                            
+                        </td>
+                        <td>
+                            
+                        </td>
+                        <td>
+                            
+                        </td>
+                        <td>
+                            
+                        </td>
+                        <td style="font-weight: bold;">
+                            {!elParType[wr_listElement].totatlHT}
+                        </td>
+                    </tr>
+                    
+                </apex:repeat>
+                
+            </table>
+            <table style="margin-top:5px;">
+                <tr style="width:100%;">
+                    <td> 
+                        <p style="text-align:center;vertical-align:top; padding:0; margin:0;font-weight: bold;">
+                            Taux T.V.A
+                        </p>
+                        <p style="text-align:center;vertical-align:bottom; padding:0; margin:0;">
+                            {!tauxTVA} %
+                        </p>
+                    </td>
+                    <td>
+                        <p style="text-align:center;vertical-align:top; padding:0; margin:0;font-weight: bold;">
+                            Montant taxable
+                        </p>
+                        <p style="text-align:center;vertical-align:bottom; padding:0; margin:0;">
+                            <apex:outputText value="{0, number, 0.00}">
+                                <apex:Param value="{!montantTaxable}" />
+                            </apex:outputText>
+                            
+                        </p>
+                        
+                    </td>
+                    <td>
+                        <p style="text-align:center;vertical-align:top; padding:0; margin:0;font-weight: bold;">
+                            Montant T.V.A
+                        </p>
+                        <p style="text-align:center;vertical-align:bottom; padding:0; margin:0;">
+                            <apex:outputText value="{0, number, 0.00}">
+                                <apex:Param value="{!montantTVA}" />
+                            </apex:outputText>
+                            
+                        </p>
+                        
+                    </td>
+                    <td>
+                        <p style="text-align:center;vertical-align:top; padding:0; margin:0;font-weight: bold;">
+                            Montant net T.T.C
+                        </p>
+                        <p style="text-align:center;vertical-align:bottom; padding:0; margin:0;">
+                            <apex:outputText value="{0, number, 0.00}">
+                                <apex:Param value="{!totalNetTTC}" />
+                            </apex:outputText> 
+                        </p>
+                        
+                    </td>
+                    
+                </tr>
+            </table>
+            <table style="margin-top:10px"> 
+                <tr>
+                    <td><span style="font-weight: bold;">****{!prixTotal}</span><br/>{!$Label.devis_text1}<br/>{!$Label.devis_text2}</td>
+                </tr>
+            </table> 
+            
+        </div>
+        
+    </div> 
+    
+    <div class="withoutHeader" name="withoutHeader">
+        <apex:outputpanel rendered="{!showPhotosAvant}">
+            <div style="margin-top : auto;"> 
+                <h2>
+                    Photos Avant la réparation
+                </h2>
+                <div > 
+                    <apex:repeat value="{!photosAvantRep}" var="cvId">
+                        <apex:image id="theImage" value="/sfc/servlet.shepherd/version/download/{!cvId}" width="40%" height="20%"/> 
+                    </apex:repeat>
+                </div>
+                
+            </div>
+            
+        </apex:outputpanel>
+        
+        <apex:outputpanel rendered="{!showPhotosApres}">
+            
+            <div style="margin-top : auto;"> 
+                <h2>
+                    Photos Après la réparation
+                </h2>
+                <div >
+                    <apex:repeat value="{!photosApresRep}" var="cvId">
+                        &nbsp;<apex:image id="theImage" value="/sfc/servlet.shepherd/version/download/{!cvId}" width="40%" height="20%"/> 
+                    </apex:repeat>
+                </div>
+                
+            </div>
+        </apex:outputpanel>            
+        
+    </div>
+    
+    
+    
+    
+    
+</apex:page>

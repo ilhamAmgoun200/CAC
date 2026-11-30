@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Email</name>
+        <label>Send Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recipientAddresses</name>
+            <value>
+                <collectionElements>
+                    <elementReference>Recipents</elementReference>
+                </collectionElements>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <elementReference>$Record.Opportunity__r.Owner.Email</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>composeEmailContent</name>
+            <value>
+                <stringValue>True</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>EmailSubject</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>EmailBody</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>useLineBreaks</name>
+            <value>
+                <booleanValue>true</booleanValue>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+        <versionString>3.0.1</versionString>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_comment</name>
+        <label>Set comment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>commentsInfo</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>tempCurrentComment</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Looping</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Recipent_Email</name>
+        <label>Set Recipent Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Recipents</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Looping.CreatedBy.Email</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>User_Commented</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>User_Commented</name>
+        <label>User Commented ?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Looping</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not</defaultConnectorLabel>
+        <rules>
+            <name>Yes_commented</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Looping.Comments</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_comment</targetReference>
+            </connector>
+            <label>Yes commented</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>AccountName</name>
+        <dataType>String</dataType>
+        <expression>IF(
+{!$Record.Opportunity__r.Account.IsPersonAccount} ,
+{!$Record.Opportunity__r.Account.FirstName} &amp; &quot; &quot; &amp; {!$Record.Opportunity__r.Account.LastName} ,
+{!$Record.Opportunity__r.Account.Name}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>EmailSubject</name>
+        <dataType>String</dataType>
+        <expression>IF(
+ISPICKVAL( {!$Record.Statut_d_approbation__c} , &apos;Approuvé&apos; ) ,
+&apos;Demande de dérogation acceptée&apos;,
+&apos;Demande de dérogation rejeté&apos;
+)
+&amp; &apos; { &apos; &amp; {!$Record.Name} &amp; &apos; }&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>identityLabel</name>
+        <dataType>String</dataType>
+        <expression>IF(
+{!$Record.Opportunity__r.Account.IsPersonAccount} ,
+&quot;CIN&quot; ,
+&quot;RC&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>identityValue</name>
+        <dataType>String</dataType>
+        <expression>IF(
+{!$Record.Opportunity__r.Account.IsPersonAccount} ,
+{!$Record.Opportunity__r.Account.CAC_003_CIN__pc} ,
+{!$Record.Opportunity__r.Account.CAC_033_N_RC_registre_du_commerce__c}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>tempCurrentComment</name>
+        <dataType>String</dataType>
+        <expression>&quot;&lt;strong&gt; - &quot; &amp; {!Looping.CreatedBy.Name} &amp; &quot; : &lt;/strong&gt;&quot;
+&amp; {!Looping.Comments} &amp; &quot;&lt;br&gt;&quot;</expression>
+    </formulas>
+    <interviewLabel>[Simulation] Send Email to approbateurs {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>[Simulation] Send Email to approbateurs</label>
+    <loops>
+        <name>Looping</name>
+        <label>Looping</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_approbation_chain_list_users</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Set_Recipent_Email</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Send_Email</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_approbation_chain_list_users</name>
+        <label>Get approbation chain list users</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Looping</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ProcessInstanceId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Approval_Process_Instance.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>ProcessInstanceStep</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Approval_Process_Instance</name>
+        <label>Get Approval Process Instance</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_approbation_chain_list_users</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>TargetObjectId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ProcessInstance</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Approval_Process_Instance</targetReference>
+        </connector>
+        <filterFormula>AND(
+NOT( {!$User.by_Pass_flow__c} ) ,
+ISCHANGED( {!$Record.Statut_d_approbation__c} ) ,
+OR ( ISPICKVAL( {!$Record.Statut_d_approbation__c} , &apos;Approuvé&apos; ) , ISPICKVAL( {!$Record.Statut_d_approbation__c} , &apos;Rejeté&apos; ) )
+)</filterFormula>
+        <object>Simulation__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>EmailBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;em style=&quot;color: rgb(15, 23, 42);&quot;&gt;Récapitulatif de la demande :&lt;/em&gt;&lt;em&gt;&amp;nbsp;&lt;/em&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(15, 23, 42);&quot;&gt;- &lt;/span&gt;&lt;strong style=&quot;color: rgb(15, 23, 42);&quot;&gt;Opportunité&lt;/strong&gt;&lt;span style=&quot;color: rgb(15, 23, 42);&quot;&gt; :&lt;/span&gt; {!$Record.Opportunity__r.Name}&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(15, 23, 42);&quot;&gt;- &lt;/span&gt;&lt;strong style=&quot;color: rgb(15, 23, 42);&quot;&gt;Client&lt;/strong&gt;&lt;span style=&quot;color: rgb(15, 23, 42);&quot;&gt; :&lt;/span&gt; &lt;span style=&quot;color: rgb(15, 23, 42);&quot;&gt;{!AccountName}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(15, 23, 42);&quot;&gt;- &lt;/span&gt;&lt;strong style=&quot;color: rgb(15, 23, 42);&quot;&gt;{!identityLabel}&lt;/strong&gt;&lt;span style=&quot;color: rgb(15, 23, 42);&quot;&gt; : {!identityValue}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(15, 23, 42);&quot;&gt;- &lt;/span&gt;&lt;strong style=&quot;color: rgb(15, 23, 42);&quot;&gt;Succursale&lt;/strong&gt;&lt;span style=&quot;color: rgb(15, 23, 42);&quot;&gt; :&lt;/span&gt; {!$Record.Opportunity__r.CAC_111_Succursale__c}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!commentsInfo}&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>commentsInfo</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>&lt;i&gt;Commentaires de chaine d&apos;approbation : &lt;/i&gt;&lt;br&gt;&lt;br&gt;</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>Recipents</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

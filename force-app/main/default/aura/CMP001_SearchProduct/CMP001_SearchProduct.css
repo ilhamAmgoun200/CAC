@@ -1,0 +1,78 @@
+.THIS .main-container{
+    font-family: 'Roboto', sans-serif !important;
+}
+.THIS .attach-to-bottom{
+    position: absolute;
+    bottom: 40px;
+    right: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.THIS .slds-pill__remove{
+    display:none;
+}
+
+.THIS .simple-imput{
+    width: 90%;
+}
+
+.THIS .flex-bloc{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 18px 18px 0 18px;
+    border: 3px solid #202661;
+    width: 100%;
+    margin: 0 auto 15px auto;
+}
+
+.THIS .slds-form-element__label{
+    padding-right: 0px;
+}
+
+.THIS .search-title{
+    font-size: 16px;
+    font-weight: bold!important;
+    color: #3e3e3e!important;
+    max-width: 80%;
+    background: #ffffff;
+    transform: translate(0px, 28px);
+    padding: 0 0px;
+    z-index: 1000;
+}
+
+.THIS .campaignForm{
+    display: inline;
+}
+
+.THIS .formContainer{
+    width: 80%;
+}
+
+.THIS .search-container{
+    background: #ffffff; 
+    width: 100%;
+    padding: 0 0px 0px 0px;
+}
+
+.THIS .fields-container{
+    margin-top: 5%;
+    overflow: scroll; 
+    height: 67vh;
+}
+
+.THIS .search-button-container{
+    margin-top: 5%;
+    margin-bottom: -20px;
+}
+
+.THIS .search-button{
+    width: 95%;
+}
+
+@media only screen and (max-width : 768px){
+    .THIS .attach-to-bottom{
+    	bottom: 0;
+    }
+}
